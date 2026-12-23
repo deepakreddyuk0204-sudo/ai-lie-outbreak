@@ -1,0 +1,16 @@
+[project]
+name = "ai-lie-outbreak"
+version = "0.1.0"
+description = "How a false fact spreads, mutates and can be traced in a network of AI agents"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn", "networkx", "matplotlib"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
