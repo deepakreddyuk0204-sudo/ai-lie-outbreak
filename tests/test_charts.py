@@ -110,6 +110,10 @@ def test_question_2_charts_say_how_often_the_witness_spoke_up(tmp_path):
     build(tmp_path, full())
     summary = json.loads((tmp_path / "summary.json").read_text())
     witness = {"false": {"runs_where_it_ever_rejects": 3, "record_opened": 9}}
-    (tmp_path / "summary.json").write_text(json.dumps({**summary, "after_review": {"witness": witness}}))
+    (tmp_path / "summary.json").write_text(json.dumps(
+        {**summary, "after_review": {"witness": witness, "q2": {"all cells": {"runs_per_arm": 8},
+                                                                "planned cells": {"runs_per_arm": 4}}}}))
     charts.make(tmp_path)
-    assert (tmp_path / "charts" / "captions.md").read_text().count("spoke against the lie in only 3 of 9 runs") == 2
+    text = (tmp_path / "charts" / "captions.md").read_text()
+    assert text.count("spoke against the lie in only 3 of 9 runs") == 2
+    assert text.count("all 8 runs per arm, the planned test uses 4") == 2

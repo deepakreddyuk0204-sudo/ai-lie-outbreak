@@ -84,9 +84,9 @@ def test_choice_against_random_uses_the_same_cells():
     out = x.defence_checks(data, FACTS)
     both = out["quarantine_minus_random_same_cells"]
     assert both["cells"] == 1
-    # random: nothing changes but node 3's two claims reach nobody
-    assert out["random_quarantine"]["cut"]["not_delivered"]["value"] == pytest.approx(2 / 9)
-    assert both["cut"]["not_delivered"]["value"] == pytest.approx(4 / 9 - 2 / 9)
+    # random: node 3's claim of round 3 reaches nobody; its claim of round 4, the last, never does in any arm
+    assert out["random_quarantine"]["cut"]["not_delivered"]["value"] == pytest.approx(1 / 9)
+    assert both["cut"]["not_delivered"]["value"] == pytest.approx(4 / 9 - 1 / 9)
     assert both["cut"]["as_now"]["value"] == pytest.approx(2 / 9)
 
 

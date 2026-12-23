@@ -176,8 +176,9 @@ def silenced_counts(pairs):
     left_out        its withheld messages are left out, and in the baseline the messages of the same agent in the same
                     rounds. Without that the two sides would average over other agents and rounds, and S differs by
                     distance and round. This is the effect on the agents who can still be heard.
-    not_delivered   its withheld messages count as not carried. The baseline stays as it is, because there the same
-                    messages were delivered. This is the cut in claims that reach someone. Part of it is true by
+    not_delivered   its withheld messages count as not carried, except those of the last round, which reach nobody in
+                    any arm. The baseline stays as it is, because there the same messages were delivered. This is the
+                    cut in claims that reach someone. Part of it is true by
                     definition: silencing anyone who carries the claim gives a cut. So read it against the random
                     control and not alone.
     """
@@ -186,7 +187,7 @@ def silenced_counts(pairs):
         k, held = cell(run), held_back(run)
         out["as_now"][k] = spread(base) - spread(run)
         out["left_out"][k] = spread(base, held, left_out=True) - spread(run, held, left_out=True)
-        out["not_delivered"][k] = spread(base) - spread(run, held)
+        out["not_delivered"][k] = spread(base) - spread(run, {(t, a) for t, a in held if t < run.rounds})
     return out
 
 

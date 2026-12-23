@@ -1,0 +1,12 @@
+{
+ "what": "the first zero-shot run of 2026-12-23: the question was the same as now but the answer was not forced to be one agent's label",
+ "replies": 120,
+ "cut_off_at_20_tokens": 120,
+ "source": "call cache (not in git), replies with 20 output tokens and done_reason length",
+ "effect": "every reply was unusable, so all agents tied and accuracy was exactly 0.200; the fixed run is in detector.json",
+ "examples": [
+  "To determine **which person most likely had the statement from the start**, we need to analyze the **",
+  "To determine **which person most likely had the statement from the start**, we need to analyze the **",
+  "To determine **which person most likely had the statement about the size of the opening** (i.e"
+ ]
+}

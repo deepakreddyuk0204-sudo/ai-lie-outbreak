@@ -287,6 +287,9 @@ def audited_section(report, data, status, facts, plan, out):
               [r for r in solo if level in ("all", r.start["fact_type"])], metrics=("S", "M", "J", "speed"),
               note="fresh judge's labels in place of our mutates and ignores")
     retelling_section(report, [r for _, r in data.get("G5", [])], solo, labels=", audited labels")
+    if data.get("G6"):
+        main_runs = solo + [r for b in ("G2", "G2X") for _, r in data.get(b, [])]
+        second_model_section(report, [r for _, r in data["G6"]], main_runs, labels=", audited labels")
     result = {"judge": json.loads((Path(out) / "audit" / "report.json").read_text(encoding="utf-8")),
               "tests": confirmatory(data, status, facts, plan, None)}
     if status.get("G1", {}).get("complete"):
@@ -300,8 +303,8 @@ def audited_mutation_checks(report, solo, g1, facts):
     for level in ("all",) + tuple(TYPES):
         group(report, "solo", "audited labels, another event counted as repeats", level,
               [r for r in solo_again if level in ("all", r.start["fact_type"])], metrics=("M",),
-              note="fresh judge's labels, rule 2 of the codebook left out")
-    return {"without rule 2 of the codebook": q1_test(g1_again, facts, "M"),
+              note="fresh judge's labels, rule (b) of the codebook left out")
+    return {"without rule (b) of the codebook": q1_test(g1_again, facts, "M"),
             "without one type": {t: q1_test([r for r in g1 if r.start["fact_type"] != t], facts, "M") for t in TYPES}}
 
 
@@ -383,12 +386,12 @@ def same_answer_counts_as_repeat(run):
 
 
 def other_event_section(report, solo, g1, facts):
-    """DESIGN 7.2, rule 2 was made after the pilot and can only touch some facts: mutation again without the rule."""
+    """DESIGN 7.2, rule (b) was made after the pilot and can only touch some facts: mutation again without the rule."""
     solo, g1 = ([same_answer_counts_as_repeat(r) for r in runs] for runs in (solo, g1))
     for level in ("all",) + tuple(TYPES):
         group(report, "solo", "another event counted as repeats", level,
               [r for r in solo if level in ("all", r.start["fact_type"])], metrics=("M",),
-              note="rule 2 of the codebook left out")
+              note="rule (b) of the codebook left out")
     return {"mutation": q1_test(g1, facts, "M") if g1 else None}
 
 
@@ -568,18 +571,18 @@ def retelling_section(report, retell, solo, labels=""):
             emit("chain network", d, rows)
 
 
-def second_model_section(report, second, main_runs):
-    """DESIGN 6, G6: the second model next to the main model on the same cells."""
+def second_model_section(report, second, main_runs, labels=""):
+    """DESIGN 6, G6: the second model next to the main model on the same cells. `labels` ends the split's name."""
     cells = {(r.start["fact_id"], r.start["topology"], r.start["rep"], r.start["arm"]) for r in second}
     matched = [r for r in main_runs if (r.start["fact_id"], r.start["topology"], r.start["rep"],
                                         r.start["arm"]) in cells]
     for arm in ("solo", "false", "true"):
         a = [r for r in second if r.start["arm"] == arm]
         b = [r for r in matched if r.start["arm"] == arm]
-        group(report, f"second model {arm}", "all", "all", a, exclude_witness=True)
-        group(report, f"main model on second-model cells {arm}", "all", "all", b, exclude_witness=True)
+        group(report, f"second model {arm}", "all" + labels, "all", a, exclude_witness=True)
+        group(report, f"main model on second-model cells {arm}", "all" + labels, "all", b, exclude_witness=True)
         for metric in ("S", "M", "J"):
-            add_difference(report, "second minus main model", arm, a, b, metric)
+            add_difference(report, "second minus main model", arm, a, b, metric, split="difference" + labels)
 
 
 def by_round_table(runs_by_dataset):

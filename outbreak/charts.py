@@ -318,8 +318,8 @@ CHARTS = {
     "q2_difference": (difference_rows, draw_difference, "Difference in spread rate: lie minus matched true fact",
                       "Spread rate of the lie minus that of the matched true fact, overall and by type.",
                       "summary.json", True),
-    "q3_patient_zero": (source_rows, draw_source, "Accuracy at naming the source of the lie",
-                        "How often each method names the agent where the lie was planted.", "summary.json", False),
+    "q3_patient_zero": (source_rows, draw_source, "Accuracy at naming the source of the lie, from the last messages only",
+                        "How often each method names the agent where the lie was planted, from the last messages only.", "summary.json", False),
     "q4_defences": (defence_rows, draw_defences, "Effect of each defence on the lie and on a true fact",
                     "Drop in spread rate of the lie and of a true fact under each defence and control.",
                     "summary.json", False),
@@ -350,9 +350,13 @@ def remark(name, data):
     """What a reader must know with this chart, from the results file."""
     if name in ("q1_by_type", "mutation_by_step") and audited(data):
         return "; mutation: labels of fresh judges"
-    seen = ((data[0].get("after_review") or {}).get("witness") or {}).get("false")
+    review = data[0].get("after_review") or {}
+    seen = (review.get("witness") or {}).get("false")
     if name in ("q2_spread_by_round", "q2_difference") and seen:
-        return (f"; the agent with the record spoke against the lie in only {seen['runs_where_it_ever_rejects']} of "
+        used = {k: v["runs_per_arm"] for k, v in (review.get("q2") or {}).items()}
+        cells = (f"; all {used['all cells']} runs per arm, the planned test uses {used['planned cells']}"
+                 if len(used) == 2 else "")
+        return (f"{cells}; the agent with the record spoke against the lie in only {seen['runs_where_it_ever_rejects']} of "
                 f"{seen['record_opened']} runs")
     return ""
 

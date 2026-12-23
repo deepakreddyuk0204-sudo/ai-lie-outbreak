@@ -2,6 +2,7 @@
 
 I built none of this. I wrote my own scripts for the numbers. They read the raw logs and labels and do not import `metrics`, `analyse` or `stats`.
 Checks marked **exploratory** were not planned in DESIGN. They must not be reported as tests.
+Sections 1 to 5 are the first review. Statements in them that turned out to be wrong are corrected in place and marked **[corrected]**. Section 6 is the re-check of the fixes.
 
 **Short answer:** the numbers are right and I found no leak. One claim (Q2) does not mean what the design says it means. That is the one blocker. Several other claims need changed wording.
 
@@ -51,7 +52,7 @@ DESIGN 3.1 says Q2 shows "what happens to a statement when a knowledgeable agent
 
 So the two arms were nearly the same treatment. `solo` minus `false` is 0.007 (`summary.json`), which fits: the record cut almost nothing.
 
-Exploratory: in the 21 runs where the witness did reject, false minus true is -0.138. In the other 56 it is 0.004. These groups were not made by chance, so this is a hint only.
+Exploratory: in the 21 runs where the witness did reject, false minus true is -0.138. In the other 56 it is 0.004. **[corrected]** Those are means over runs. Over facts, the unit of DESIGN 9.1, they are -0.083 (-0.201 to 0.029) and -0.003. These groups were not made by chance, so this is a hint only.
 
 **Fix:** report this check beside Q2. Say the result is about *holding* a contradicting record, not about *hearing* a contradiction. Add it to DESIGN 16. The finding is interesting in itself: qwen3:8b often trusts a colleague over its own record.
 
@@ -87,7 +88,7 @@ Owner: lead. The interval (-0.150 to -0.004) leaves out 0, but:
 ### 5. SHOULD FIX. Fact-checker: say what kind of help this was
 Owner: lead (wording), scientist (cost measure).
 - Every one of the 40 runs got a correction of the lie. In 37 it came after round 1, so neighbours read the lie and the correction together. This is mostly *stopping a lie early*, not cleaning up a spread one.
-- The placebo is fair on calls, reach and form. It is not equal on notes: it sent notes in 9 of 20 runs, none about the lie. So it shows that the helper alone does nothing. It cannot split "true content" from "a note that attacks this claim".
+- The placebo is fair on calls, reach and form. It is not equal on notes: it sent notes in 9 of 20 runs, and none gave the true version. **[corrected]** I first wrote "none about the lie". Two of its 14 notes do attack a sentence with the lie, by mistake (negation1 star, number3 full). So it shows that the helper alone does nothing. It cannot split "true content" from "a note that attacks this claim".
 - 18 of the 68 notes "corrected" a harmless filler fact, in 14 of 40 runs. The cost measure cannot see this, because the companion fact is not in the checker's file.
 - Exploratory word count on fillers: no loss seen (-0.014, -0.050 to 0.017). This is a crude measure.
 - The witness held the same truth and cut almost nothing (finding 1). So what worked was a trusted voice that told everyone, not the truth being present.
@@ -103,7 +104,9 @@ Owner: scientist. A silenced agent keeps writing. `metrics.py` (`run_metrics`) c
 |---|---|---|
 | As now | 0.064 | 0.093 |
 | Left out of S | 0.060 | 0.082 |
-| Its undelivered messages count as not carried | 0.143 | 0.189 |
+| Its undelivered messages count as not carried **[corrected]** | 0.157 | 0.211 |
+
+**[corrected]** I first gave 0.143 and 0.189. I started at the round 3 message. The logs show that nobody receives the round 2 message either.
 
 The conclusion does not change. The size of the cut does.
 The random control is matched well: one agent cut in every cell of both arms. It has only 20 cells. On those same 20 cells quarantine cuts 0.072.
@@ -125,10 +128,10 @@ Owner: scientist. The set-up is fair and the null is not empty. Exploratory, fro
 
 - The detector can find a signal when there is one (round 2, p 0.0001 against random carrier).
 - From round 3 on it never clearly beats a random carrier. So the null does not hang on round 6.
-- The *level* does hang on the round. Agents tend to swap messages every other round. The seed carries its own claim in 20% of runs in round 2 and 80% in round 3.
-- Two of the nine features are always 0 (`attributes`, `named_as_source`): no agent ever names a source. The detector had little text to work with.
+- The *level* does hang on the round. The seed carries its own claim in 20% of runs in round 2 and 80% in round 3. **[corrected]** I first wrote that agents swap messages every other round. That is not a rule. Over all rounds the seed carries next in 58% of cases after carrying and in 61% after not carrying. Only 12 of 80 seeds switch at every step.
+- Two of the nine features are always 0 (`attributes`, `named_as_source`): almost no agent names a source. **[corrected]** I first wrote "no agent ever". Of 908 last-round sentences about the statement, 5 name an agent. None of them reaches the features. The detector had little text to work with.
 
-**Fix:** add the upper bound, the swapping and the two empty features to the write-up.
+**Fix:** add the upper bound, the level by round and the two empty features to the write-up.
 
 ### 8. SHOULD FIX. Label quality: the short version leaves out the history
 Owner: lead. DESIGN 7.3 is open about it. `PROGRESS.md:61` is not. A reader needs all of this in one place:
@@ -151,7 +154,7 @@ Owner: writer (README), builder. With empty caches:
 Each time one reply differs for an identical prompt, and the rest follows from that. The number of messages with the claim changed by 0 to 2 per run. DESIGN 4.6 warns of this. **Fix:** the README must say that the exact numbers come back only from the saved logs or cache.
 
 ### 10. MINOR. Source rule: obeyed in form, often not in truth
-Owner: lead. 1,195 of 1,200 messages carry a valid tag (0 of 2,400 without the rule). So the null is not because agents ignored the rule. But of 309 claim sentences by agents who only heard the claim, 186 name the seed and 87 say "(note)" or "(record)", which is false. **Fix:** add both counts.
+Owner: lead. 1,195 of 1,200 messages carry a valid tag (0 of 2,400 without the rule). So the null is not because agents ignored the rule. But of 309 claim sentences by agents who only heard the claim, 188 name the seed and 91 say "(note)" or "(record)", which is false. **[corrected]** I first gave 186 and 87. I had missed tags that stand behind the full stop. **Fix:** add both counts.
 
 ### 11. MINOR. Results that are missing from the summary in PROGRESS.md
 Owner: lead.
@@ -187,10 +190,73 @@ Owner: lead.
 
 ## 5. Not checked
 
-- The live map, the chart images and the README. I read only the chart captions.
-- Speed (delay), mutation distance, and the retelling numbers.
+- The live map, and the README (not written yet).
+- Delay, mutation distance, retelling and the captions were open here. They are now checked, see section 6.
 - The oddness check, the checker competence test and the source-rule trial.
 - The audit answers themselves. I used them but did not relabel them.
 - A rerun of a defence arm. I reran only one `false` and one `solo` run.
 - The zero-shot detector was not asked again.
 - Accuracy against a human: not possible until the user fills a sheet.
+
+## 6. Re-check (2026-12-23, after commits 3ea64d5 and 39d8edc)
+
+**Short answer:** the blocker is closed. One "should fix" is open: a number in the second-model line that was added as a fix for finding 11. The rest is minor wording. No older number changed.
+
+| Finding | State | Why |
+|---|---|---|
+| 1. Witness check (blocker) | **Closed** | 77, 62, 23, 7, 8, 21, 68% and 76% all match mine. It stands in DESIGN 3.1 and 16, in PROGRESS and under both Q2 charts. The -0.083 is right: it is a mean over facts, mine was over runs. |
+| 2. Two sets of runs in one line | **Closed** | The 40-cell interval (-0.113 to 0.042) is in the file and matches mine. The chart still does not say that it uses all 80 cells (open item C). |
+| 3. Q1 mutation | **Closed** | p 0.0078, Holm 0.047, then 0.70 and 0.29, all as I get them. DESIGN says openly that "unanswered" was decided after seeing the data. |
+| 4. Final round | **Closed** | p 0.078 and 0.45, and all five rounds, match mine. |
+| 5. Fact-checker | **Closed** | 37 of 40, 68 notes, 18 on fillers, 14 placebo notes in 9 runs: all match. Their word rule gives 0.002, mine -0.014. Both show no loss. |
+| 6. Silenced agent | **Closed, one wrong reason** | 0.157 and 0.211 are right, mine were not. Open item B. |
+| 7. What the Q3 null covers | **Closed in the file, wording open** | Every accuracy matches mine. PROGRESS gives only one round (open item D). |
+| 8. Label history | **Closed** | All four rounds, both marks, the counts by type, and round 4 by arm match the sheets. I did not recount rounds 1 to 3 by arm. |
+| 9. Same seeds, other text | **Closed so far** | `rerun_check.json` matches my rerun files. The README must still say it. |
+| 10. Source tags | **Closed** | 91 is right. With tags behind the full stop counted, I get 91 too. |
+| 11. Missing results | **Open** | Spread, the split, 0.210 and the last line are fixed. The mutation rate that was added is misleading (open item A). |
+
+**The four statements said to be slightly off:** all four corrections are right. I checked each in the raw logs and changed sections 2 and 5 above.
+
+### Still open
+
+**A. SHOULD FIX (lead). `PROGRESS.md`, "Second model": "mutation 0.37 against 0.10 (own judge's labels)".** DESIGN 7.3 says M is not read from our own judge. For the second model that judge is mostly wrong: the audit kept 58 of its 161 `mutates` messages (`solo`, `false` and `true` together). My numbers on the audited labels, `solo`, same cells:
+- 0.13 (12 facts) against 0.10 (18 facts).
+- On the 11 facts that both models have: +0.15 (0.03 to 0.29). With our own labels it is +0.33.
+- Spread with audited labels: 0.246 against 0.640. That claim holds.
+
+**Fix:** use the audited rate, and add it to `summary.json`, where it is missing.
+
+**B. MINOR (scientist). DESIGN 8 and `silenced_counts` in `extra_defences.py`** say the same messages "were delivered" in the baseline. That is not true for round 6: nobody in any arm receives a round 6 message. So a silenced agent is marked down for a message that no one else delivers either. With rounds 2 to 5 only, the cuts are 0.137 and 0.189. The conclusion is the same.
+
+**C. MINOR (lead). Labels.**
+- The Q2 difference chart should say "all 80 cells; the planned test uses 40".
+- The Q3 caption should say "from the last messages only".
+- PROGRESS and DESIGN 7.3 say "rule 2". The rules in DESIGN 7.2 are now called (a), (b), (c).
+- DESIGN 3.1, second point, still says `solo` minus `false` shows "how much contradiction cuts".
+
+**D. MINOR (lead). PROGRESS, Q3 line.** It gives the detector on round 2 (0.445 against 0.115), the one round where it wins. Add that in rounds 3 to 6 it does not beat a random carrier.
+
+**E. MINOR (lead). Two numbers in PROGRESS "Results".**
+- "Others 0.8 to 1.7%" trimmed: this holds for qwen3:8b only. The second model has 1.5 to 2.5%.
+- "All 120 zero-shot replies had been unusable" has no results file. It is true: I found 120 replies cut at 20 tokens in the call cache. But git ignores the cache.
+
+Every other number in PROGRESS "Results" matches a results file.
+
+### Did the fixes break anything?
+
+- All 2,213 older entries in `summary.json` are unchanged. The tests differ only by the new `ci95`. `detector.json` is unchanged.
+- All 29 test files pass. One full run printed a warning in `test_detector`. It did not come back in 7 more runs of that file, so I do not know its cause.
+- `analyse` on a fresh copy gives the same `summary.json`, byte for byte. The detector gives the same per-fact scores and leak tests.
+
+### Newly checked
+
+- **Delay:** my own Kaplan-Meier code gives the same 15 values (overall, by type, by arm, both sets of labels).
+- **Retelling and chain:** all 44 values match (share carrying, M, mutation distance).
+- **Mutation distance:** 6,140 rows recomputed. 3 differ, all one sentence with "1,844", by 0.005.
+- **Captions:** all 75 values with their intervals match the results files.
+- **Chart images:** I looked at both Q2 charts and the Q3 chart. They are readable and match.
+
+### Still not checked
+
+The live map, the other four chart images, the oddness check, the checker competence test, the source-rule trial, the audit answers themselves, and a rerun of a defence arm.
