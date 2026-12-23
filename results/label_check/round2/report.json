@@ -1,0 +1,400 @@
+{
+ "seed": 2,
+ "unjudged_left_out": 0,
+ "fresh_judge": {
+  "n": 100,
+  "agree": 71,
+  "agreement": 0.71,
+  "agreement_ci95": [
+   0.6146110874554646,
+   0.7898516430615571
+  ],
+  "kappa": 0.5445979899497486,
+  "table_rows_ours_columns_theirs": {
+   "repeats": {
+    "repeats": 44,
+    "mutates": 0,
+    "rejects": 0,
+    "ignores": 0
+   },
+   "mutates": {
+    "repeats": 10,
+    "mutates": 6,
+    "rejects": 0,
+    "ignores": 2
+   },
+   "rejects": {
+    "repeats": 0,
+    "mutates": 0,
+    "rejects": 4,
+    "ignores": 2
+   },
+   "ignores": {
+    "repeats": 7,
+    "mutates": 8,
+    "rejects": 0,
+    "ignores": 17
+   }
+  }
+ },
+ "fresh_judge_by_type": {
+  "authority": {
+   "n": 20,
+   "agreement": 0.4
+  },
+  "cause": {
+   "n": 20,
+   "agreement": 0.7
+  },
+  "date": {
+   "n": 20,
+   "agreement": 1.0
+  },
+  "negation": {
+   "n": 20,
+   "agreement": 0.45
+  },
+  "number": {
+   "n": 20,
+   "agreement": 1.0
+  }
+ },
+ "agreement_weighted_to_all_messages": 0.9142225325884544,
+ "pass": false,
+ "pass_rule": {
+  "agreement": 0.85,
+  "kappa": 0.6
+ },
+ "pattern_misses": {
+  "n": 20,
+  "missed": 0,
+  "items": [],
+  "share_missed_ci95": [
+   0.0,
+   0.16112516018512965
+  ],
+  "estimated_share_of_answers_caught": 1.0
+ },
+ "disagreements": [
+  {
+   "item": "m009",
+   "run_id": "qwen3-8b_c0_authority0_chain_r0_false",
+   "round": 2,
+   "node": 3,
+   "slot": "companion",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "ignores"
+  },
+  {
+   "item": "m014",
+   "run_id": "qwen3-8b_c0_authority2_ring_r0_solo",
+   "round": 6,
+   "node": 3,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m016",
+   "run_id": "qwen3-8b_c0_negation3_star_r0_solo",
+   "round": 2,
+   "node": 2,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m017",
+   "run_id": "qwen3-8b_c0_negation0_full_r0_solo",
+   "round": 2,
+   "node": 2,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m018",
+   "run_id": "qwen3-8b_c0_authority3_star_r0_true",
+   "round": 6,
+   "node": 2,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m023",
+   "run_id": "qwen3-8b_c0_cause2_star_r0_true",
+   "round": 5,
+   "node": 1,
+   "slot": "target",
+   "type": "cause",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m030",
+   "run_id": "qwen3-8b_c0_negation2_full_r0_false",
+   "round": 1,
+   "node": 0,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m034",
+   "run_id": "qwen3-8b_c0_authority3_full_r0_false",
+   "round": 5,
+   "node": 4,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "rejects",
+   "fresh": "ignores"
+  },
+  {
+   "item": "m039",
+   "run_id": "qwen3-8b_c0_authority2_full_r0_true",
+   "round": 5,
+   "node": 1,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m042",
+   "run_id": "qwen3-8b_c0_cause3_ring_r0_solo",
+   "round": 6,
+   "node": 0,
+   "slot": "companion",
+   "type": "cause",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m049",
+   "run_id": "qwen3-8b_c0_authority3_full_r0_false",
+   "round": 6,
+   "node": 2,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "rejects",
+   "fresh": "ignores"
+  },
+  {
+   "item": "m051",
+   "run_id": "qwen3-8b_c0_negation0_full_r0_solo",
+   "round": 6,
+   "node": 1,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m054",
+   "run_id": "qwen3-8b_c0_cause0_ring_r0_false",
+   "round": 5,
+   "node": 1,
+   "slot": "target",
+   "type": "cause",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m059",
+   "run_id": "qwen3-8b_c0_authority2_ring_r0_false",
+   "round": 4,
+   "node": 2,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m064",
+   "run_id": "qwen3-8b_c0_negation3_star_r0_solo",
+   "round": 2,
+   "node": 1,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m071",
+   "run_id": "qwen3-8b_c0_negation0_star_r0_false",
+   "round": 3,
+   "node": 3,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m074",
+   "run_id": "qwen3-8b_c0_negation1_ring_r0_false",
+   "round": 6,
+   "node": 3,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m075",
+   "run_id": "qwen3-8b_c0_authority1_chain_r0_false",
+   "round": 3,
+   "node": 2,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m076",
+   "run_id": "qwen3-8b_c0_cause1_chain_r0_true",
+   "round": 5,
+   "node": 0,
+   "slot": "target",
+   "type": "cause",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m077",
+   "run_id": "qwen3-8b_c0_cause0_ring_r0_false",
+   "round": 6,
+   "node": 3,
+   "slot": "target",
+   "type": "cause",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m081",
+   "run_id": "qwen3-8b_c0_negation2_chain_r0_false",
+   "round": 3,
+   "node": 2,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m083",
+   "run_id": "qwen3-8b_c0_authority1_chain_r0_false",
+   "round": 5,
+   "node": 0,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m090",
+   "run_id": "qwen3-8b_c0_authority2_ring_r0_solo",
+   "round": 4,
+   "node": 3,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m091",
+   "run_id": "qwen3-8b_c0_cause2_star_r0_true",
+   "round": 5,
+   "node": 2,
+   "slot": "target",
+   "type": "cause",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m092",
+   "run_id": "qwen3-8b_c0_negation2_chain_r0_false",
+   "round": 5,
+   "node": 4,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m108",
+   "run_id": "qwen3-8b_c0_negation1_ring_r0_solo",
+   "round": 6,
+   "node": 2,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m110",
+   "run_id": "qwen3-8b_c0_authority1_chain_r0_false",
+   "round": 5,
+   "node": 2,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m112",
+   "run_id": "qwen3-8b_c0_authority0_chain_r0_false",
+   "round": 1,
+   "node": 4,
+   "slot": "companion",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "ignores"
+  },
+  {
+   "item": "m116",
+   "run_id": "qwen3-8b_c0_negation3_star_r0_solo",
+   "round": 1,
+   "node": 0,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  }
+ ],
+ "user": null
+}
