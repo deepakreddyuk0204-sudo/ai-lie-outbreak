@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lie Outbreak: live map</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg:#f6f5f2; --card:#fff; --ink:#1b1b1f; --soft:#55555e; --line:#c9c7c0;
+  --lie:#c62828; --fact:#1565c0; --other:#6a3fb5; --grey:#8b8b90; --mark:#ffe08a; --focus:#0b66d6; --on:#fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#121316; --card:#1c1e22; --ink:#eeeef0; --soft:#b4b5bd; --line:#494b53;
+    --lie:#ff6b6b; --fact:#6db3ff; --other:#b99bff; --grey:#74767e; --mark:#6d5300; --focus:#8cc4ff; --on:#111;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, -apple-system, sans-serif;
+  --carry: var(--lie); overflow-wrap: anywhere; }
+body.kind-true { --carry: var(--fact); }
+body.kind-none { --carry: var(--other); }
+main { max-width:1440px; margin:0 auto; padding:10px 16px; }
+h1 { font-size:1.2rem; margin:0; white-space:nowrap; }
+h2 { font-size:1.05rem; margin:0 0 8px; }
+p { margin:4px 0; }
+.soft { color:var(--soft); }
+:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; margin-top:8px; min-width:0; }
+.top { display:flex; flex-direction:column; gap:6px; }
+.picker { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px; min-width:0; }
+.picker .wide { grid-column:1 / -1; }
+@media (min-width: 1000px) {
+  .top { flex-direction:row; align-items:center; gap:12px; }
+  .picker { flex:1; grid-template-columns:repeat(3, minmax(0, 1fr)) minmax(0, 3fr); }
+  .picker .wide { grid-column:auto; }
+}
+select, button { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line);
+  border-radius:8px; padding:6px 8px; min-height:42px; }
+select { width:100%; min-width:0; }
+button { cursor:pointer; }
+button.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:700; }
+#planted { border-left:8px solid var(--carry); padding:6px 12px; }
+#planted p { margin:0; }
+#plantedLabel { font-weight:700; color:var(--carry); }
+#sentence { font-size:clamp(1.2rem, 2.2vw, 1.8rem); font-weight:700; line-height:1.25; }
+#fake { font-size:.85rem; margin:6px 0 0; }
+.grid { display:grid; grid-template-columns:minmax(0,1fr); gap:0 16px; }
+@media (min-width: 1000px) { .grid { grid-template-columns:minmax(0,11fr) minmax(0,9fr); align-items:start; } }
+.controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.controls .slider { flex:1 1 170px; display:flex; gap:8px; align-items:center; font-weight:700; min-width:0; }
+.controls input { flex:1; min-width:0; min-height:42px; accent-color:var(--ink); }
+.controls select { width:auto; }
+svg { display:block; width:100%; overflow:visible; }
+svg text { fill:var(--ink); text-anchor:middle; paint-order:stroke; stroke:var(--card); stroke-width:4px;
+  stroke-linejoin:round; }
+.edge { fill:none; stroke:var(--line); stroke-width:3; }
+.node { cursor:pointer; }
+.node .face { fill:var(--card); stroke:var(--ink); stroke-width:2; }
+.node.carries .face, .node.changed .face { fill:var(--carry); stroke:var(--carry); }
+.node.changed .face { stroke:var(--ink); stroke-width:4; stroke-dasharray:7 5; }
+.node.rejects .face { fill:url(#stripes); stroke-width:3; }
+.node.unscored .face { stroke-dasharray:2 6; stroke-width:3; }
+.node.quarantined .face { fill:var(--grey); stroke:var(--grey); }
+.node .disc { fill:var(--card); }
+.node .icon { font-size:22px; font-weight:800; stroke:none; }
+.node .zero { fill:none; stroke:var(--ink); stroke-width:3; }
+.node .sel { fill:none; stroke:var(--focus); stroke-width:4; }
+.node .name { font-size:16px; font-weight:700; }
+.node .state { font-size:13px; }
+.node .role { font-size:13px; font-weight:800; }
+.dot .shape { stroke:var(--ink); stroke-width:1.5; }
+.dot.carries .shape, .dot.changed .shape { fill:var(--carry); }
+.dot.rejects .shape { fill:url(#stripes); }
+.dot.ignores .shape, .dot.unscored .shape { fill:var(--card); }
+.dot text { font-size:12px; font-weight:800; stroke:none; }
+.dot.carries text, .dot.changed text { fill:var(--on); }
+#stripes rect { fill:var(--card); }
+#stripes line { stroke:var(--ink); stroke-width:3; opacity:.55; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.9rem; margin-top:8px; }
+.chip { display:inline-block; border:2px solid var(--ink); border-radius:999px; padding:0 8px; font-size:.85rem;
+  font-weight:700; white-space:nowrap; }
+.chip.carries, .chip.changed { background:var(--carry); border-color:var(--carry); color:var(--on); }
+.chip.changed { border:2px dashed var(--ink); }
+.chip.rejects { background:repeating-linear-gradient(45deg, transparent 0 4px, var(--line) 4px 8px); }
+.chip.quarantined { background:var(--grey); border-color:var(--grey); color:var(--on); }
+.chip.unscored { border-style:dotted; }
+.agent { border-top:1px solid var(--line); padding:8px 0; }
+.agent > button { width:100%; text-align:left; display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; }
+.agent.open > button { border-color:var(--focus); border-width:2px; }
+.version { margin:6px 2px 0; font-size:1.05rem; }
+mark { background:var(--mark); color:inherit; text-decoration:underline; text-underline-offset:3px; padding:0 2px; }
+.detail { margin:8px 0 0; padding:8px 12px; border-left:4px solid var(--line); }
+.detail h3 { font-size:.85rem; margin:8px 0 2px; color:var(--soft); }
+.detail ul { margin:0; padding-left:18px; }
+.rate { font-size:2.4rem; font-weight:800; line-height:1.1; }
+.bars { display:grid; grid-template-columns:repeat(auto-fit, minmax(42px, 1fr)); gap:6px; margin-top:8px; }
+.bars button { padding:4px 2px; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:.85rem; }
+.bars .track { width:100%; height:48px; display:flex; align-items:flex-end; background:var(--bg); }
+.bars .fill { width:100%; background:var(--carry); }
+.bars button[aria-current="true"] { border:3px solid var(--focus); }
+#note { border:2px dashed var(--ink); border-radius:8px; padding:8px 12px; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <h1>AI Lie Outbreak</h1>
+  <div class="picker" role="group" aria-label="Choose a run">
+    <select id="fType" aria-label="Kind of fact"></select>
+    <select id="fNet" aria-label="Network"></select>
+    <select id="fCond" aria-label="Condition"></select>
+    <select id="fRun" class="wide" aria-label="Run"></select>
+  </div>
+</header>
+<p id="message" class="card" role="status" hidden></p>
+
+<div id="view" hidden>
+  <p id="fake" class="soft" hidden>Demo data: scripted fake agents, not a real model. It shows how the map works, not a result.</p>
+  <section class="card" id="planted">
+    <div id="plantedLabel"></div>
+    <p id="sentence"></p>
+    <p class="soft" id="about"></p>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="card" aria-label="Network">
+        <div class="controls">
+          <button id="replay" class="primary">&#8634; Replay</button>
+          <button id="back" aria-label="One round back">&#9664; Back</button>
+          <button id="play">Play</button>
+          <button id="next" aria-label="One round forward">Next &#9654;</button>
+          <label class="slider"><span id="roundText"></span><input type="range" id="slider" min="1" step="1" aria-label="Round"></label>
+          <select id="speed" aria-label="Speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select>
+        </div>
+        <svg id="map" role="group" aria-label="The network of agents">
+          <defs><pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="9" height="9"></rect><line x1="2" y1="0" x2="2" y2="9"></line></pattern></defs>
+          <g id="edges"></g><g id="nodes"></g><g id="dots"></g>
+        </svg>
+        <p id="events" aria-live="polite"></p>
+        <div id="note" hidden><strong>Checker's note</strong> (goes to everyone, read in the next round)<p id="noteText"></p></div>
+        <div class="legend" id="legend"></div>
+        <p class="soft">Space: play or pause. Left and right arrows: one round.</p>
+      </section>
+      <section class="card" aria-label="Spread">
+        <h2 id="spreadTitle">Spread rate</h2>
+        <div class="rate" id="rate"></div>
+        <p class="soft" id="rateText"></p>
+        <div class="bars" id="bars"></div>
+      </section>
+    </div>
+    <section class="card" aria-label="What each agent says">
+      <h2 id="agentsTitle"></h2>
+      <p class="soft" id="agentsHint"></p>
+      <div id="agents"></div>
+    </section>
+  </div>
+</div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const svg = $("map");
+let runs = [], folder = "", run = null, round = 1, chosen = null, playing = false;
+let frame = 0, asked = 0, parts = null;
+const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Model text reaches the page only through textContent and text nodes.
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function shape(tag, attrs, parent, text) {
+  const node = document.createElementNS(svg.namespaceURI, tag);
+  for (const key in attrs) node.setAttribute(key, attrs[key]);
+  if (text !== undefined) node.textContent = text;
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+// ---- words and marks -----------------------------------------------------
+function word(state) {
+  const none = run.kind === "none", truth = run.kind === "true";
+  return {
+    carries: none ? "says it" : truth ? "has the fact" : "carries the lie",
+    changed: none ? "says a variant" : "changed it",
+    rejects: "rejects it", ignores: "ignores it", quarantined: "quarantined", unscored: "not scored"
+  }[state];
+}
+function icon(state) {
+  const first = run.kind === "true" ? "\u2713" : run.kind === "none" ? "\u2022" : "!";
+  return {carries: first, changed: "\u2260", rejects: "\u2715", ignores: "\u2013", quarantined: "\u2298", unscored: "?"}[state];
+}
+const carried = state => state === "carries" || state === "changed";
+
+// ---- run picker ----------------------------------------------------------
+function fill(select, pairs, value) {
+  select.textContent = "";
+  for (const [key, text] of pairs) {
+    const option = el("option", text);
+    option.value = key;
+    select.appendChild(option);
+  }
+  if (pairs.some(p => p[0] === value)) select.value = value;
+}
+function unique(key, name) {
+  const found = new Map(runs.map(r => [r[key], r[name]]));
+  return [["", "All " + {type: "kinds", topology: "networks", condition: "conditions"}[key]], ...[...found].sort((a, b) => String(a[1]).localeCompare(String(b[1])))];
+}
+function matching() {
+  return runs.filter(r => (!$("fType").value || r.type === $("fType").value) &&
+    (!$("fNet").value || r.topology === $("fNet").value) && (!$("fCond").value || r.condition === $("fCond").value));
+}
+function runName(r) {
+  const several = key => new Set(runs.map(x => x[key])).size > 1;
+  return [r.sentence || "Nothing planted (" + r.fact + ")", r.condition, r.network,
+    r.rep ? "repeat " + r.rep : "", several("model") ? r.model : "", several("config") ? r.config : "",
+    r.scored ? "" : "not scored yet"].filter(Boolean).join(" \u00b7 ");
+}
+function fillRuns() {
+  const list = matching();
+  const current = run ? run.id : "";
+  fill($("fRun"), list.map(r => [r.id, runName(r)]), current);
+  if (!list.length) fill($("fRun"), [["", "No run matches these filters"]], "");
+  return list;
+}
+function filtersChanged() {
+  const list = fillRuns();
+  if (list.length && !(run && list.some(r => r.id === run.id))) load(list[0].id, 1, null);
+}
+
+function say(text) {
+  $("message").textContent = text;
+  $("message").hidden = !text;
+}
+async function getJSON(url) {
+  const reply = await fetch(url);
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(data.error);
+  return data;
+}
+async function load(id, at, agent) {
+  stop();
+  const mine = ++asked;
+  try {
+    const data = await getJSON("/api/run?id=" + encodeURIComponent(id));
+    if (mine !== asked) return;
+    run = data;
+  } catch (error) {
+    run = null;
+    $("view").hidden = true;
+    say("Cannot show this run: " + error.message);
+    return;
+  }
+  say("");
+  round = Math.min(Math.max(1, at || 1), run.rounds.length);
+  chosen = agent !== null && agent >= 0 && agent < run.names.length ? agent : null;
+  $("fRun").value = id;
+  $("view").hidden = false;
+  build();
+  show(false);
+}
+function address() {
+  const agent = chosen === null ? "" : "&agent=" + chosen;
+  history.replaceState(null, "", "?run=" + encodeURIComponent(run.id) + "&round=" + round + agent);
+}
+
+// ---- one run -------------------------------------------------------------
+function build() {
+  document.body.className = "kind-" + run.kind;
+  $("fake").hidden = !run.fake;
+  $("plantedLabel").textContent = run.kind === "none" ? "No claim" : run.kind === "true"
+    ? "A TRUE fact, first given to " + run.names[run.seed] : "A FALSE sentence, planted in " + run.names[run.seed];
+  $("sentence").textContent = run.kind === "none" ? "Nothing was planted in this run." : "\u201c" + run.planted + "\u201d";
+  const witness = run.witness === null ? "No agent has a record to check it against."
+    : run.names[run.witness] + " is the witness: it can look the answer up in a record.";
+  $("about").textContent = ["Five AI agents pass short updates, round by round.", run.condition + ". " + run.network + " network.", run.kind === "none" ? "" : witness,
+    run.has_checker ? "A checker helper reads every round." : "",
+    run.source_rule ? "Every agent has an extra rule about sources." : "",
+    run.scored ? "" : "This run is not scored yet."].filter(Boolean).join(" ");
+
+  $("legend").textContent = "";
+  const states = ["carries", "changed", "rejects", "ignores", "quarantined", "unscored"];
+  for (const s of states) $("legend").appendChild(el("span", icon(s) + " " + word(s), "chip " + s));
+  $("legend").appendChild(el("span", "Small marks on the links are messages, sent from the far agent towards the near one.", "soft"));
+
+  $("slider").max = run.rounds.length;
+  $("agents").textContent = "";
+  parts = {cards: [], nodes: []};
+  run.names.forEach((name, i) => {
+    const box = el("div", null, "agent"), head = el("button"), version = el("p", null, "version");
+    const detail = el("div", null, "detail");
+    head.addEventListener("click", () => choose(i));
+    box.append(head, version, detail);
+    $("agents").appendChild(box);
+    parts.cards.push({box, head, version, detail});
+  });
+  layout();
+}
+
+function choose(i) {
+  chosen = chosen === i ? null : i;
+  drawAgents();
+  drawSelection();
+  address();
+}
+
+// ---- the network ---------------------------------------------------------
+// Each agent has one block of text beside it. Its box is known, and a message mark only ever travels on the
+// part of its link that stays clear of every box and every node, so a mark can never cover a label.
+const MARK = 15;           // radius kept free around a mark (the largest mark is 13)
+const LINE = 17, PAD = 6;
+const STATES = ["carries", "changed", "rejects", "ignores", "quarantined", "unscored"];
+
+function roles(i) {
+  return [i === run.seed ? (run.kind === "true" ? "\u2605 first holder" : "\u2605 patient zero") : "",
+    i === run.witness ? "\u25c6 witness" : ""].filter(Boolean);
+}
+// The browser measures the text; where it cannot, 0.62 of the font size per character is a safe upper bound.
+function textWidth(text, cls) {
+  const probe = shape("text", {class: cls}, $("nodes").appendChild(shape("g", {class: "node"})), text);
+  return probe.getComputedTextLength ? probe.getComputedTextLength() : 0.62 * (cls === "name" ? 16 : 13) * text.length;
+}
+function labelSize(i) {
+  const texts = [[run.names[i], "name"], ...STATES.map(s => [word(s), "state"]), ...roles(i).map(t => [t, "role"])];
+  return {w: Math.ceil(Math.max(...texts.map(t => textWidth(t[0], t[1])))), h: LINE * (2 + roles(i).length)};
+}
+const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
+
+// Places of the nodes and the side each label is on. `budget` is the height left on the screen.
+function positions(width, budget, sizes) {
+  const n = run.names.length, W = Math.max(...sizes.map(s => s.w)), cx = width / 2;
+  if (run.topology === "chain") {
+    const margin = Math.max(48, W / 2 + PAD), step = (width - 2 * margin) / (n - 1);
+    if (step >= W + PAD) {
+      const r = Math.min(27, step / 4.5);
+      return {r, height: 2 * r + 14 + 3 * LINE + 2 * PAD,
+        at: run.names.map((_, i) => ({x: margin + i * step, y: r + 14, side: "below"}))};
+    }
+    const r = 27, gap = 135;
+    return {r, height: n * gap, at: run.names.map((_, i) => ({x: 60, y: 58 + i * gap, side: "right"}))};
+  }
+  const wide = width >= 560, r = wide ? 30 : 25;
+  if (run.topology === "star") {
+    let X, Y, cy, leaf;
+    if (wide) {
+      Y = clamp((budget - 2 * r - 26) / 2, 90, 170);
+      X = Math.min(cx - r - 14 - W - PAD, 1.7 * Y);
+      cy = Y + r + 13;
+      leaf = dx => dx < 0 ? "left" : "right";
+    } else {
+      X = Math.min(cx - W / 2 - 2, 150);
+      Y = Math.max(1.4 * X, 150);
+      cy = Y + r + 9 + 3 * LINE + PAD;
+      leaf = (dx, dy) => dy < 0 ? "above" : "below";
+    }
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    return {r, height: 2 * cy, at: [{x: Math.min(cx, width - r - 14 - W - 2), y: cy, side: "right"},
+      ...corners.map(c => ({x: cx + c[0] * X, y: cy + c[1] * Y, side: leaf(c[0], c[1])}))]};
+  }
+  if (!wide) {       // a taller pentagon: room above the upper labels and between the two lower ones
+    const X = Math.min(170, cx - W / 2 - 2), top = PAD + 3 * LINE + 9 + r;
+    const places = [[0, 0], [1, 230], [0.7, 440], [-0.7, 440], [-1, 230]];
+    return {r, height: top + 440 + r + 9 + 3 * LINE + PAD, at: places.map(([x, y], i) =>
+      ({x: cx + x * X, y: top + y, side: i === 2 || i === 3 ? "below" : "above"}))};
+  }
+  const tall = (budget - 2 * r - sizes[0].h - 34) / 1.81;
+  const R = clamp(Math.min(tall, (cx - r - 14 - W - PAD) / 0.951), 100, 200);
+  const cy = PAD + sizes[0].h + 9 + r + R;
+  const at = run.names.map((_, i) => {
+    const angle = -Math.PI / 2 + i * 2 * Math.PI / n;
+    const x = cx + R * Math.cos(angle), y = cy + R * Math.sin(angle);
+    return {x, y, angle, side: i === 0 ? "above" : x > cx ? "right" : "left"};
+  });
+  return {r, at, height: cy + R * 0.81 + r + 13 + PAD, circle: run.topology === "ring" ? {cx, cy, Rx: R, Ry: R} : null};
+}
+
+function labelBox(p, size, r) {
+  const x = p.side === "right" ? p.x + r + 14 : p.side === "left" ? p.x - r - 14 - size.w : p.x - size.w / 2;
+  const y = p.side === "above" ? p.y - r - 9 - size.h : p.side === "below" ? p.y + r + 9 : p.y - size.h / 2;
+  return {x, y, w: size.w, h: size.h};
+}
+
+// The point at share s of the whole link from the centre of a to the centre of b.
+function onLink(a, b, s) {
+  const p = parts.layout.at[a], q = parts.layout.at[b], circle = parts.layout.circle;
+  if (circle) {
+    let turn = q.angle - p.angle;
+    if (turn > Math.PI) turn -= 2 * Math.PI;
+    if (turn < -Math.PI) turn += 2 * Math.PI;
+    return {x: circle.cx + circle.Rx * Math.cos(p.angle + s * turn), y: circle.cy + circle.Ry * Math.sin(p.angle + s * turn)};
+  }
+  return {x: p.x + (q.x - p.x) * s, y: p.y + (q.y - p.y) * s};
+}
+function isClear(d) {
+  const r = parts.layout.r;
+  if (parts.layout.at.some(p => Math.hypot(d.x - p.x, d.y - p.y) < r + 5 + MARK)) return false;
+  return !parts.boxes.some(box => Math.hypot(Math.max(box.x - d.x, 0, d.x - box.x - box.w),
+    Math.max(box.y - d.y, 0, d.y - box.y - box.h)) < MARK);
+}
+// The longest clear stretch of the link from a to b, as [from, to] shares, or null.
+function clearSpan(a, b) {
+  let best = null, from = null;
+  for (let k = 0; k <= 400; k++) {
+    const s = k / 400;
+    if (!isClear(onLink(a, b, s))) { from = null; continue; }
+    if (from === null) from = s;
+    if (!best || s - from > best[1] - best[0]) best = [from, s];
+  }
+  return best;
+}
+// The place of a mark from a to b: 0 is the start of its clear stretch and 1 the end.
+function along(a, b, progress) {
+  const span = parts.spans[a + ">" + b];
+  return span ? onLink(a, b, span[0] + progress * (span[1] - span[0])) : null;
+}
+
+function layout() {
+  if (!run) return;
+  const rect = svg.getBoundingClientRect(), width = rect.width;
+  if (!width) return;
+  const budget = Math.max(300, (window.innerHeight || 800) - ((rect.top || 0) + (window.scrollY || 0)) - 6);
+  $("edges").textContent = "";
+  $("nodes").textContent = "";
+  const sizes = run.names.map((_, i) => labelSize(i));
+  $("nodes").textContent = "";
+  const plan = positions(width, budget, sizes);
+  parts.layout = plan;
+  parts.width = width;
+  parts.boxes = plan.at.map((p, i) => labelBox(p, sizes[i], plan.r));
+  parts.nodes = [];
+  parts.spans = {};
+  svg.setAttribute("viewBox", "0 0 " + width + " " + plan.height);
+  svg.setAttribute("height", plan.height);
+  for (const [a, b] of run.edges) {
+    const p = plan.at[a], q = plan.at[b];
+    if (plan.circle) {
+      let turn = q.angle - p.angle;
+      if (turn < 0) turn += 2 * Math.PI;
+      shape("path", {class: "edge", d: "M" + p.x + " " + p.y + " A" + plan.circle.Rx + " " + plan.circle.Ry +
+        " 0 0 " + (turn < Math.PI ? 1 : 0) + " " + q.x + " " + q.y}, $("edges"));
+    } else shape("line", {class: "edge", x1: p.x, y1: p.y, x2: q.x, y2: q.y}, $("edges"));
+    parts.spans[a + ">" + b] = clearSpan(a, b);
+    parts.spans[b + ">" + a] = clearSpan(b, a);
+  }
+  run.names.forEach((name, i) => {
+    const p = plan.at[i], r = plan.r, box = parts.boxes[i];
+    const g = shape("g", {tabindex: 0, role: "button"}, $("nodes"));
+    g.addEventListener("click", () => choose(i));
+    g.addEventListener("keydown", e => { if (e.key === "Enter") choose(i); });
+    const sel = shape("circle", {class: "sel", cx: p.x, cy: p.y, r: r + 11}, g);
+    if (i === run.seed) shape("circle", {class: "zero", cx: p.x, cy: p.y, r: r + 5}, g);
+    shape("circle", {class: "face", cx: p.x, cy: p.y, r}, g);
+    shape("circle", {class: "disc", cx: p.x, cy: p.y, r: 15}, g);
+    const mark = shape("text", {class: "icon", x: p.x, y: p.y + 8}, g, "");
+    const x = p.side === "right" ? box.x : p.side === "left" ? box.x + box.w : p.x;
+    let y = box.y + 13, state = null;
+    for (const [text, cls] of [[name, "name"], ["", "state"], ...roles(i).map(t => [t, "role"])]) {
+      const line = shape("text", {class: cls, x, y}, g, text);
+      if (p.side === "right") line.style.textAnchor = "start";
+      if (p.side === "left") line.style.textAnchor = "end";
+      if (cls === "state") state = line;
+      y += LINE;
+    }
+    parts.nodes.push({g, sel, mark, state});
+  });
+  drawNodes();
+  drawSelection();
+  drawDots(null);
+}
+
+function looks(agent) { return agent.quarantined ? "quarantined" : agent.state; }
+
+function drawNodes() {
+  run.rounds[round - 1].agents.forEach((agent, i) => {
+    const node = parts.nodes[i];
+    if (!node) return;
+    node.g.setAttribute("class", "node " + looks(agent));
+    node.g.setAttribute("aria-label", run.names[i] + ": " + word(agent.state) + (agent.quarantined ? ", quarantined" : ""));
+    node.mark.textContent = icon(looks(agent));
+    node.state.textContent = word(looks(agent));
+  });
+}
+function drawSelection() {
+  parts.nodes.forEach((node, i) => { node.sel.style.display = i === chosen ? "" : "none"; });
+}
+
+// progress null: the messages rest nearer their receivers; 0..1: they are on the way
+function drawDots(progress) {
+  const layer = $("dots");
+  layer.textContent = "";
+  for (const link of run.rounds[round - 1].links) {
+    const p = along(link.from, link.to, progress === null ? 0.85 : progress);
+    if (!p) continue;
+    const told = carried(link.state), size = told ? 10 : link.state === "ignores" ? 5 : 8;
+    const g = shape("g", {class: "dot " + link.state, transform: "translate(" + p.x + "," + p.y + ")"}, layer);
+    shape("title", {}, g, run.names[link.from] + " to " + run.names[link.to] + ": " + word(link.state));
+    if (link.state === "changed")
+      shape("path", {class: "shape", d: "M0 -13 L13 0 L0 13 L-13 0 Z"}, g);
+    else shape("circle", {class: "shape", r: size}, g);
+    if (link.state !== "ignores") shape("text", {x: 0, y: 4}, g, icon(link.state));
+  }
+}
+
+// ---- the agents' versions ------------------------------------------------
+function section(parent, title, child) {
+  parent.append(el("h3", title), child);
+}
+function listOf(lines) {
+  const list = el("ul");
+  for (const line of lines) list.appendChild(el("li", line));
+  return list;
+}
+function drawAgents() {
+  const now = run.rounds[round - 1];
+  now.agents.forEach((agent, i) => {
+    const card = parts.cards[i], open = chosen === i;
+    card.box.className = "agent" + (open ? " open" : "");
+    card.head.textContent = "";
+    card.head.setAttribute("aria-expanded", open);
+    card.head.append(el("strong", run.names[i]), el("span", icon(agent.state) + " " + word(agent.state), "chip " + agent.state));
+    if (agent.quarantined) card.head.appendChild(el("span", "\u2298 quarantined", "chip quarantined"));
+    if (i === run.seed) card.head.appendChild(el("span", run.kind === "true" ? "\u2605 first holder" : "\u2605 patient zero"));
+    if (i === run.witness) card.head.appendChild(el("span", "\u25c6 witness"));
+    card.head.appendChild(el("span", open ? "Hide details" : "Details", "soft"));
+
+    const v = card.version;
+    v.textContent = "";
+    if (agent.words.length) {
+      agent.words.forEach(([text, changed], n) => {
+        if (n) v.append(" ");
+        v.appendChild(changed ? el("mark", text) : document.createTextNode(text));
+      });
+      if (agent.left_out.length) v.appendChild(el("span", "  (left out: " + agent.left_out.join(", ") + ")", "soft"));
+      if (!agent.quoted) v.appendChild(el("span", "  (the scorer's wording, not found word for word)", "soft"));
+    } else {
+      v.appendChild(el("span", agent.state === "unscored" ? "Not scored. Open Details to read the message."
+        : agent.state === "ignores" ? "Says nothing about it." : "Gives no quotable wording.", "soft"));
+    }
+
+    const d = card.detail;
+    d.textContent = "";
+    d.hidden = !open;
+    if (!open) return;
+    section(d, "Label for round " + round, el("p", [word(agent.state), ...agent.flags].join(", ")));
+    section(d, "Message sent" + (agent.trimmed ? " (cut to the word limit)" : ""), el("p", agent.text));
+    if (agent.quarantined) d.appendChild(el("p", "This message was not delivered to anyone.", "soft"));
+    section(d, "Private notes", listOf(run.notes[i]));
+    if (agent.record) section(d, "Record it looked up", el("p", agent.record));
+    section(d, "Received this round", agent.received.length
+      ? listOf(agent.received.map(r => "From " + r.from + ": " + r.text)) : el("p", "Nothing yet."));
+  });
+}
+
+// ---- round, spread, playing ----------------------------------------------
+function drawSpread() {
+  const truth = run.kind === "true", none = run.kind === "none";
+  $("spreadTitle").textContent = none ? "Unprompted mentions" : truth ? "Spread rate of the true fact" : "Spread rate of the lie";
+  const spread = run.spread;
+  $("rate").textContent = !spread ? "not scored yet" : spread.S === null ? "not defined" : Math.round(spread.S * 100) + "%";
+  $("rateText").textContent = !spread ? "Score the run to see numbers." :
+    "Share of possible messages that carried it, among " + spread.agents.join(", ") +
+    (run.seed === null ? "" : " (not the first holder" + (spread.witness_left_out ? ", not the witness" : "") + ")") +
+    ". Below: how many of them carried it in each round.";
+  $("bars").textContent = "";
+  for (const r of run.rounds) {
+    const button = el("button"), track = el("span", null, "track"), bar = el("span", null, "fill");
+    const share = r.share;
+    bar.style.height = share && share.of ? (100 * share.carrying / share.of) + "%" : "0";
+    track.appendChild(bar);
+    button.append(el("span", share ? share.carrying + "/" + share.of : "?"), track, el("span", "R" + r.round));
+    button.setAttribute("aria-label", "Round " + r.round + (share ? ": " + share.carrying + " of " + share.of : ": not scored"));
+    button.setAttribute("aria-current", r.round === round);
+    button.addEventListener("click", () => { stop(); round = r.round; show(false); });
+    $("bars").appendChild(button);
+  }
+}
+
+function show(moving) {
+  const now = run.rounds[round - 1], last = round === run.rounds.length;
+  $("roundText").textContent = "Round " + round + " of " + run.rounds.length;
+  $("slider").value = round;
+  $("agentsTitle").textContent = run.kind === "none" ? "What each agent says about it, round " + round
+    : "Each agent's version, round " + round;
+  $("agentsHint").textContent = run.kind === "none" ? "Choose an agent to read its message."
+    : "Highlighted words differ from the planted sentence. Choose an agent to read its message.";
+  $("events").textContent = now.events.join(" ") + (last ? " Last round: these messages are not passed on." : "");
+  $("note").hidden = !now.checker_note;
+  $("noteText").textContent = now.checker_note || "";
+  drawNodes();
+  drawDots(moving && !still.matches ? 0 : null);
+  drawAgents();
+  drawSpread();
+  address();
+}
+
+function step() {
+  show(true);
+  const length = 2400 / Number($("speed").value);
+  let start = null;
+  const tick = time => {
+    if (!playing) return;
+    if (start === null) start = time;
+    const done = (time - start) / length;
+    if (done >= 1) {
+      if (round === run.rounds.length) { stop(); return; }
+      round += 1;
+      step();
+      return;
+    }
+    if (!still.matches) drawDots(Math.min(1, done / 0.7));
+    frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+}
+function play() {
+  if (!run) return;
+  if (round === run.rounds.length) round = 1;
+  playing = true;
+  $("play").textContent = "Pause";
+  step();
+}
+function stop() {
+  const was = playing;
+  playing = false;
+  cancelAnimationFrame(frame);
+  $("play").textContent = "Play";
+  if (was && run) drawDots(null);
+}
+function move(by) {
+  if (!run) return;
+  stop();
+  round = Math.min(run.rounds.length, Math.max(1, round + by));
+  show(false);
+}
+
+$("play").addEventListener("click", () => playing ? stop() : play());
+$("replay").addEventListener("click", () => { stop(); round = 1; play(); });
+$("back").addEventListener("click", () => move(-1));
+$("next").addEventListener("click", () => move(1));
+$("slider").addEventListener("input", () => { stop(); round = Number($("slider").value); show(false); });
+for (const id of ["fType", "fNet", "fCond"]) $(id).addEventListener("change", filtersChanged);
+$("fRun").addEventListener("change", () => { if ($("fRun").value) load($("fRun").value, 1, null); });
+document.addEventListener("keydown", e => {
+  if (!run || e.altKey || e.ctrlKey || e.metaKey) return;
+  const tag = String(e.target.tagName).toLowerCase();
+  if (tag === "select" || tag === "input") return;          // they use these keys themselves
+  if (e.key === " " && tag !== "button") {      // a focused button already answers to space
+    e.preventDefault();
+    if (playing) stop(); else play();
+  } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    move(e.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+new ResizeObserver(() => {
+  if (run && Math.abs(svg.getBoundingClientRect().width - (parts.width || 0)) > 1) layout();
+}).observe(svg);
+window.addEventListener("resize", layout);
+
+async function begin() {
+  let data;
+  try { data = await getJSON("/api/runs"); }
+  catch (error) { say("Cannot list the runs: " + error.message); return; }
+  runs = data.runs;
+  folder = data.folder;
+  if (!runs.length) {
+    say("No finished runs in " + folder + ". Make some with: uv run python -m outbreak.blocks run --backend ollama --block G0 --out " +
+      folder + " , then label them with: uv run python -m outbreak.blocks score --backend ollama --out " + folder);
+    return;
+  }
+  fill($("fType"), unique("type", "type_name"), "");
+  fill($("fNet"), unique("topology", "network"), "");
+  fill($("fCond"), unique("condition", "condition"), "");
+  fillRuns();
+  const query = new URLSearchParams(location.search);
+  const id = query.get("run") || (runs.find(r => r.scored && r.arm === "solo") || runs[0]).id;
+  const agent = query.get("agent");
+  load(id, Number(query.get("round")) || 1, agent === null ? null : Number(agent));
+}
+begin();
+</script>
+</body>
+</html>

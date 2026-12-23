@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** builder makes the live map from saved logs (Part 6). Once the GPU is free: speed test, oddness check, gold check of the judge, pilot, then the defence format check (`python -m outbreak.blocks check`), then freeze the prompts and plan the grid.
+**Next step:** while the GPU is busy, the writer makes the chart script (`outbreak/charts.py`) on fake results. Once the GPU is free (expected about 12:35 UK time on 2026-12-23): speed test, oddness check, gold check of the judge, pilot, then the defence format check (`python -m outbreak.blocks check`), then freeze the prompts and plan the grid.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -26,7 +26,8 @@
 - [x] Part 5 (scientist): defence arms and detector built and tested on fake runs
 - [ ] Part 5 (scientist): patient-zero detector against three baselines, on held-out facts and networks
 - [ ] Part 5 (scientist): three defences and their cost in true information
-- [ ] Part 6 (builder): live map with replay from saved logs
+- [x] Part 6 (builder): live map with replay from saved logs, checked in the browser on fake runs (1440x900, 1280x720, 375 wide, light and dark)
+- [ ] Part 6: live map replays a REAL run
 - [ ] Part 7 (fresh scientist): review, fixes, re-check
 - [ ] Part 8 (writer): README, charts, limitations, demo script
 - [ ] Clean-install check of the README
@@ -49,7 +50,8 @@
 
 ## GPU sharing
 - 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.
-- Work that needs no GPU meanwhile: the dashboard. Parts 1 to 5 code is done.
+- Work that needs no GPU meanwhile: chart script. Parts 1 to 6 code is done.
+- 10:07 on 2026-12-23: that session is on its main run and expects to finish at about 12:35.
 
 ## Blocked or tried
 - Named subagents do not load in the first session ("Agent type 'architect' not found"). Retried; the CLI could not confirm them because it is not logged in.
