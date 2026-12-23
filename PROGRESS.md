@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** all 520 runs are made, labelled (judge `s4`, frozen) and analysed; `results/summary.json`, `results/detector.json`, `results/charts/` are current. Part 7: the fresh review is done (`REVIEW.md`) and all 11 findings are fixed and re-checked. Next is Part 8: the writer makes README, charts, limitations and the demo script from the results files, then a clean-install check. The user has round 3's 20 messages (`round3/user_sheet.csv`); run `label_check report --dir results/label_check/round3` when it is filled. Order to redo the numbers: `detector_eval --zero-shot ollama`, `analyse`, `charts --out results`. Server: port 11436, started with OLLAMA_NUM_PARALLEL=10 and OLLAMA_MODELS="/Users/deepak/Documents/Ollama Models".
+**Next step:** everything is built, run, reviewed and written up. The only thing left needs a person: fill the 20 blank rows of `results/label_check/round3/user_sheet.csv` (rules in `codebook.md` beside it), then run `uv run python -m outbreak.label_check report --dir results/label_check/round3`, then `analyse`, and put the accuracy in the README section "Can the labels be trusted?". Order to redo the numbers: `detector_eval --zero-shot ollama`, `analyse`, `charts --out results`. No server of ours is needed or left running for that, except Ollama for the zero-shot question.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -29,8 +29,8 @@
 - [x] Part 6 (builder): live map with replay from saved logs, checked in the browser on fake runs (1440x900, 1280x720, 375 wide, light and dark)
 - [x] Part 6: live map replays a REAL run (pilot run number0 chain false, checked in the browser, no console errors)
 - [x] Part 7 (fresh scientist): review, fixes, re-check
-- [ ] Part 8 (writer): README, charts, limitations, demo script
-- [ ] Clean-install check of the README
+- [x] Part 8 (writer): README, charts, limitations, demo script
+- [x] Clean-install check of the README: fresh clone, `uv sync`, all 29 test files pass, `analyse` and `charts` rebuild `summary.json`, the tables and the charts with no difference (`detector.json` and the label checks are read as saved), live map, one new run made, labelled and replayed, full rerun started for 20 seconds
 
 ## Decisions from the design (2026-12-23)
 - Fresh judge for the 100+ labels: a fresh Claude subagent (told to the user in setup).
@@ -58,7 +58,7 @@
 - **Speed:** 0.93 s per call with two processes side by side, not the 0.52 s of the speed test, whose prompts were too short. The plan uses 0.93 (`results/bench_real.json`): nothing cut, G2 on all four networks added, about 6.7 hours.
 
 ## Results (2026-12-23, after the review)
-All from `results/summary.json` and `results/detector.json`. "Exploratory" means not planned in DESIGN; those are under `after_review`.
+From `results/summary.json` and `results/detector.json`; the label checks, the audit and the reruns from `results/label_check/`, `results/audit/` and `results/rerun_check.json`. "Exploratory" means not planned in DESIGN; those are under `after_review`.
 - **Can the labels be trusted?** Checked by another AI (a fresh Claude), not by a person: all four user sheets are still blank. Four rounds. The four-label test failed in all four (0.73, 0.71, 0.82, 0.83; mark 0.85). After round 3 the criterion was changed to "carried or not", seen first and then tested on new runs: round 4 gave 0.88 (0.80 to 0.93), kappa 0.76, a pass whose interval reaches below the mark. Weak spots in round 4: authority facts 14 of 20, quarantine arm 8 of 13. A plain word rule with no AI, on the 16 facts that are not negations, gives the same picture (exploratory): checker cut 0.52, quarantine 0.03, source rule -0.04, Q2 -0.04.
 - **Audit** (four fresh judges, 1,060 sentences): our judge's `mutates` kept 132 of 314, `ignores` 386 of 534, decoys 206 of 212. Two fresh judges agree 0.95 on carried or not, 0.86 on four labels, and on 29 of 54 `mutates`.
 - **Q1 spread by type:** no difference shown (p 0.19, Holm 0.76). 4 facts per type can only show huge ones.
@@ -68,20 +68,20 @@ All from `results/summary.json` and `results/detector.json`. "Exploratory" means
 - **Q4 fact-checker** cuts spread by 0.53 (0.42 to 0.63), Holm p 0.00001; the same helper without the right answer -0.02. It holds the right answer, hears all and speaks to all, and in 37 of 40 runs it corrected the lie after round 1: it mostly stops a lie early. 18 of its 68 notes were false alarms on harmless facts. Lost truth 0.04 (-0.09 to 0.16) does not see those; a crude word count shows no loss (0.002, -0.029 to 0.030).
 - **Q4 quarantine** 0.064 (0.013 to 0.119), Holm 0.19; a random agent 0.093. On the same 20 cells -0.02 (-0.08 to 0.03): no sign that the monitor's choice beats a random one. A silenced agent's undelivered messages still count as spread; counted as not carried (rounds 2 to 5) the cuts are 0.137 and 0.189.
 - **Q4 source rule** -0.013 (-0.12 to 0.10): no effect seen. Obeyed in form (1,195 of 1,200 messages), less in truth: of 309 sentences passing on a claim the agent had only heard, 91 say "(note)" or "(record)".
-- **Second model** (ministral-3:3b): spread 0.287 against 0.635 for qwen3:8b on the same cells (audited labels: 0.246 against 0.640). The level does not carry over. Mutation on the audited labels: 0.13 (12 facts) against 0.10 (18 facts); on the 11 facts both have, 0.15 more (0.03 to 0.29). Our own judge said 0.37, which the audit did not support.
+- **Second model** (ministral-3:3b): spread 0.287 against 0.635 for qwen3:8b on the same cells (audited labels: 0.246 against 0.640). The level does not carry over. Mutation on the audited labels: 0.13 (12 facts) against 0.10 (18 facts); on the 11 facts both have, 0.14 more (0.03 to 0.29). Our own judge said 0.37, which the audit did not support.
 - **No-lie controls:** 0 of 600 messages were labelled as the lie.
 - **Not repeatable word for word:** two runs made again gave 9 to 17 of 30 equal messages (`results/rerun_check.json`). Exact numbers need the saved logs or cache.
 - **Two faults found on the way and fixed:** all 120 zero-shot replies had been unusable (cut-off essays, `results/zero_shot_first_try.json`); the "names only" leak test used one draw and now averages 200.
 - Trimmed messages: `source_rule` 2.4%, checker 2.2%, placebo 2.7%, other arms 0.8 to 1.7%, second model 1.5 to 2.5%. The 2% mark was for the format check.
 
 ## Review (Part 7, `REVIEW.md`)
-A fresh scientist reproduced the main numbers with its own scripts and found no leak. One blocker (Q2 reported without the witness check) and ten smaller findings. Fixed: 1 to 4, 8, 9, 11 by the lead (`outbreak/extra_checks.py`, matching intervals in the tests, `audited.mutation_checks`, DESIGN 3.1, 4.6, 7.3, 9.2, 16); 5, 6, 7, 10 by the scientist who owns them (`outbreak/extra_defences.py`, DESIGN 8, 10.3, 10.7, 11, 16). Four points in REVIEW.md were found to be slightly off: 5 agents' sentences do name a source; "swapping every other round" is not a rule (58% against 61%); the first undelivered message of a silenced agent is that of round 2; 2 placebo notes do attack the lie. The reviewer confirmed all four and closed the blocker. Its re-check (section 6) left one real point, the second model's mutation rate from our own judge, and small wording points: all fixed.
+A fresh scientist reproduced the main numbers with its own scripts and found no leak. One blocker (Q2 reported without the witness check) and ten smaller findings. Fixed: 1 to 4, 8, 9, 11 by the lead (`outbreak/extra_checks.py`, matching intervals in the tests, `audited.mutation_checks`, DESIGN 3.1, 4.6, 7.3, 9.2, 16); 5, 6, 7, 10 by the scientist who owns them (`outbreak/extra_defences.py`, DESIGN 8, 10.3, 10.7, 11, 16). Four points in REVIEW.md were found to be slightly off: 5 agents' sentences do name a source; "swapping every other round" is not a rule (58% against 61%); the first undelivered message of a silenced agent is that of round 2; 2 placebo notes do attack the lie. The reviewer confirmed all four and closed the blocker. Its re-check (section 6) left one real point, the second model's mutation rate from our own judge, and small wording points: all fixed. Its final check (section 7) closed those and gave 19 corrections to the README, all applied by the writer. Not explained: a single test warning seen once in `test_detector` and once in `test_evidence`; it did not come back in 6 full runs made to catch it.
 
 ## GPU sharing
 - 2026-12-23 13:11: the other session said \"GPU free\". Real runs may start.
 - Our own server: port 11436, started with `OLLAMA_HOST=127.0.0.1:11436 OLLAMA_MODELS=\"/Users/deepak/Documents/Ollama Models\" OLLAMA_NUM_PARALLEL=4 OLLAMA_NOPRUNE=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=30m ollama serve`. Set `OUTBREAK_OLLAMA_URL=http://127.0.0.1:11436`. Stop only this one at the end.
 - Speed (results/bench.json): 0.53 s per qwen3:8b agent call at 4 in parallel (1.00 s at 1), judge 1.10 s with the new prompt, ministral 0.31 s. The whole default grid and both additions fit.
-- 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.
+- 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. (Ours was moved to 11436, see above; 11434 is the user's own app.)
 - Work that needs no GPU meanwhile: none left. Parts 1 to 6 code and the chart script (`python -m outbreak.charts --out results`) are done and tested on fake runs.
 - 2026-12-23, 10:51: that session says NOT free yet. Its run has five arms and only the first had ended; its 12:35 estimate may slip. It will send "GPU free". A process ending is not enough: wait for the message. Until then also avoid heavy CPU use (no full test runs unless code changes).
 

@@ -24,7 +24,7 @@ A **p value** says how easily chance alone could give a gap this big. Small (und
 **Exploratory** means a check we thought of after planning. Treat it as a hint.
 
 ## How the experiment works
-- 5 agents, 6 rounds. Each round, each agent writes at most 45 words to its neighbours.
+- 5 agents, 6 rounds. Each round, each agent is asked to write at most 45 words to its neighbours. Messages over 60 words are cut.
 - Each agent starts with two private notes. One agent gets the planted sentence.
 - 4 network shapes (who can talk to whom):
 
@@ -39,7 +39,7 @@ chain   o-o-o-o-o        star    o   o        ring   a chain with
 - 20 invented facts of 5 kinds, 4 of each: number, date, cause, authority ("X University found..."), negation ("approved" or "never approved").
 - The lie run and the true run plant **the same sentence**. Only one thing differs: a record held by another agent, the **witness**. In the lie run the record says otherwise. In the true run it agrees.
 - The witness sees its record only after another agent's message has raised the subject.
-- Agents are never told that anything is true, false or an experiment.
+- The agents' instructions never say which sentence is true, or that this is an experiment. Only the fact-checker (question 4) tells them that something is wrong.
 - Main model: `qwen3:8b`. Second model: `ministral-3:3b`. Both run locally.
 - An AI judge (`qwen3:8b`) labels each message: repeats the sentence, changes it, rejects it, or ignores it. "Carries" means repeats or changes.
 - 520 runs and 14,640 agent messages in total.
@@ -54,13 +54,13 @@ Sources: `data/facts.json`, `results/summary.json`; design in [DESIGN.md](DESIGN
 |---|---|---|---|
 | Number | 0.72 (0.61 to 0.82) | 0.004 (0 to 0.012) | 0.12 (0.03 to 0.25) |
 | Date | 0.60 (0.42 to 0.77) | 0 (0 to 0) | 0.70 (0.03 to 1.37) |
-| Cause | 0.62 (0.37 to 0.83) | 0.01 (0 to 0.03) | 0.96 (0.19 to 2.05) |
+| Cause | 0.61 (0.37 to 0.82) | 0.01 (0 to 0.03) | 0.96 (0.19 to 2.05) |
 | Authority | 0.64 (0.51 to 0.78) | 0.06 (0 to 0.19) | 0.56 (0.12 to 0.99) |
-| Negation | 0.35 (0.15 to 0.56) | 0.33 (0.10 to 0.56) | 2.09 (1.31 to 3.06) |
+| Negation | 0.35 (0.14 to 0.56) | 0.33 (0.10 to 0.56) | 2.09 (1.31 to 3.06) |
 
 Source: `results/summary.json`. "Changed" uses labels from a second round of AI judging (the audit, below).
 
-**Spread.** No difference between kinds was shown (p 0.19, Holm p 0.76). Negation looks slower, but the test cannot tell that from chance.
+**Spread.** No difference between kinds was shown (p 0.19, Holm p 0.76). Negation spread least in our data, but the test cannot tell that from chance.
 
 **Change.** The planned test passed (p 0.008, Holm p 0.047). We still do not count it as an answer, for these reasons:
 
@@ -73,7 +73,7 @@ We made this call after seeing the data. It is the cautious choice.
 
 ![Spread of the lie on the chain, ring, star and full networks](results/charts/networks.png)
 
-Network shape (descriptive, not one of the tests): chain 0.57 (0.44 to 0.69), ring 0.66 (0.53 to 0.79), star 0.59 (0.46 to 0.72), full 0.52 (0.36 to 0.68). The ranges overlap widely. Source: `results/summary.json`.
+Network shape (descriptive, not one of the tests): chain 0.56 (0.44 to 0.69), ring 0.66 (0.53 to 0.79), star 0.59 (0.46 to 0.72), full 0.52 (0.36 to 0.68). The ranges overlap widely. Source: `results/summary.json`.
 
 ![How often the lie was changed, by number of steps from the source, in a chain network and in plain retelling](results/charts/mutation_by_step.png)
 
@@ -86,6 +86,8 @@ In a chain network the changed share was 0.02, 0.08, 0.12 and 0 at 1 to 4 steps 
 ![Share of agents carrying the lie and the matched true fact, round by round](results/charts/q2_spread_by_round.png)
 ![Spread of the lie minus spread of the true fact, overall and by kind](results/charts/q2_difference.png)
 
+The bars for single kinds rest on 4 facts each and are not tests. The date bar lies just above 0, but do not read it as a finding.
+
 | Comparison (difference in spread) | Value (95% range) |
 |---|---|
 | Lie minus true fact, the planned test (40 runs each) | -0.034 (-0.113 to 0.042), p 0.42 |
@@ -95,11 +97,11 @@ In a chain network the changed share was 0.02, 0.08, 0.12 and 0 at 1 to 4 steps 
 
 Source: `results/summary.json`.
 
-No difference was shown. The planned test had a good chance of finding a gap of 0.12 or more, not a smaller one.
+No difference was shown. The planned test had an 80% chance of finding a gap of 0.12. It could easily miss a smaller one.
 
 In the final round only, the lie trailed by 0.075 (p 0.078, all 80 runs) or 0.058 (p 0.45, planned 40). This was a side measure with no correction for extra testing.
 
-**The big catch.** The witness mostly did not speak up. Its record appeared in 77 of 80 lie runs. It rejected the lie at any time in only 21 of those 77. In 62 of them, its first message after seeing the record still passed the lie on. In 23 of those 62, it even denied its own record.
+**The big catch** (exploratory counts, added after the review). The witness mostly did not speak up. Its record appeared in 77 of 80 lie runs. It rejected the lie at any time in only 21 of those 77. In 62 of them, its first message after seeing the record still passed the lie on. In 23 of those 62, it even denied its own record.
 
 A real example, from `results/runs/qwen3-8b_c0_date0_chain_r0_false.jsonl`. The agent Cedar was told:
 
@@ -113,7 +115,7 @@ It then wrote:
 
 ## Question 3: can we find where it started?
 
-The detector is a small scoring model. It sees only the **last round** of messages and the network shape. It names the agent it thinks got the sentence first. With 5 agents, a random guess is right 0.20 of the time.
+The detector is a small scoring model. It sees the **last round** of messages, the network shape, and the AI judge's label of who carries the lie in that round. It does not see who spoke first. It names the agent it thinks got the sentence first. With 5 agents, a random guess is right 0.20 of the time.
 
 ![How often each method names the right source, from the last messages only](results/charts/q3_patient_zero.png)
 
@@ -127,6 +129,7 @@ The detector is a small scoring model. It sees only the **last round** of messag
 Source: `results/detector.json`.
 
 The detector was no better than the best simple guess (p 0.29).
+In the 40 runs with a witness record (right half of the chart) it was no better either: 0.18 (0.09 to 0.29), against 0.26 (0.19 to 0.33) for the best simple guess there.
 
 **Exploratory, with more information:**
 
@@ -138,13 +141,13 @@ The detector was no better than the best simple guess (p 0.29).
 
 Source: `results/summary.json`. Round 2 is the only round where the detector clearly wins. In rounds 3 to 6 it does not clearly beat a random carrier.
 
-**What this does not show:** that no method could do it from the last messages. We tried one detector and one direct question. Two of the detector's nine clues never occurred in the last round.
+**What this does not show:** that no method could do it from the last messages. We tried one detector and one direct question. Two of the detector's nine clues (who an agent says it heard from) stayed empty in every run.
 
 ## Question 4: which defence works best, and at what cost?
 The three defences:
 
 - **Fact-checker:** an extra helper that holds the right answer, reads everything and writes to everyone.
-- **Quarantine:** a monitor picks one agent after round 2. Nobody receives that agent's messages after that.
+- **Quarantine:** After the round 2 messages are written, a monitor picks one agent. From then on nobody receives that agent's messages, that round 2 message included.
 - **Source rule:** every agent must say where each claim came from.
 
 Two controls check what is really doing the work: the same helper **without** the right answer, and silencing a **random** agent.
@@ -153,17 +156,21 @@ Two controls check what is really doing the work: the same helper **without** th
 
 | Defence | Cut in spread of the lie (95% range) | True information lost (95% range) |
 |---|---|---|
-| Fact-checker | 0.53 (0.42 to 0.63), Holm p 0.00001 | 0.04 (-0.09 to 0.16) |
-| Helper without the answer | -0.02 (-0.07 to 0.03) | -0.02 (-0.06 to 0.01) |
-| Quarantine | 0.064 (0.013 to 0.119), Holm p 0.19 | 0.004 (-0.08 to 0.08) |
-| Random quarantine | 0.093 (0.013 to 0.184) | 0.01 (-0.08 to 0.10) |
-| Source rule | -0.013 (-0.12 to 0.10) | 0.04 (-0.07 to 0.16) |
+| Fact-checker (40 runs) | 0.53 (0.42 to 0.63), Holm p 0.00001 | 0.04 (-0.09 to 0.16) |
+| Helper without the answer (control, 20 runs) | -0.02 (-0.07 to 0.03) | -0.02 (-0.06 to 0.01) |
+| Quarantine (40 runs) | 0.064 (0.013 to 0.119), Holm p 0.19 | 0.004 (-0.08 to 0.08) |
+| Random quarantine (control, 20 runs) | 0.093 (0.013 to 0.184) | 0.01 (-0.08 to 0.10) |
+| Source rule (40 runs) | -0.013 (-0.12 to 0.10), Holm p 0.88 | 0.04 (-0.07 to 0.16) |
 
 Source: `results/summary.json`. "True information" is a second, true sentence planted in another agent. The measure is how much less it spread.
 
+Only the fact-checker passed the test. Quarantine's range lies just above 0, but it did not pass the stricter Holm test, and silencing a random agent did about as much. No defence showed a clear loss of true information, but the ranges allow a loss of up to 0.16.
+
+The numbers in the next three paragraphs are exploratory. Most were added after the review.
+
 **Fact-checker.** This is a best case: it already knows the truth. In 37 of 40 runs it corrected the lie right after round 1, so it mostly stopped the lie early. Its cost: 18 of its 68 notes were false alarms about harmless sentences. The "lost" column does not see those. A crude word count of the harmless sentences shows no loss (0.002, -0.029 to 0.030), but it cannot tell whether they got garbled.
 
-**Quarantine.** We saw no sign that the monitor's pick beats a random one (difference on the same 20 cases: -0.02, -0.08 to 0.03). The monitor picked the true source in 9 of 40 runs. A silenced agent still writes, and our spread measure counts those unread messages. Counting them as not carrying the lie (rounds 2 to 5), the cut is 0.137 for quarantine and 0.189 for random. Part of that is true by definition.
+**Quarantine.** We saw no sign that the monitor's pick beats a random one (difference on the same 20 cases: -0.02, -0.08 to 0.03). The monitor picked the true source in 9 of 40 runs. Pure chance would give about 8. A silenced agent still writes, and our spread measure counts those unread messages. Counting them as not carrying the lie (rounds 2 to 5), the cut is 0.137 for quarantine and 0.189 for random. Part of that is true by definition.
 
 **Source rule.** We saw no effect, and the range allows about 0.1 either way. Agents followed the rule in form (1,195 of 1,200 messages). But of 309 sentences passing on a claim the agent had only heard, 91 wrongly said "(note)" or "(record)".
 
@@ -174,10 +181,10 @@ On the same cases, with no witness record:
 
 | Model | Spread (95% range) | Changed share |
 |---|---|---|
-| `qwen3:8b` | 0.64 (0.50 to 0.77) | 0.10 (18 facts) |
+| `qwen3:8b` | 0.64 (0.50 to 0.76) | 0.10 (18 facts) |
 | `ministral-3:3b` | 0.25 (0.13 to 0.37) | 0.13 (12 facts) |
 
-Source: `results/summary.json`, audit labels. So the **level of spread does not carry over** between models. On the 11 facts where both could be measured, the small model changed the sentence more (by 0.15, range 0.03 to 0.29). On the first judge's labels, spread was 0.29 against 0.64. That judge put the small model's changed share at 0.37, which the audit did not support. The defences were not tested on the second model.
+Source: `results/summary.json`, audit labels. So the **level of spread does not carry over** between models. On the 11 facts where both could be measured, the small model changed the sentence more (by 0.14, range 0.03 to 0.29). This was not a planned test, so treat it as a hint. On the first judge's labels, spread was 0.29 against 0.63. That judge put the small model's changed share at 0.37, which the audit did not support. The defences were not tested on the second model.
 
 In runs where no lie was planted, 0 of 600 messages were labelled as the lie. Source: `results/summary.json`.
 
@@ -221,7 +228,7 @@ The full list is in [DESIGN.md](DESIGN.md) section 16. The review is in [REVIEW.
 
 ## Setup
 
-You need macOS or Linux, [uv](https://docs.astral.sh/uv/) and Python 3.12 or 3.13 (uv fetches it).
+You need macOS (Linux should work, but we did not test it), [uv](https://docs.astral.sh/uv/) and Python 3.12 or 3.13 (uv fetches it).
 
 ```sh
 # install
@@ -232,7 +239,7 @@ uv sync
 ./run_tests.sh
 ```
 
-Rebuild every number and chart from the saved logs. No model is needed.
+Rebuild `summary.json`, the tables and the charts from the saved logs. No model is needed. The detector results (`detector.json`) and the label checks are read as saved.
 
 ```sh
 uv run python -m outbreak.analyse
@@ -268,7 +275,7 @@ uv run python -m outbreak.dashboard --out tmp --port 8765
 
 ### Everything from scratch
 
-Plan for most of a day. You need both models (`qwen3:8b` is pulled above). On a Mac M4 Pro the run command estimated about 330 minutes for the agent messages alone (seen in testing, not saved in a results file). Labelling comes on top. The copied plan gives the same 520 runs in the same order. The `run` command shows the minutes left; it is safe to stop and run again. The exact numbers will differ (`results/rerun_check.json`). The second reading by fresh judges (`results/audit`) is not part of these commands, so change in wording in the new charts comes from the first AI judge alone.
+Plan for most of a day. You need both models (`qwen3:8b` is pulled above). For a Mac M4 Pro, the saved plan estimated 24,002 seconds, about 6.7 hours, for everything, labelling included (`results/plan.json`). The copied plan gives the same 520 runs. The tool counts 555 runs because the 35 pilot runs are in the plan twice (`results/plan.json`, block G0; 555 - 35 = 520). The `run` command shows the minutes left; it is safe to stop and run again. The exact numbers will differ (`results/rerun_check.json`). The second reading by fresh judges (`results/audit`) is not part of these commands, so change in wording in the new charts comes from the first AI judge alone.
 
 ```sh
 ollama pull ministral-3:3b
@@ -301,10 +308,10 @@ Start the dashboard first (see Setup). The map shows the five agents. Use **Play
 | Time | Click | Say |
 |---|---|---|
 | 0:00 | Open the [plain run](http://localhost:8765/?run=qwen3-8b_c0_date1_star_r0_false&round=1). | "Five AI agents write a visitor briefing. One has a wrong date in its notes: the telescope was installed in 1926. The record says 1934." |
-| 0:20 | Press **Play**. | "Watch it pass from the first agent, to the centre, to everyone." |
+| 0:20 | Press **Play**. | "Watch it pass from the first agent, to the centre, to everyone by round 3. Later some agents leave it out again." |
 | 0:50 | Open the [quarantine run, round 5](http://localhost:8765/?run=qwen3-8b_c0_date1_star_r0_quarantine&round=5). | "Here a monitor silenced one agent, Oak. It picked the wrong one. The lie still reached everyone." |
-| 1:15 | Open the [fact-checker run, round 2](http://localhost:8765/?run=qwen3-8b_c0_date1_star_r0_checker&round=2). | "Same lie, same network. A fact-checker that holds the right answer sent one note. Now all five reject it." |
-| 1:40 | Stay on the map. | "Can we trace the source from the last messages alone? No. Our detector was right 0.231 of the time, against 0.210 for a simple guess." |
+| 1:15 | Open the [fact-checker run, round 1](http://localhost:8765/?run=qwen3-8b_c0_date1_star_r0_checker&round=1), then press **Next**. | "Same lie, same network. After round 1, a fact-checker that holds the right answer writes to everyone: this is wrong. In round 2, all five reject the lie. Later it also wrongly 'corrects' a harmless fact about a beehive, so it is not free of mistakes." |
+| 1:40 | Stay on the map. | "Can we trace the source from the last messages alone? Our detector could not. It was right 0.231 of the time, against 0.210 for a simple guess." |
 | 1:50 | Stop. | "One big limit: 20 made-up facts and one main model, with labels no person has checked yet." |
 
 Numbers from `results/detector.json`. These three runs are chosen examples, not averages.

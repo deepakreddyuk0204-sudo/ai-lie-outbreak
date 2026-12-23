@@ -2,7 +2,7 @@
 
 I built none of this. I wrote my own scripts for the numbers. They read the raw logs and labels and do not import `metrics`, `analyse` or `stats`.
 Checks marked **exploratory** were not planned in DESIGN. They must not be reported as tests.
-Sections 1 to 5 are the first review. Statements in them that turned out to be wrong are corrected in place and marked **[corrected]**. Section 6 is the re-check of the fixes.
+Sections 1 to 5 are the first review. Statements in them that turned out to be wrong are corrected in place and marked **[corrected]**. Section 6 is the re-check of the fixes. Section 7 is the final check, with the README.
 
 **Short answer:** the numbers are right and I found no leak. One claim (Q2) does not mean what the design says it means. That is the one blocker. Several other claims need changed wording.
 
@@ -222,7 +222,7 @@ Owner: lead.
 
 **A. SHOULD FIX (lead). `PROGRESS.md`, "Second model": "mutation 0.37 against 0.10 (own judge's labels)".** DESIGN 7.3 says M is not read from our own judge. For the second model that judge is mostly wrong: the audit kept 58 of its 161 `mutates` messages (`solo`, `false` and `true` together). My numbers on the audited labels, `solo`, same cells:
 - 0.13 (12 facts) against 0.10 (18 facts).
-- On the 11 facts that both models have: +0.15 (0.03 to 0.29). With our own labels it is +0.33.
+- On the 11 facts that both models have: +0.14 (0.03 to 0.29). **[corrected]** I first wrote 0.15, by rounding 0.145 a second time. With our own labels it is +0.33.
 - Spread with audited labels: 0.246 against 0.640. That claim holds.
 
 **Fix:** use the audited rate, and add it to `summary.json`, where it is missing.
@@ -260,3 +260,106 @@ Every other number in PROGRESS "Results" matches a results file.
 ### Still not checked
 
 The live map, the other four chart images, the oddness check, the checker competence test, the source-rule trial, the audit answers themselves, and a rerun of a defence arm.
+
+## 7. Final check (2026-12-23, after commits 26fbc80 and 04e6d50)
+
+**Short answer:** A to E are closed. The README gives the right answer to all four questions, and I found no blocker. It needs 11 "should fix" and 8 minor changes. PROGRESS needs one minor change.
+
+### Open items A to E
+
+| Item | State | Why |
+|---|---|---|
+| A. Second model, mutation | **Closed** | The audited rates are in `summary.json` and match mine: 0.13 (12 facts), 0.10 (18 facts), spread 0.246 and 0.640. One rounding slip is left (P1 below). |
+| B. Silenced agent, round 6 | **Closed** | 0.137 (0.070 to 0.204) and 0.189 (0.100 to 0.282). DESIGN 8 now gives the right reason. |
+| C. Labels | **Closed** | Both Q2 charts, the Q3 chart, "rule (b)" and DESIGN 3.1 are changed. I looked at the three new images. |
+| D. Q3 line in PROGRESS | **Closed** | Rounds 3 to 6 are there. |
+| E. Trimmed messages, zero-shot replies | **Closed** | Both lines are right, and `zero_shot_first_try.json` holds the evidence. |
+
+All 2,219 older entries in `summary.json` kept their numbers. The tests are the same. `analyse` and `charts` on a copy give identical files. All 29 test files pass.
+
+### README: should fix
+
+**R1. Lines 57, 59, 76, 177, 180. Six numbers were rounded twice.**
+
+| Line | Says | Must say | In the file |
+|---|---|---|---|
+| 57 | 0.62 (0.37 to 0.83) | 0.61 (0.37 to 0.82) | 0.6149, 0.8246 |
+| 59 | 0.35 (0.15 to 0.56) | 0.35 (0.14 to 0.56) | 0.1448 |
+| 76 | chain 0.57 | chain 0.56 | 0.5647 |
+| 177 | 0.64 (0.50 to 0.77) | 0.64 (0.50 to 0.76) | 0.7649 |
+| 180 | 0.29 against 0.64 (first judge) | 0.29 against 0.63 | 0.6346 |
+| 180 | by 0.15 | by 0.14 | 0.1446 |
+
+**R2. Line 27. "Writes at most 45 words" is not true.** 3,655 of the 14,640 messages are longer (my count). None has more than 60, because the code cuts there. Replace the second sentence with:
+> Each round, each agent is asked to write at most 45 words to its neighbours. Messages over 60 words are cut.
+
+**R3. Line 42. Not true for the fact-checker runs.** Its note to the agents says "This is wrong". Replace with:
+> - The agents' instructions never say which sentence is true, or that this is an experiment. Only the fact-checker (question 4) tells them that something is wrong.
+
+**R4. Line 116. The detector gets more help than "only".** It is also told which messages carry the lie and which sentences are about it. Replace the second sentence with:
+> It sees the **last round** of messages, the network shape, and the AI judge's label of who carries the lie in that round. It does not see who spoke first.
+
+**R5. Line 129. The right half of the chart is not mentioned, and there the detector does worse.** Add after the sentence:
+> In the 40 runs with a witness record (right half of the chart) it was no better either: 0.18 (0.09 to 0.29), against 0.26 (0.19 to 0.33) for the best simple guess there.
+
+**R6. Lines 154 to 162. The controls have half as many runs, and the cost question has no answer in words.** A reader may also take the quarantine range (above 0) as a success. In the first column write:
+> Fact-checker (40 runs) / Helper without the answer (control, 20 runs) / Quarantine (40 runs) / Random quarantine (control, 20 runs) / Source rule (40 runs)
+
+Add ", Holm p 0.88" to the source rule's cut. Add after line 162:
+> Only the fact-checker passed the test. Quarantine's range lies just above 0, but it did not pass the stricter Holm test, and silencing a random agent did about as much. No defence showed a clear loss of true information, but the ranges allow a loss of up to 0.16.
+
+**R7. Lines 102, 164 to 168, 180. Exploratory numbers are not marked.** Line 102, first words:
+> **The big catch** (exploratory counts, added after the review).
+
+New line before line 164:
+> The numbers in the next three paragraphs are exploratory. Most were added after the review.
+
+Line 180, third and fourth sentence (with R1):
+> On the 11 facts where both could be measured, the small model changed the sentence more (by 0.14, range 0.03 to 0.29). This was not a planned test, so treat it as a hint. On the first judge's labels, spread was 0.29 against 0.63.
+
+**R8. Line 235. "Every number" is too strong.** `analyse` reads `detector.json` and the label checks. It does not make them again. Replace with:
+> Rebuild `summary.json`, the tables and the charts from the saved logs. No model is needed. The detector results (`detector.json`) and the label checks are read as saved.
+
+**R9. Line 271. Wrong order, and a number without a results file.** The command runs the defences before the no-lie, retelling and extra question 2 runs. We ran them after. The set of 520 runs is the same. The "330 minutes" breaks our own rule, and `plan.json` has an estimate. Replace the third to fifth sentence ("On a Mac" to "same order.") with:
+> For a Mac M4 Pro, the saved plan estimated 24,002 seconds, about 6.7 hours, for everything, labelling included (`results/plan.json`). The copied plan gives the same 520 runs.
+
+**R10. Line 306. The map does not show the note at round 2.** The note is on the round 1 screen. The round 2 screen says "The checker found nothing to correct." "One note" is right up to round 2, but the run has a second one after round 4, a false alarm about a beehive. Replace the row with:
+
+```
+| 1:15 | Open the [fact-checker run, round 1](http://localhost:8765/?run=qwen3-8b_c0_date1_star_r0_checker&round=1), then press **Next**. | "Same lie, same network. After round 1, a fact-checker that holds the right answer writes to everyone: this is wrong. In round 2, all five reject the lie." |
+```
+
+**R11. Line 87. The chart by kind invites a wrong reading.** The bar for dates lies fully above 0 (0.045, 0.013 to 0.101). Add under the chart:
+> The bars for single kinds rest on 4 facts each and are not tests. The date bar lies just above 0, but do not read it as a finding.
+
+### README: minor
+
+- **R12. Line 63.** The p value is about spread, not speed. Replace the last sentence with: "Negation spread least in our data, but the test cannot tell that from chance."
+- **R13. Line 98.** Say what "good chance" is: "The planned test had an 80% chance of finding a gap of 0.12. It could easily miss a smaller one."
+- **R14. Line 141, last sentence.** A few last messages do name another agent, but the detector's clues never picked that up. "Two of the detector's nine clues (who an agent says it heard from) stayed empty in every run."
+- **R15. Line 147.** The round 2 message is held back too. "After the round 2 messages are written, a monitor picks one agent. From then on nobody receives that agent's messages, that round 2 message included."
+- **R16. Line 166.** 9 of 40 needs its yardstick. "The monitor picked the true source in 9 of 40 runs. Pure chance would give about 8."
+- **R17. Line 224.** Nothing here was run on Linux. "You need macOS (Linux should work, but we did not test it), ..."
+- **R18. Line 304.** All five carry the lie in round 3 only. In rounds 4 to 6 some leave it out, and Play shows that. "Watch it pass from the first agent, to the centre, to everyone by round 3. Later some agents leave it out again."
+- **R19. Line 307.** "No." is stronger than line 141 allows. "Can we trace the source from the last messages alone? Our detector could not. It was right 0.231 of the time, against 0.210 for a simple guess."
+
+### PROGRESS: minor
+
+- **P1.** "0.15 more (0.03 to 0.29)" must be 0.14, as in R1. The line on the clean-install check (not yet committed when I read it) says `analyse` and `charts` rebuild "every number". See R8.
+
+### Checked and fine
+
+- **Every other README number** matches its file: value, range, count and run set.
+- **The quote:** both sentences are word for word in the log. Cedar is the witness, and it wrote its sentence in round 2, the first time it saw the record.
+- **Plain run:** Birch has 1926, Elm (the centre) has the record with 1934. Order: Birch, then Elm, then all five in round 3.
+- **Quarantine run, round 5:** Oak is silenced, Birch is the source, and all five carry the lie.
+- **Fact-checker run, round 2:** all five reject the lie.
+- **Commands:** all options, the fact name, the link format and all file links exist. `analyse` and `charts` also work without the audit files, and then use the first judge's labels, as line 271 says.
+
+### Not checked
+
+The page in a browser (I read its code and the data it draws), the commands that need a model, and an install from zero. One full test run printed a warning in `test_evidence`. It did not come back in 4 more full runs or alone. I do not know its cause.
+
+## 8. Closing note (by the lead, not the reviewer)
+
+R1 to R19 were applied to README.md by the writer, and P1 to PROGRESS.md by the lead. I checked every changed number again against `results/summary.json` and `results/detector.json`: all match. The reviewer has not read the README again after these changes. Two things stay open because they are not faults that can be fixed here: no person has labelled the 20 messages yet, and the single test warning seen twice has no known cause (it did not come back in 6 full runs).
