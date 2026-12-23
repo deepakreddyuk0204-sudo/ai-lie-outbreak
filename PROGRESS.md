@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** while the GPU is busy, the writer makes the chart script (`outbreak/charts.py`) on fake results. Once the GPU is free (expected about 12:35 UK time on 2026-12-23): speed test, oddness check, gold check of the judge, pilot, then the defence format check (`python -m outbreak.blocks check`), then freeze the prompts and plan the grid.
+**Next step:** once the GPU is free (expected about 12:35 UK time on 2026-12-23): speed test, oddness check, gold check of the judge, pilot, then the defence format check (`python -m outbreak.blocks check`), then freeze the prompts and plan the grid.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -50,7 +50,7 @@
 
 ## GPU sharing
 - 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.
-- Work that needs no GPU meanwhile: chart script. Parts 1 to 6 code is done.
+- Work that needs no GPU meanwhile: none left. Parts 1 to 6 code and the chart script (`python -m outbreak.charts --out results`) are done and tested on fake runs.
 - 10:07 on 2026-12-23: that session is on its main run and expects to finish at about 12:35.
 
 ## Blocked or tried
