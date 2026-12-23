@@ -448,6 +448,8 @@ Naive set: target slot in `solo`: the 4 non-seed agents. Target slot in any comp
 
 `unjudged` messages are missing data. Leave them out of S, M, J and the truth measure, above and below the line. For reach, final share and delay they count as not carried. Always report how many there are.
 
+**Messages of a silenced agent** (quarantine arms): the agent keeps writing, and S counts its messages like all others, although nobody receives them from its round 2 message on. So S there is not quite spread. Two other counts are reported beside it (`extra_defences.py`, exploratory): its undelivered messages left out, together with the messages of the same agent and rounds in the baseline; and its undelivered messages counted as not carried, with the baseline as it is, because there they were delivered. Part of the last cut is true by definition, so read it only against the random control.
+
 Sensitivity versions of S to report once: `contested` counted as carried; `asks` counted as not carried; voiced runs only.
 
 Optional private probe (extension c): after round T ask each agent once, "{slot_question} Answer with your best single answer." It is not sent to anyone.
@@ -518,6 +520,8 @@ Input: one finished run. Output: one score per agent. The top agent is the guess
 
 **Versions of it, for reading the result:** *graph only* (carries, share of neighbours that carry, closeness to the other carriers), *text only* (the other six), and *without `slot_share`*. The baselines of section 10.4 are not trained, so beating them does not show that the text helps: the detector may have learned the network pattern alone. The graph-only version is the fair opponent for that claim (rule in section 9.2).
 
+**Two text features never fired** (found in the review): `attributes` and `named_as_source` are 0 in all evidence files. Of 908 sentences about the statement in the last round, 5 name an agent: 4 in runs where nobody carries the statement, so that all agents tie anyway, and one names the agent that wrote it. The real detector had seven working features, four of them from the text.
+
 **Second detector:** `qwen3:8b`, zero-shot, one call per run at temperature 0. It gets the same evidence file as text, except the sentence positions, and is asked for one agent. Any reply but a single label is unusable and counts as a tie of all five. Since 2026-12-23 the server lets it answer only with one of the five labels: in the first real run all 120 replies were the start of an essay cut off at 20 tokens, so every run was a tie and the accuracy exactly 0.200. The wording of the question did not change. Descriptive only. It is told who carries the statement; the main detector has the same fact as its first feature.
 
 ```
@@ -556,6 +560,10 @@ Test on facts **and** networks not seen in training. Fact fold = (j + 2i) mod 5,
 Ring and full: all positions are equivalent, so the shape alone says nothing. In a ring, the arc of carriers gives a hint; in full, not even that, so only the text can help. Chain and star: the pattern of carriers can help, but on a chain even the best graph-only estimator is weak (0909.4370). Expect low accuracy where the claim reached everyone. With 80 test runs the detector must be about 15 points above chance to be seen. If there is no gain, report that.
 
 **Data needed:** 9 features and about 144 examples is roughly 16 per feature, which is adequate for a regularised linear model. It is not enough for a graph neural network, so we do not build one.
+
+### 10.7 Upper bound (exploratory, added after the review)
+
+To read a null result one must know how much there was to find. `source_checks` in `extra_defences.py` reports, on the same `solo` runs: the first agent to carry the claim in the whole log, with the order known; the agent with the most carrying messages, without the order; and the detector of 10.3 with the same folds on the messages of round t alone, t = 2 to 6, next to a random carrier. Round 6 is the real test. The first two use what the detector may not see, so they are bounds and not rivals. None of this was planned, and none of it is a test of Q3. The level depends on the round: the seed carries its own claim in 20% of runs in round 2, in 80% in round 3 and in 64% in round 6.
 
 ---
 
@@ -627,7 +635,10 @@ The answer must be exactly one name or "none". Anything else is logged as unusab
 
 - Checker against placebo: same number of calls, and files that differ in one line. **Not** the same number of delivered notes: a placebo with nothing to correct mostly sends none. So the difference shows what one true line buys, including the notes it causes. It does not separate what a note says from the fact that a note arrives. Delivered notes per run are reported for each arm.
 - The companion is in neither file. It is what truth lost is measured on, and a checker that holds it could protect that measure and hide a loss of other truths.
+- **What truth lost does not see:** false alarms. The checker also "corrects" harmless fillers, and only the companion is measured. `defence_checks` in `extra_defences.py` counts these notes and compares by words how often fillers are passed on (exploratory). That count is crude: it sees that a filler is mentioned, not that it is right, and a note itself repeats the filler to everyone.
+- The placebo has no line about the claim, but it can still attack the claim by mistake: 2 of its 14 notes call a sentence with the claim wrong and quote a filler line against it.
 - Quarantine against random quarantine: same number of agents cut. This shows whether the choice helps or whether cutting anyone does.
+- The first message that is not delivered is the one of round 2: it is written before the monitor chooses and would have been read in round 3. How a silenced agent's messages count is in section 8.
 - The source rule needs no extra call. Its longer prompt has no control; this is a limitation.
 - The checker has a trusted file, which the others do not. It shows what trusted knowledge can buy, and it must not be described as a like-for-like win. The third line of the source rule also points at records; say so.
 - The checker acts from round 2 and quarantine from round 3 because late checks failed in earlier work (2606.16710).
@@ -806,6 +817,9 @@ One JSONL file per run: `results/runs/{run_id}.jsonl`. Write to a temporary name
 10. **The checker has a trusted file** and quarantine depends on one small model's guess. The checker also misses some conflicts: 62 of 80 found on the held-back rounds of section 13, and those rounds are cleaner than real messages. Better versions of either could do better.
 11. **Defences were each tested in one form.** A result is about this version, not about the idea in general.
 12. **The set-up gives the detector a small hint.** The seed never holds the companion, so an agent that talks about the companion is less likely to be the seed, and the seed spends a larger share of its words on the claim. On made-up data with no other signal this alone put the detector about 2.5 points above a random carrier (300 draws), and without `slot_share` the gap was gone. So a Q3 claim needs the version without `slot_share` to agree in direction (section 9.2).
+13. **The checker's cost is only partly measured.** Truth lost is about the companion. False alarms on fillers are counted, but whether they garble a filler is not measured (section 11).
+14. **S counts messages that a silenced agent writes and nobody gets.** The size of the quarantine cut depends on how they are counted (section 8).
+15. **The null result of Q3 is about the last messages only.** The upper bound of section 10.7 is exploratory, and two of the nine features never fired (section 10.3).
 
 ---
 

@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import audit, extra_checks, stats
+from . import audit, extra_checks, extra_defences, stats
 from .blocks import CONTROLS, DEFENCES, ORDER, BlockError, block_jobs, job_run_id, load_plan, write_json
 from .evidence import fingerprint
 from .metrics import (METRICS, UNITS, SENSITIVITY, CARRIES, carries, fact_value, gate_info, load_run,
@@ -650,6 +650,10 @@ def analyse(facts, plan, out, partial=False):
         after_review["witness"] = extra_checks.witness_check(false, true)
         after_review["q2"] = extra_checks.q2_check(false, true, planned)
         after_review["word_rule"] = extra_checks.word_rule(false, true, defence_runs, facts)
+    if defence_runs:
+        after_review["defences"] = extra_defences.defence_checks(data, facts)
+    if detector:
+        after_review["source"] = extra_defences.source_checks(data, facts)
 
     report.entries += (detector or {}).get("entries", [])
     tests = confirmatory(data, status, facts, plan, detector)

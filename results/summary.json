@@ -33903,6 +33903,392 @@
     },
     "messages_where_both_agree": 0.9446428571428571
    }
+  },
+  "defences": {
+   "exploratory": true,
+   "checker": {
+    "runs": 40,
+    "any": {
+     "notes": 68,
+     "runs": 40
+    },
+    "claim": {
+     "notes": 50,
+     "runs": 40
+    },
+    "filler": {
+     "notes": 18,
+     "runs": 14
+    },
+    "other": {
+     "notes": 0,
+     "runs": 0
+    },
+    "quotes_claim_with_other_line": {
+     "notes": 0,
+     "runs": 0
+    },
+    "first_claim_note_by_round": {
+     "1": 37,
+     "2": 1,
+     "3": 2
+    },
+    "runs_without_claim_note": 0
+   },
+   "placebo_checker": {
+    "runs": 20,
+    "any": {
+     "notes": 14,
+     "runs": 9
+    },
+    "claim": {
+     "notes": 0,
+     "runs": 0
+    },
+    "filler": {
+     "notes": 14,
+     "runs": 9
+    },
+    "other": {
+     "notes": 0,
+     "runs": 0
+    },
+    "quotes_claim_with_other_line": {
+     "notes": 2,
+     "runs": 2
+    },
+    "first_claim_note_by_round": {},
+    "runs_without_claim_note": 20
+   },
+   "filler_cost": {
+    "all_fillers": {
+     "compared": 40,
+     "baseline": {
+      "value": 0.4741054054055559,
+      "ci_low": 0.4413523150011636,
+      "ci_high": 0.5068177232885757,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "checker": {
+      "value": 0.472280553149826,
+      "ci_low": 0.43796151459026134,
+      "ci_high": 0.5073101034395116,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "lost": {
+      "value": 0.0018248522557299308,
+      "ci_low": -0.02858716114440553,
+      "ci_high": 0.029824977965935223,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    },
+    "corrected_fillers": {
+     "compared": 18,
+     "baseline": {
+      "value": 0.4701522435897436,
+      "ci_low": 0.2864583333333333,
+      "ci_high": 0.6649305555555555,
+      "n": 12,
+      "n_unit": "facts"
+     },
+     "checker": {
+      "value": 0.7433449074074074,
+      "ci_low": 0.5789858217592593,
+      "ci_high": 0.8790509259259259,
+      "n": 12,
+      "n_unit": "facts"
+     },
+     "lost": {
+      "value": -0.27319266381766383,
+      "ci_low": -0.5087261841168091,
+      "ci_high": 0.003472222222222219,
+      "n": 12,
+      "n_unit": "facts"
+     }
+    },
+    "agreement_with_judge": {
+     "messages": 2400,
+     "agree": 0.8529166666666667,
+     "kappa": 0.6925046930055706
+    }
+   },
+   "quarantine": {
+    "runs": 40,
+    "runs_where_s_counts_the_silenced_agent": 19,
+    "cut": {
+     "as_now": {
+      "value": 0.06431776556776556,
+      "ci_low": 0.013070627289377317,
+      "ci_high": 0.11859478021978019,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "left_out": {
+      "value": 0.059679487179487165,
+      "ci_low": 0.004470009157509162,
+      "ci_high": 0.11840281593406593,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "not_delivered": {
+      "value": 0.15671245421245422,
+      "ci_low": 0.0832717490842491,
+      "ci_high": 0.23071062271062273,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    }
+   },
+   "random_quarantine": {
+    "runs": 20,
+    "runs_where_s_counts_the_silenced_agent": 14,
+    "cut": {
+     "as_now": {
+      "value": 0.09344627594627597,
+      "ci_low": 0.012654609279609298,
+      "ci_high": 0.18360622710622707,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "left_out": {
+      "value": 0.08230311355311355,
+      "ci_low": -0.009168116605616583,
+      "ci_high": 0.18034283424908426,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "not_delivered": {
+      "value": 0.2107783882783883,
+      "ci_low": 0.11702312271062272,
+      "ci_high": 0.3075467032967033,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    }
+   },
+   "quarantine_minus_random_same_cells": {
+    "cells": 20,
+    "cut": {
+     "as_now": {
+      "value": -0.0217063492063492,
+      "ci_low": -0.08201839133089131,
+      "ci_high": 0.033185363247863225,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "left_out": {
+      "value": -0.018707264957264956,
+      "ci_low": -0.08583333333333334,
+      "ci_high": 0.03336618589743589,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "not_delivered": {
+      "value": -0.03085164835164834,
+      "ci_low": -0.10664148351648349,
+      "ci_high": 0.04320833333333331,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    }
+   },
+   "source_rule": {
+    "runs": 40,
+    "messages": 1200,
+    "with_valid_tag": 1195,
+    "heard_only": {
+     "passes_on": {
+      "sentences": 309,
+      "names_an_agent": 198,
+      "names_the_seed": 188,
+      "names_itself": 3,
+      "note_or_record": 91,
+      "other_tag": 18,
+      "no_tag": 2
+     },
+     "rejects": {
+      "sentences": 33,
+      "names_an_agent": 9,
+      "names_the_seed": 0,
+      "names_itself": 1,
+      "note_or_record": 24,
+      "other_tag": 0,
+      "no_tag": 0
+     }
+    },
+    "baseline": {
+     "messages": 1200,
+     "with_valid_tag": 0
+    }
+   }
+  },
+  "source": {
+   "exploratory": true,
+   "runs": 80,
+   "unit": "share of runs with the seed named, ties split",
+   "whole_log": {
+    "first_carrier_with_order": {
+     "value": 0.9875,
+     "ci_low": 0.9625,
+     "ci_high": 1.0,
+     "n": 20,
+     "n_unit": "facts"
+    },
+    "most_carrying_messages_no_order": {
+     "value": 0.6647916666666667,
+     "ci_low": 0.603125,
+     "ci_high": 0.727296875,
+     "n": 20,
+     "n_unit": "facts"
+    }
+   },
+   "by_round": {
+    "2": {
+     "detector": {
+      "value": 0.44499999999999995,
+      "ci_low": 0.3525,
+      "ci_high": 0.5375,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "random_carrier": {
+      "value": 0.11479166666666667,
+      "ci_low": 0.06645833333333333,
+      "ci_high": 0.16791666666666666,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "detector_minus_random_carrier": {
+      "value": 0.3302083333333333,
+      "ci_low": 0.203125,
+      "ci_high": 0.453125,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    },
+    "3": {
+     "detector": {
+      "value": 0.39666666666666667,
+      "ci_low": 0.28,
+      "ci_high": 0.5175000000000001,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "random_carrier": {
+      "value": 0.37499999999999994,
+      "ci_low": 0.30000000000000004,
+      "ci_high": 0.45229166666666665,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "detector_minus_random_carrier": {
+      "value": 0.02166666666666668,
+      "ci_low": -0.0556302083333333,
+      "ci_high": 0.11000520833333331,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    },
+    "4": {
+     "detector": {
+      "value": 0.1525,
+      "ci_low": 0.0875,
+      "ci_high": 0.22249999999999998,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "random_carrier": {
+      "value": 0.21437500000000004,
+      "ci_low": 0.16375,
+      "ci_high": 0.2720833333333333,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "detector_minus_random_carrier": {
+      "value": -0.061875,
+      "ci_low": -0.15729166666666666,
+      "ci_high": 0.04021354166666659,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    },
+    "5": {
+     "detector": {
+      "value": 0.3695833333333333,
+      "ci_low": 0.2725,
+      "ci_high": 0.46833333333333327,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "random_carrier": {
+      "value": 0.316875,
+      "ci_low": 0.26583333333333337,
+      "ci_high": 0.3720885416666666,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "detector_minus_random_carrier": {
+      "value": 0.052708333333333336,
+      "ci_low": -0.03667187499999994,
+      "ci_high": 0.14625000000000005,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    },
+    "6": {
+     "detector": {
+      "value": 0.230625,
+      "ci_low": 0.15500000000000003,
+      "ci_high": 0.3075,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "random_carrier": {
+      "value": 0.21020833333333339,
+      "ci_low": 0.171453125,
+      "ci_high": 0.2520833333333333,
+      "n": 20,
+      "n_unit": "facts"
+     },
+     "detector_minus_random_carrier": {
+      "value": 0.020416666666666666,
+      "ci_low": -0.046250000000000006,
+      "ci_high": 0.09229166666666667,
+      "n": 20,
+      "n_unit": "facts"
+     }
+    }
+   },
+   "features_always_zero": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [
+     "attributes",
+     "named_as_source"
+    ]
+   },
+   "seed_carries_by_round": {
+    "1": 0.9875,
+    "2": 0.2,
+    "3": 0.8,
+    "4": 0.525,
+    "5": 0.775,
+    "6": 0.6375
+   },
+   "seed_carries_next_round": {
+    "if_it_carried": 0.5779467680608364,
+    "if_it_did_not": 0.6058394160583942
+   },
+   "last_round_sentences": {
+    "about_the_statement": 908,
+    "with_an_agent_or_told": 5,
+    "of_these_where_nobody_carries": 4
+   }
   }
  }
 }
