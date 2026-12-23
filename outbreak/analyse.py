@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import stats
+from . import audit, stats
 from .blocks import CONTROLS, DEFENCES, ORDER, BlockError, block_jobs, job_run_id, load_plan, write_json
 from .evidence import fingerprint
 from .metrics import (METRICS, UNITS, SENSITIVITY, CARRIES, carries, fact_value, gate_info, load_run,
@@ -256,6 +256,37 @@ def confirmatory(data, status, facts, plan, detector):
              "n_unit": "facts", "statistic": v["statistic"] if v else None,
              "statistic_unit": "F ratio" if k.startswith("Q1") else "mean per-fact difference",
              "detail": v or {}} for k, v in results.items()]
+
+
+def tests_without_type(kind, data, status, facts, plan, detector):
+    """DESIGN 7.3: the confirmatory tests again without one type of fact. A sensitivity check: raw p values only."""
+    out = {f for f, x in facts.items() if x["type"] == kind}
+    keep = lambda per: {f: v for f, v in per.items() if f not in out}
+    data = {name: [(j, r) for j, r in rows if r.start["fact_id"] not in out] for name, rows in data.items()}
+    if detector:
+        per = detector["per_fact"]
+        detector = {"per_fact": {"detector": keep(per["detector"]),
+                                 "baselines": {name: keep(b) for name, b in per["baselines"].items()}}}
+    return [{k: v for k, v in t.items() if k not in ("p_holm", "holm_family")}
+            for t in confirmatory(data, status, facts, plan, detector)]
+
+
+def audited_section(report, data, status, facts, plan, out):
+    """DESIGN 7.3: the main numbers and tests with a fresh judge's labels in place of our `mutates` and `ignores`.
+
+    The mutation rate is read from here. Q3 stays out: the detector was given our own labels. None without an audit.
+    """
+    table = audit.load(Path(out) / "audit")
+    if table is None:
+        return None
+    data = {name: [(j, audit.apply(r, facts, table)) for j, r in rows] for name, rows in data.items()}
+    solo = [r for b in ("G1", "G1R") for _, r in data.get(b, [])]
+    for level in ("all",) + tuple(TYPES):
+        group(report, "solo", "audited labels", level,
+              [r for r in solo if level in ("all", r.start["fact_type"])], metrics=("S", "M", "J", "speed"),
+              note="fresh judge's labels in place of our mutates and ignores")
+    return {"judge": json.loads((Path(out) / "audit" / "report.json").read_text(encoding="utf-8")),
+            "tests": confirmatory(data, status, facts, plan, None)}
 
 
 def detectable(tests):
@@ -582,6 +613,7 @@ def analyse(facts, plan, out, partial=False):
     without_flagged = without_flagged_section(report, solo, runs("G1") if status["G1"]["complete"] else [], facts,
                                               flagged_targets(facts, plan["models"]["main"], out))
     other_event = other_event_section(report, solo, runs("G1") if status["G1"]["complete"] else [], facts)
+    audited = audited_section(report, data, status, facts, plan, out)
     evidence_section(report, solo, false, true)
     defence_runs = {a: runs("G3", "G3C", arm=a) for a in DEFENCES + CONTROLS}
     defence_runs = {a: rs for a, rs in defence_runs.items() if rs}
@@ -608,6 +640,7 @@ def analyse(facts, plan, out, partial=False):
                    "wall_seconds": sum(r.end["wall_seconds"] for r in unique.values()),
                    "labels": sum(len(r.labels) for r in unique.values())},
         "entries": report.entries, "tests": tests, "detectable": detectable(tests), "defences": defences,
+        "audited": audited, "tests_without_negation": tests_without_type("negation", data, status, facts, plan, detector),
         "q1_without_flagged_facts": without_flagged, "q1_other_event_as_repeats": other_event})
 
     tables = out / "tables"

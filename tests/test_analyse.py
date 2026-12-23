@@ -116,6 +116,26 @@ def test_question_1_without_the_flagged_facts(summary, tmp_path):
     assert analyse.flagged_targets(FACTS, "fake-record", tmp_path) is None
 
 
+def test_tests_again_without_negation(pipeline, summary):
+    out, plan = pipeline
+    main, again = ({t["test"]: t for t in summary[k]} for k in ("tests", "tests_without_negation"))
+    assert list(main) == list(again) and not any("p_holm" in t for t in again.values())
+    assert {t["n"] for k, t in again.items() if k != "Q3"} == {16}
+    assert again["Q1 spread"]["detail"]["n_types"] == 4
+    values = {}
+    for job in blocks.block_jobs("G2", FACTS, plan):
+        if FACTS[job.fact_id]["type"] != "negation":
+            path = out / "runs" / f"{blocks.job_run_id(job, plan)}.jsonl"
+            values.setdefault((job.fact_id, job.arm), []).append(slow_spread(out, path))
+    left = {f for f, _ in values}
+    want = sum(sum(values[(f, "false")]) / 2 - sum(values[(f, "true")]) / 2 for f in left) / 16
+    assert again["Q2"]["statistic"] == pytest.approx(want) != main["Q2"]["statistic"]
+    detector = {"per_fact": {"detector": {f: 1.0 for f in FACTS},
+                             "baselines": {"random": {f: 0.5 + 0.02 * i for i, f in enumerate(FACTS)}}}}
+    q3 = analyse.tests_without_type("negation", {}, {}, FACTS, plan, detector)[3]
+    assert (q3["test"], q3["n"]) == ("Q3", 16)
+
+
 def test_another_event_can_be_counted_as_repeats(pipeline, summary):
     out, plan = pipeline
     job = next(j for j in blocks.block_jobs("G1", FACTS, plan))
