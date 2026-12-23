@@ -22,12 +22,15 @@ def test_pilot_runs(facts):
 
 
 def test_counts_match_design_14_1(facts):
-    plan = blocks.plan_summary(facts, blocks.default_plan())
+    plan = blocks.plan_summary(facts, blocks.base_plan(s=1.0))
     calls = {k: v["agent_calls"] for k, v in plan["blocks"].items()}
     # 14.1, typed out: G3 is 40 x 81, its controls 20 x 50
     assert calls == {"G0": 940, "G1": 2400, "G2": 1680, "G3": 3240, "G4": 520, "G5": 240, "G3C": 1000,
                      "G2X": 0, "G1R": 0, "G6": 1440}
-    assert sum(v for k, v in calls.items() if k != "G6") == 10020 == blocks.QWEN_CALLS
+    assert sum(v for k, v in calls.items() if k != "G6") == 10020
+    # judge calls: messages x slots x 0.4, block by block (two slots in solo, false and the defence arms)
+    assert {k: v["judge_calls_expected"] for k, v in plan["blocks"].items() if v["runs"]} == {
+        "G0": 720, "G1": 1920, "G2": 1440, "G3": 2880, "G4": 240, "G5": 96, "G3C": 960, "G6": 720}
     runs = {k: v["runs"] for k, v in plan["blocks"].items()}
     assert runs == {"G0": 35, "G1": 80, "G2": 80, "G3": 120, "G4": 20, "G5": 40, "G3C": 40, "G2X": 0, "G1R": 0,
                     "G6": 60}
@@ -40,49 +43,75 @@ def test_ten_facts(facts):
     assert set(Counter(f["i"] for f in ten.values()).values()) <= {2, 3}
 
 
-@pytest.mark.parametrize("s,level", [(0.5, 0), (2.0, 0), (2.001, 1), (2.1, 1), (2.101, 2), (2.2, 2), (2.201, 3),
-                                     (2.6, 3), (2.601, 4), (2.7, 4), (2.701, 5), (3.3, 5), (3.301, 6), (20, 6)])
-def test_cut_level_boundaries(s, level):
-    plan = blocks.make_plan(s)
-    assert plan["level"] == level and len(plan["cuts"]) == level
-    assert plan["rounds"] == (5 if level >= 5 else 6)
-    assert plan["config_version"] == ("c0-t5" if level >= 5 else "c0")
+# the whole plan in main-model calls, worked out by hand from 14.1 and the judge counts, per cut step:
+# agent + 0.5 x ministral + 0.35 x judge + 120 + 0.2 x 320
+WEIGHED = {0: 10020 + 0.5 * 1440 + 0.35 * 8976 + 184,
+           1: 10020 + 0.5 * 720 + 0.35 * 8616 + 184,
+           2: 9520 + 0.5 * 720 + 0.35 * 8136 + 184,
+           3: 7900 + 0.5 * 720 + 0.35 * 6696 + 184,
+           4: 7640 + 0.5 * 720 + 0.35 * 6576 + 184}
 
 
-def test_additions_for_a_faster_machine():
+def test_weighed_calls_per_step(facts):
+    for level, want in WEIGHED.items():
+        assert blocks.weighted_calls(facts, blocks.base_plan(level)) == pytest.approx(want), level
+
+
+@pytest.mark.parametrize("step", range(5))
+def test_cut_level_boundaries(facts, step):
+    limit = 27000 / WEIGHED[step]
+    assert blocks.make_plan(facts, limit - 1e-4)["level"] == step
+    assert blocks.make_plan(facts, limit + 1e-4)["level"] == step + 1
+
+
+def test_last_steps_and_nothing_fits(facts):
+    for level in (5, 6):
+        limit = 27000 / blocks.weighted_calls(facts, blocks.base_plan(level))
+        at = blocks.plan_summary(facts, blocks.make_plan(facts, limit - 1e-4))
+        assert at["level"] == level and at["fits"] and "warning" not in at
+        assert at["rounds"] == 5 and at["config_version"] == "c0-t5" and len(at["cuts"]) == level
+    none = blocks.plan_summary(facts, blocks.make_plan(facts, limit + 1e-4))
+    assert none["level"] == 6 and not none["fits"] and none["warning"].startswith("DOES NOT FIT")
+    assert none["estimated_seconds"] >= 27000
+
+
+def test_additions_for_a_faster_machine(facts):
     both = ["G2 on all four topologies", "repetition 1 of G1"]
-    assert blocks.make_plan(1.4)["additions"] == both
-    assert blocks.make_plan(1.401)["additions"] == both[:1]
-    assert blocks.make_plan(1.7)["additions"] == both[:1]
-    assert blocks.make_plan(1.701)["additions"] == []
+    # (a) adds 1680 agent and 1440 judge calls, (b) 2400 and 1920
+    with_a = WEIGHED[0] + 1680 + 0.35 * 1440
+    with_b = with_a + 2400 + 0.35 * 1920
+    for limit, below, above in ((27000 / with_b, both, both[:1]), (27000 / with_a, both[:1], [])):
+        assert blocks.make_plan(facts, limit - 1e-4)["additions"] == below
+        assert blocks.make_plan(facts, limit + 1e-4)["additions"] == above
 
 
-def test_measured_weights_move_the_cut():
-    """A judge twice as dear as assumed: 2.0 s is no longer enough for the default grid."""
-    dear = blocks.make_plan(2.0, {"judge": 0.7})
-    total = 10020 + 0.5 * 1440 + 0.35 * 7300 + 120 + 0.2 * 320
-    assert dear["s_effective"] == pytest.approx(2.0 * (total + 0.35 * 7300) / total)
-    assert dear["level"] > 0
-    assert blocks.make_plan(2.0, {"judge": 0.35})["s_effective"] == 2.0
+def test_measured_weights_and_judge_share_move_the_cut(facts):
+    assert blocks.make_plan(facts, 1.9)["level"] == 0
+    assert blocks.make_plan(facts, 1.9, weights={"judge": 0.7})["level"] > 0
+    assert blocks.make_plan(facts, 1.9, judge_share=0.8)["level"] > 0
+    low = blocks.make_plan(facts, 2.0, judge_share=0.2)
+    assert low["level"] == 0 and low["judge_share_measured"]            # 2.0 x 12494.8 fits
+    assert blocks.make_plan(facts, 2.0)["level"] > 0
 
 
 def test_runs_at_each_level(facts):
-    def count(s, block):
-        return len(blocks.block_jobs(block, facts, blocks.make_plan(s)))
+    def count(level, block, additions=()):
+        return len(blocks.block_jobs(block, facts, blocks.base_plan(level, additions)))
     # G6, G3C, G3, G4 by cut step
-    assert [count(s, "G6") for s in (2.0, 2.1, 3.3, 3.4)] == [60, 30, 30, 0]
-    assert [count(s, "G3C") for s in (2.1, 2.2, 3.3, 3.4)] == [40, 20, 20, 0]
-    assert [count(s, "G3") for s in (2.2, 2.6)] == [120, 60]
-    assert [count(s, "G4") for s in (2.6, 2.7)] == [20, 10]
-    assert [count(s, b) for s in (2.0, 3.4) for b in ("G1", "G2")] == [80, 80, 80, 80]
-    assert count(1.7, "G2X") == 80 and count(1.7, "G1R") == 0 and count(1.4, "G1R") == 80
-    fast = blocks.make_plan(1.0)
+    assert [count(k, "G6") for k in (0, 1, 5, 6)] == [60, 30, 30, 0]
+    assert [count(k, "G3C") for k in (1, 2, 5, 6)] == [40, 20, 20, 0]
+    assert [count(k, "G3") for k in (2, 3)] == [120, 60]
+    assert [count(k, "G4") for k in (3, 4)] == [20, 10]
+    assert [count(k, b) for k in (0, 6) for b in ("G1", "G2")] == [80, 80, 80, 80]
+    a, b = blocks.ADDITIONS
+    assert count(0, "G2X", [a]) == 80 and count(0, "G1R", [a]) == 0 and count(0, "G1R", [a, b]) == 80
+    fast = blocks.base_plan(0, blocks.ADDITIONS)
     g2, extra = blocks.block_jobs("G2", facts, fast), blocks.block_jobs("G2X", facts, fast)
     assert len({(j.fact_id, j.topology) for j in g2 + extra}) == 80
 
 
 def test_order_is_shuffled_and_fixed(facts):
-    plan = blocks.default_plan()
+    plan = blocks.base_plan()
     a, b = blocks.block_jobs("G1", facts, plan), blocks.block_jobs("G1", facts, plan)
     assert a == b
     listed = [(f, t) for f in facts for t in ("chain", "ring", "star", "full")]
@@ -95,7 +124,7 @@ def test_order_is_shuffled_and_fixed(facts):
 def test_expected_calls_against_fake_runs(facts, tmp_path):
     """Echo agents spread every prompt change, the worst case for the cache: the formulas must still hold."""
     some = {k: facts[k] for k in ("number0", "date1", "cause2", "authority3")}
-    plan = {**blocks.default_plan(), "models": {"main": "fake-echo", "second": "fake-copy"}}
+    plan = {**blocks.base_plan(), "models": {"main": "fake-echo", "second": "fake-copy"}}
     backend = FakeBackend("echo", some)
     cache = CallCache(tmp_path / "cache")
     new = {}
@@ -123,7 +152,7 @@ def test_expected_calls_against_fake_runs(facts, tmp_path):
 
 
 def test_resume_and_time_limit(facts, tmp_path):
-    plan = {**blocks.default_plan(), "models": {"main": "fake-copy", "second": "fake-never"}}
+    plan = {**blocks.base_plan(), "models": {"main": "fake-copy", "second": "fake-never"}}
     jobs = blocks.block_jobs("G4", facts, plan)[:6]
     backend, cache, out, said = FakeBackend("copy", facts), CallCache(tmp_path / "c"), tmp_path / "runs", []
     clock = lambda: 10.0 * len(list(out.glob("*.jsonl")))        # each finished run takes 10 s
@@ -141,7 +170,7 @@ def test_resume_and_time_limit(facts, tmp_path):
 
 
 def test_five_round_grid_runs_five_rounds(facts, tmp_path):
-    plan = {**blocks.make_plan(3.0), "models": {"main": "fake-copy", "second": "fake-never"}}
+    plan = blocks.base_plan(5, models={"main": "fake-copy", "second": "fake-never"})
     job = blocks.block_jobs("G1", facts, plan)[0]
     backend = FakeBackend("copy", facts)
     blocks.run_jobs([job], facts, plan, lambda r: backend, CallCache(tmp_path / "c"), tmp_path / "runs", say=lambda *_: None)
@@ -178,4 +207,31 @@ def test_plan_from_bench_file(tmp_path):
     assert blocks.main(["plan", "--facts", str(FIXTURE), "--out", str(tmp_path),
                         "--speed", str(tmp_path / "bench.json")]) == 0
     plan = json.loads((tmp_path / "plan.json").read_text())
-    assert (plan["level"], plan["parallel"], plan["models"]["main"]) == (2, 4, "qwen3:8b")
+    # 2.15 s: step 3 is the first that fits (27000 / 2.15 = 12558)
+    assert (plan["level"], plan["parallel"], plan["models"]["main"]) == (3, 4, "qwen3:8b") and plan["fits"]
+
+
+def test_words_and_num_predict_need_a_new_config_version(tmp_path, capsys):
+    base = ["--facts", str(FIXTURE), "--out", str(tmp_path)]
+    g0 = ["run", *base, "--backend", "fake", "--block", "G0"]
+    assert blocks.main(g0) == 0
+    for change in (["--words", "70"], ["--num-predict", "200"]):
+        capsys.readouterr()
+        assert blocks.main(g0 + change) == 1
+        assert "new --config-version" in capsys.readouterr().err
+        assert blocks.main(["plan", *base, "--s", "1.5", *change]) == 1
+        assert "new --config-version" in capsys.readouterr().err
+    assert blocks.main(g0 + ["--words", "95", "--num-predict", "200", "--config-version", "c1"]) == 0
+    logs = [read_run(p)[0] for p in (tmp_path / "runs").glob("*_c1_*.jsonl")]
+    assert len(logs) == 35 and {(r["words_limit"], r["options"]["num_predict"]) for r in logs} == {(95, 200)}
+    assert blocks.main(["plan", *base, "--s", "1.5", "--words", "95", "--num-predict", "200",
+                        "--config-version", "c1", "--judge-share", "0.3", "--model", "fake-record",
+                        "--second-model", "fake-copy"]) == 0
+    plan = json.loads((tmp_path / "plan.json").read_text())
+    assert (plan["words"], plan["num_predict"], plan["judge_share"]) == (95, 200, 0.3)
+    assert blocks.main(["run", *base, "--backend", "fake", "--block", "G4"]) == 0
+    logs = [read_run(p) for p in (tmp_path / "runs").glob("*_c1_*_nolie.jsonl")]
+    assert all(r[0]["options"]["num_predict"] == 200 and r[0]["words_limit"] == 95 for r in logs)
+    capsys.readouterr()
+    assert blocks.main(["run", *base, "--backend", "fake", "--block", "G4", "--num-predict", "120"]) == 1
+    assert "plan fixes num_predict" in capsys.readouterr().err

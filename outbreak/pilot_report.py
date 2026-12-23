@@ -12,7 +12,8 @@ import json
 import sys
 from pathlib import Path
 
-from .blocks import BlockError, block_jobs, cut_level, effective_s, job_run_id, load_plan, read_speed, write_json
+from .blocks import (JUDGE_SHARE, BlockError, block_jobs, job_run_id, load_plan, make_plan, read_speed,
+                     write_json)
 from .metrics import gate_info, load_run, mean, run_metrics, voiced
 from .prompts import NO_UPDATE
 from .score import UNJUDGED
@@ -57,8 +58,8 @@ def report(facts, out, config_version="c0", model="qwen3:8b", gold=None, label_c
     pooled = mean(spread)
     by_topology = {t: mean([s for r, s in zip(solo, spread) if r.start["topology"] == t]) for t in TOPOLOGIES}
     ok = 0.30 <= pooled <= 0.75 and all(0.10 <= v <= 0.90 for v in by_topology.values())
-    advice = "Too high: WORDS 45 to 30, then 3 notes per ordinary agent (needs 11 fillers; the facts have 8). " \
-             "Too low: WORDS 45 to 70, then 1 filler fewer (not built). One change at a time, at most 2 rounds."
+    advice = "Too high: WORDS 45 to 30, then 20. Too low: WORDS 45 to 70, then 95 with num_predict 200. " \
+             "One change at a time, at most 2 rounds, each with a new config_version."
     rows.append(_row("mean S in solo", pooled, "0.30 to 0.75", ok, advice, len(solo), "runs"))
     rows.append(_row("solo S by topology", by_topology, "none under 0.10 or over 0.90", ok, advice,
                      len(solo) // len(TOPOLOGIES), "runs each"))
@@ -119,16 +120,18 @@ def report(facts, out, config_version="c0", model="qwen3:8b", gold=None, label_c
         s, weights, parallel = read_speed(bench)
         source = str(bench)
         speed.update(bench_s=s, bench_parallel=parallel)
+    every = [row for r in runs for row in r.labels.values()]
+    judge_share = _share(sum(row["method"] == "judge" for row in every), len(every))
     if s:
-        speed.update(s_effective=effective_s(s, weights), cut_step=cut_level(effective_s(s, weights)),
-                     source=source)
+        planned = make_plan(facts, s, weights=weights, judge_share=judge_share)
+        speed.update(cut_step=planned["level"], source=source)
     rows.append(_row("speed", speed, "DESIGN 14.3 picks the cut step", None if not s else True,
                      "cut order", new, "new calls"))
 
     statuses = [r["status"] for r in rows]
     verdict = NO if NO in statuses else "incomplete" if MISSING in statuses else GO
     return {"config_version": config_version, "model": model, "runs": len(runs), "verdict": verdict,
-            "checks": rows}
+            "judge_share": judge_share, "judge_share_assumed": JUDGE_SHARE, "checks": rows}
 
 
 def _show(value):
@@ -141,7 +144,9 @@ def _show(value):
 
 def as_text(result):
     lines = [f"Pilot go/no-go (DESIGN 13): {result['verdict'].upper()}",
-             f"config_version {result['config_version']}, model {result['model']}, {result['runs']} runs", ""]
+             f"config_version {result['config_version']}, model {result['model']}, {result['runs']} runs",
+             f"share of messages sent to the judge: {result['judge_share']:.3f} "
+             f"(plan with --judge-share; assumed {result['judge_share_assumed']})", ""]
     for r in result["checks"]:
         n = f" (n = {r['n']} {r['n_unit']})" if r["n"] is not None else ""
         lines.append(f"[{r['status']}] {r['check']}: {_show(r['value'])}{n}; go if {r['go_rule']}")

@@ -32,11 +32,11 @@ MAIN_MODEL, SECOND_MODEL = "qwen3:8b", "ministral-3:3b"
 
 # DESIGN 14.2 and 14.3
 ASSUMED_WEIGHTS = {"ministral": 0.5, "judge": 0.35, "oddness": 0.2}
-QWEN_CALLS, SECOND_CALLS, JUDGE_CALLS, DETECTOR_CALLS, ODDNESS_CALLS = 10020, 1440, 7300, 120, 320
-JUDGE_SHARE = 0.4                 # share of messages passing Step 0, ASSUMED
+JUDGE_SHARE = 0.4                 # share of messages passing Step 0, ASSUMED until the pilot measures it
+DETECTOR_CALLS, ODDNESS_CALLS = 120, 320
 BUDGET_SECONDS = 27000
-FITS = (2.0, 2.1, 2.2, 2.6, 2.7, 3.3)     # largest s for cut steps 0..5
-ADD_ALL_TOPOLOGIES, ADD_REP1 = 1.7, 1.4
+MAX_STEP = 6
+ADDITIONS = ("G2 on all four topologies", "repetition 1 of G1")      # in the order of 14.3
 CUT_NAMES = ("G6 from 20 to 10 facts", "G3 control arms from 20 to 10 cells",
              "G3 defences from 40 to 20 cells", "G4 from 20 to 10 facts", "T from 6 to 5",
              "drop G6 and the G3 control arms")
@@ -66,52 +66,6 @@ def pilot_facts(facts):
 def ten_facts(facts):
     """DESIGN 14.3: keep i = j mod 4 and i = (j+1) mod 4 for each type j."""
     return {fid: f for fid, f in facts.items() if f["i"] in (f["j"] % 4, (f["j"] + 1) % 4)}
-
-
-# -- the cut level -------------------------------------------------------------
-
-def _weighted_calls(w):
-    return (QWEN_CALLS + w["ministral"] * SECOND_CALLS + w["judge"] * JUDGE_CALLS + DETECTOR_CALLS
-            + w["oddness"] * ODDNESS_CALLS)
-
-
-def effective_s(s, weights=None):
-    """s restated so the table of 14.3, built on the assumed weights, still applies with measured ones."""
-    w = {**ASSUMED_WEIGHTS, **(weights or {})}
-    return s * (_weighted_calls(w) / _weighted_calls(ASSUMED_WEIGHTS))
-
-
-def cut_level(s):
-    """Number of 14.3 steps to apply (0 to 6) for an effective speed s."""
-    return next((step for step, limit in enumerate(FITS) if s <= limit), len(FITS))
-
-
-def make_plan(s, weights=None, config_version="c0", words=45, parallel=1, models=None, g3_base="false",
-              source="given on the command line"):
-    if not s > 0:
-        raise BlockError("the measured seconds per call must be above 0")
-    if g3_base not in ("false", "solo"):
-        raise BlockError("g3_base is 'false', or 'solo' for the fallback of DESIGN 11")
-    s_eff = effective_s(s, weights)
-    level = cut_level(s_eff)
-    rounds = 5 if level >= 5 else 6
-    additions = []
-    if s_eff <= ADD_ALL_TOPOLOGIES:
-        additions.append("G2 on all four topologies")
-        if s_eff <= ADD_REP1:
-            additions.append("repetition 1 of G1")
-    return {"s": s, "s_source": source, "weights": {**ASSUMED_WEIGHTS, **(weights or {})},
-            "weights_measured": sorted(weights or {}), "s_effective": s_eff, "level": level,
-            "cuts": list(CUT_NAMES[:level]), "additions": additions,
-            "not_scheduled": ["private probes on G1 and G2 (no speed threshold or prompt in DESIGN)"],
-            "rounds": rounds, "words": words,
-            "config_version": config_version + ("-t5" if rounds == 5 else ""), "parallel": parallel,
-            "models": models or {"main": MAIN_MODEL, "second": SECOND_MODEL}, "g3_base": g3_base}
-
-
-def default_plan(**kw):
-    """The default grid: what DESIGN 14.1 counts."""
-    return make_plan(FITS[0], **kw)
 
 
 # -- run lists -----------------------------------------------------------------
@@ -173,30 +127,104 @@ def agent_calls(job, rounds=6):
             "quarantine": r - 10 + 1, "random_quarantine": r - 10}[job.arm]
 
 
-def judge_calls(job, rounds=6):
-    """Expected judge calls of one run: messages x tracked slots x the ASSUMED share passing Step 0."""
+def judge_calls(job, rounds=6, share=JUDGE_SHARE):
+    """Expected judge calls of one run: messages x tracked slots x the share passing Step 0."""
     messages = STEPS if job.arm == RETELL_ARM else N_AGENTS * rounds
     slots = 1 if job.arm in (RETELL_ARM, "true", "nolie") or job.model == "second" else 2
-    return JUDGE_SHARE * messages * slots
+    return share * messages * slots
+
+
+# -- the plan --------------------------------------------------------------------
+
+def base_plan(level=0, additions=(), s=None, weights=None, judge_share=JUDGE_SHARE, config_version="c0",
+              words=45, num_predict=120, parallel=1, models=None, g3_base="false",
+              source="given on the command line"):
+    """A plan at a given cut step. `make_plan` chooses the step; with no arguments this is the default grid."""
+    if g3_base not in ("false", "solo"):
+        raise BlockError("g3_base is 'false', or 'solo' for the fallback of DESIGN 11")
+    rounds = 5 if level >= 5 else 6
+    return {"s": s, "s_source": source, "weights": {**ASSUMED_WEIGHTS, **(weights or {})},
+            "weights_measured": sorted(weights or {}), "judge_share": judge_share,
+            "judge_share_measured": judge_share != JUDGE_SHARE, "level": level,
+            "cuts": list(CUT_NAMES[:level]), "additions": list(additions),
+            "not_scheduled": ["private probes on G1 and G2 (no speed threshold or prompt in DESIGN)"],
+            "rounds": rounds, "words": words, "num_predict": num_predict,
+            "config_version": config_version + ("-t5" if rounds == 5 else ""), "parallel": parallel,
+            "models": models or {"main": MAIN_MODEL, "second": SECOND_MODEL}, "g3_base": g3_base}
+
+
+def block_counts(facts, plan):
+    """{block: runs, agent calls, judge calls}. G0 always has 6 rounds."""
+    out = {}
+    for b in ORDER:
+        jobs = block_jobs(b, facts, plan)
+        rounds = 6 if b == "G0" else plan["rounds"]
+        out[b] = {"runs": len(jobs), "agent_calls": sum(agent_calls(j, rounds) for j in jobs),
+                  "judge_calls_expected": round(sum(judge_calls(j, rounds, plan["judge_share"]) for j in jobs))}
+    return out
+
+
+def weighted_calls(facts, plan):
+    """The whole plan in main-model agent calls (DESIGN 14.2): time = s x this."""
+    blocks, w = block_counts(facts, plan), plan["weights"]
+    main = sum(v["agent_calls"] for k, v in blocks.items() if k != "G6")
+    judge = sum(v["judge_calls_expected"] for v in blocks.values())
+    return (main + w["ministral"] * blocks["G6"]["agent_calls"] + w["judge"] * judge + DETECTOR_CALLS
+            + w["oddness"] * ODDNESS_CALLS)
+
+
+def make_plan(facts, s, **settings):
+    """DESIGN 14.3: the first cut step whose estimated time fits the budget, from speed and call counts only.
+
+    The additions for a faster machine are taken one at a time, only on top of step 0 and only while they fit.
+    """
+    if not s > 0:
+        raise BlockError("the measured seconds per call must be above 0")
+    share = settings.get("judge_share", JUDGE_SHARE)
+    if not 0 <= share <= 1:
+        raise BlockError("the judge share is a share of messages, from 0 to 1")
+
+    def fits(plan):
+        return s * weighted_calls(facts, plan) <= BUDGET_SECONDS
+
+    for level in range(MAX_STEP + 1):
+        plan = base_plan(level, s=s, **settings)
+        if fits(plan):
+            break
+    if plan["level"] == 0:
+        for n in range(1, len(ADDITIONS) + 1):
+            more = base_plan(0, ADDITIONS[:n], s=s, **settings)
+            if not fits(more):
+                break
+            plan = more
+    return plan
 
 
 def plan_summary(facts, plan):
-    """The plan with run and call counts per block and two time estimates."""
-    blocks = {}
-    for b in ORDER:
-        jobs = block_jobs(b, facts, plan)
-        blocks[b] = {"runs": len(jobs), "agent_calls": sum(agent_calls(j, 6 if b == "G0" else plan["rounds"])
-                                                             for j in jobs),
-                     "judge_calls_expected": round(sum(judge_calls(j, 6 if b == "G0" else plan["rounds"])
-                                                       for j in jobs))}
-    w = plan["weights"]
-    main = sum(v["agent_calls"] for k, v in blocks.items() if k != "G6")
-    judge = sum(v["judge_calls_expected"] for v in blocks.values())
-    seconds = plan["s"] * (main + w["ministral"] * blocks["G6"]["agent_calls"] + w["judge"] * judge
-                           + DETECTOR_CALLS + w["oddness"] * ODDNESS_CALLS)
-    return {**plan, "blocks": blocks, "facts_10": sorted(ten_facts(facts)), "budget_seconds": BUDGET_SECONDS,
-            "counted_estimate_seconds": round(seconds),
-            "counted_estimate_fits": seconds <= BUDGET_SECONDS}
+    """The plan with run and call counts per block and the time estimate that decided it."""
+    blocks = block_counts(facts, plan)
+    seconds = plan["s"] * weighted_calls(facts, plan)
+    fits = seconds <= BUDGET_SECONDS
+    out = {**plan, "blocks": blocks, "facts_10": sorted(ten_facts(facts)), "budget_seconds": BUDGET_SECONDS,
+           "estimated_seconds": round(seconds), "fits": fits}
+    if not fits:
+        out["warning"] = (f"DOES NOT FIT: even at cut step {plan['level']} the estimate is {round(seconds)} s, "
+                          f"{round(seconds - BUDGET_SECONDS)} s over the budget of {BUDGET_SECONDS} s")
+    return out
+
+
+def check_settings(runs_dir, config_version, words, num_predict):
+    """WORDS and num_predict are part of a config_version: refuse to reuse one with other values."""
+    version = config_version.removesuffix("-t5")
+    for path in sorted(Path(runs_dir).glob("*.jsonl")):
+        with open(path, encoding="utf-8") as fh:
+            start = json.loads(fh.readline())
+        if start["config_version"].removesuffix("-t5") != version:
+            continue
+        had = (start["words_limit"], start["options"]["num_predict"])
+        if had != (words, num_predict):
+            raise BlockError(f"runs with config_version {version} exist with WORDS {had[0]} and num_predict "
+                             f"{had[1]}, not {words} and {num_predict}: use a new --config-version")
 
 
 def load_plan(path):
@@ -261,7 +289,7 @@ def run_jobs(jobs, facts, plan, backend_for, cache, out_dir, time_limit=None, cl
         if backend.model != plan["models"][job.model]:
             raise BlockError(f"backend model {backend.model} is not the planned {plan['models'][job.model]}")
         config = Config(config_version=plan["config_version"], words=plan["words"], rounds=rounds(job),
-                        parallel=plan["parallel"])
+                        num_predict=plan["num_predict"], parallel=plan["parallel"])
         before = clock()
         if job.arm == RETELL_ARM:
             status, _, calls, cached = run_retell(facts[job.fact_id], job.rep, backend, cache, config, out_dir)
@@ -283,7 +311,8 @@ def run_jobs(jobs, facts, plan, backend_for, cache, out_dir, time_limit=None, cl
             measured_new += calls - cached
             measured_seconds += clock() - before
             per_call = measured_seconds / measured_new if measured_new else plan["s"]
-            left = f" about {(todo_calls - planned_done) * per_call / 60:.1f} min of agent calls left"
+            left = "" if per_call is None else \
+                f" about {(todo_calls - planned_done) * per_call / 60:.1f} min of agent calls left"
         say(f"[{n}/{len(jobs)}] {job.block} {status} {run_id} new={calls - cached if status == 'done' else 0}{left}")
     return result
 
@@ -326,11 +355,14 @@ def parser():
     common.add_argument("--second-model", help=f"G6 model (default {SECOND_MODEL}; fake: copy)")
     common.add_argument("--config-version", help="default c0; with a plan, the plan's")
     common.add_argument("--words", type=int, help="default 45; with a plan, the plan's")
+    common.add_argument("--num-predict", type=int, help="default 120; with a plan, the plan's")
 
     plan = sub.add_parser("plan", parents=[common], help="choose the cut level from measured speed")
     group = plan.add_mutually_exclusive_group(required=True)
     group.add_argument("--speed", help="results/bench.json")
     group.add_argument("--s", type=float, help="measured seconds per qwen3:8b call")
+    plan.add_argument("--judge-share", type=float,
+                      help=f"share of messages passing Step 0 in the pilot (default {JUDGE_SHARE}, ASSUMED)")
     plan.add_argument("--parallel", type=int)
     plan.add_argument("--g3-base", default="false", choices=("false", "solo"))
     plan.add_argument("--force", action="store_true", help="replace an existing plan")
@@ -382,26 +414,31 @@ def main(argv=None):
             if args.speed:
                 s, weights, best = read_speed(args.speed)
                 parallel, source = parallel or best, str(args.speed)
-            plan = make_plan(s, weights, args.config_version or "c0", args.words or 45, parallel or 1,
-                             _models(args, None), args.g3_base, source)
+            version, words = args.config_version or "c0", args.words or 45
+            num_predict = args.num_predict or 120
+            check_settings(out / "runs", version, words, num_predict)
+            plan = make_plan(facts, s, weights=weights, config_version=version, words=words,
+                             num_predict=num_predict, parallel=parallel or 1, models=_models(args, None),
+                             g3_base=args.g3_base, source=source,
+                             judge_share=JUDGE_SHARE if args.judge_share is None else args.judge_share)
             summary = plan_summary(facts, plan)
             write_json(out / "plan.json", summary)
-            print(f"s={s} effective={summary['s_effective']:.3f}: cut step {summary['level']}, cuts "
-                  f"{summary['cuts'] or 'none'}, additions {summary['additions'] or 'none'}; "
-                  f"estimate {summary['counted_estimate_seconds']} s of {BUDGET_SECONDS}; "
-                  f"written to {out / 'plan.json'}")
+            print(f"s={s}: cut step {summary['level']}, cuts {summary['cuts'] or 'none'}, additions "
+                  f"{summary['additions'] or 'none'}; estimate {summary['estimated_seconds']} s of "
+                  f"{BUDGET_SECONDS}; written to {out / 'plan.json'}")
+            if not summary["fits"]:
+                print(summary["warning"])
             return 0
 
-        for name in ("config_version", "words"):
+        for name in ("config_version", "words", "num_predict"):
             if plan and getattr(args, name) not in (None, plan[name]) and \
                     not (args.command == "run" and args.block == ["G0"]):
                 raise BlockError(f"the plan fixes {name} = {plan[name]}")
         models = _models(args, plan)
         if args.command == "run" and args.block == ["G0"]:     # pilot tuning: settings come from the arguments
             plan = None
-        settings = plan or {"level": 0, "rounds": 6, "words": args.words or 45, "parallel": 1, "additions": [],
-                            "config_version": args.config_version or "c0", "models": models, "s": FITS[0],
-                            "g3_base": "false"}
+        settings = plan or base_plan(config_version=args.config_version or "c0", words=args.words or 45,
+                                     num_predict=args.num_predict or 120, models=models)
         if args.parallel:
             settings = {**settings, "parallel": args.parallel}
         made = {}
@@ -413,6 +450,8 @@ def main(argv=None):
             return made[role]
 
         cache = CallCache(out / "cache")
+        if args.command == "run":
+            check_settings(out / "runs", settings["config_version"], settings["words"], settings["num_predict"])
         if args.command == "score":
             from .score import FakeJudge
             judge = FakeJudge(facts) if args.backend == "fake" else backend_for("main")

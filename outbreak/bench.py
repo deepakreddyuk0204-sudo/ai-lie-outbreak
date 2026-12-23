@@ -124,6 +124,7 @@ def main(argv=None):
     p.add_argument("--second-model", help="also time this model (loads it), e.g. ministral-3:3b")
     p.add_argument("--seconds", type=float, default=180.0, help="total time budget, without model loading")
     p.add_argument("--words", type=int, default=45)
+    p.add_argument("--num-predict", type=int, default=120)
     p.add_argument("--out", default="results/bench.json")
     p.add_argument("--timeout", type=float, default=120.0)
     p.add_argument("--ollama-url", help=f"default ${URL_ENV} or {DEFAULT_URL}")
@@ -132,7 +133,7 @@ def main(argv=None):
         facts = load_facts(args.facts)
         backend = OllamaBackend(args.model, args.ollama_url, args.timeout)
         second = OllamaBackend(args.second_model, args.ollama_url, args.timeout) if args.second_model else None
-        result = bench(facts, backend, second, args.seconds, Config(words=args.words))
+        result = bench(facts, backend, second, args.seconds, Config(words=args.words, num_predict=args.num_predict))
         write_json(args.out, result)
     except (FactsError, BackendError, ValueError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)

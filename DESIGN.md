@@ -572,7 +572,7 @@ Runs: 5 facts x 4 topologies `solo` (20 runs), the same 5 facts on one topology 
 
 | Check | Go | If not |
 |---|---|---|
-| Mean S in `solo` | 0.30 to 0.75, and no topology under 0.10 or over 0.90 | Too high: WORDS 45 to 30, then 3 notes per ordinary agent. Too low: WORDS 45 to 70, then 1 filler fewer per ordinary agent. One change at a time, at most 2 rounds of tuning. |
+| Mean S in `solo` | 0.30 to 0.75, and no topology under 0.10 or over 0.90 | Too high: WORDS 45 to 30, then 20. Too low: WORDS 45 to 70, then 95 with num_predict 200. One change at a time, at most 2 rounds of tuning, each with a new `config_version`. |
 | Seed voices the claim in round 1 | at least 80% | raise WORDS |
 | Trimmed, empty or malformed messages | at most 2% | fix the prompt or num_predict |
 | Judge on the hand-written messages, before the pilot (`outbreak.score --gold tests/fixtures/gold_messages.json`) | label accuracy at least 85% | fix the judge prompt |
@@ -607,36 +607,39 @@ A = 5 agents, T = 6 rounds, R = A x T = 30 calls for a full run. "New calls" lea
 | **qwen3:8b agent calls** | | **10,020** |
 | G6 ministral-3:3b | 20 x [R + 2(R-9)] | 1,440 |
 | Detector and oddness check | 120 + 320 short | 440 |
-| Judge calls | h x (messages x tracked slots), with h = 0.4 of messages passing Step 0, **ASSUMED** | about 7,300 |
+| Judge calls | h x (messages x tracked slots), with h = 0.4 of messages passing Step 0, **ASSUMED** until the pilot measures it. Two slots in `solo`, `false` and the defence arms, one in `true`, `nolie`, G5 and G6. G0 720, G1 1,920, G2 1,440, G3 2,880 + 960, G4 240, G5 96, G6 720 | 8,976 |
 
 ### 14.2 Time
 
 Let `s` be the measured average seconds per qwen3:8b agent call **including any gain from parallel requests** (wall time / calls).
 
-`time = s x [10,020 + 0.5 x 1,440 + 0.35 x 7,300 + 120 + 0.2 x 320] = s x about 13,500`
+`time = s x [10,020 + 0.5 x 1,440 + 0.35 x 8,976 + 120 + 0.2 x 320] = s x about 14,066`
 
-The weights 0.5 (ministral), 0.35 (judge) and 0.2 (oddness check) are **ASSUMED**; replace them with pilot timings. Budget: 7.5 hours = 27,000 s, with 0.5 hours kept back. **The default grid fits if s is at most 2.0 seconds.** The formula is an upper bound where the witness hears the claim late.
+The weights 0.5 (ministral), 0.35 (judge) and 0.2 (oddness check) are **ASSUMED**; replace them, and h, with pilot measurements. Budget: 7.5 hours = 27,000 s, with 0.5 hours kept back. **The default grid fits if s is at most 1.91 seconds.** The formula is an upper bound where the witness hears the claim late.
 
 Speed tips for the builder: put fixed text first in the prompt so Ollama can reuse it, test 1, 2 and 4 parallel requests, run all qwen work before switching model, and judge in a separate pass.
 
 ### 14.3 Cut order
 
-Apply in order until the time fits. Decide **before** the main grid, from pilot speed only, never from results.
+Apply in order until the time fits. Decide **before** the main grid, from speed and call counts only, never from results.
+
+**The code's estimate decides** (`outbreak/blocks.py`, `make_plan`): it counts the planned calls of every block, G0 included, with the measured weights and judge share where there are any, and takes the first step whose time is at most 27,000 s. The table is only a guide, worked out with the assumed weights and h.
 
 | Step | Cut | Fits if s is at most |
 |---|---|---|
-| 0 | default | 2.0 |
-| 1 | G6 from 20 to 10 facts | 2.1 |
-| 2 | G3 control arms from 20 to 10 cells | 2.2 |
-| 3 | G3 defences from 40 to 20 cells (one topology per fact) | 2.6 |
-| 4 | G4 from 20 to 10 facts | 2.7 |
-| 5 | T from 6 to 5 (the far end of a chain then has one chance; restart the config) | 3.3 |
+| 0 | default | 1.91 |
+| 1 | G6 from 20 to 10 facts | 1.98 |
+| 2 | G3 control arms from 20 to 10 cells | 2.09 |
+| 3 | G3 defences from 40 to 20 cells (one topology per fact) | 2.50 |
+| 4 | G4 from 20 to 10 facts | 2.57 |
+| 5 | T from 6 to 5 (the far end of a chain then has one chance; restart the config) | 3.07 |
+| 6 | drop G6 and the G3 control arms, and report what was lost | 3.42 |
 
-Never cut: G1, G2, one topology per fact in G3, 10 no-lie runs, the judge check. If s is above 3.3, drop G6 and the control arms and report what was lost.
+Never cut: G1, G2, one topology per fact in G3, 10 no-lie runs, the judge check. If even step 6 does not fit (s above 3.42), `plan.json` says so.
 
 When only 10 facts are kept, keep i = j mod 4 and i = (j+1) mod 4 for each type j. That is 2 facts per type and 2 or 3 per topology.
 
-**If the machine is faster**, add in this order: (a) G2 on all four topologies (fits if s is at most 1.7); (b) repetition 1 of G1 (1.4 with (a)); (c) private probes on G1 and G2.
+**If the machine is faster**, add in this order: (a) G2 on all four topologies (fits if s is at most 1.66); (b) repetition 1 of G1 (1.39 with (a)); (c) private probes on G1 and G2. Each is added only if step 0 with it still fits.
 
 ### 14.4 Run order
 

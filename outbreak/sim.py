@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import cache
 from pathlib import Path
 
 from . import prompts
@@ -74,6 +75,7 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+@cache      # once per process: the code already loaded does not change
 def git_commit():
     try:
         return subprocess.run(["git", "rev-parse", "HEAD"], cwd=Path(__file__).parent, capture_output=True,

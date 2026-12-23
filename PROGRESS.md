@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** builder fixes the time plan and tuning steps (DESIGN 13, 14). Then the scientist builds the detector and defences on fake runs, and the builder the live map. Once the GPU is free: speed test, oddness check, gold check of the judge, pilot.
+**Next step:** scientist builds the defences and the patient-zero detector on fake runs (no GPU), then the builder makes the live map. Once the GPU is free: speed test, oddness check, gold check of the judge, pilot.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -23,6 +23,7 @@
 - [ ] Part 4 (builder): pilot run
 - [ ] Part 4 (builder): full grid with no-lie controls, resumable
 - [ ] Part 4 (builder): spread, speed and mutation with confidence intervals
+- [ ] Part 5 (scientist): defence arms and detector built and tested on fake runs
 - [ ] Part 5 (scientist): patient-zero detector against three baselines, on held-out facts and networks
 - [ ] Part 5 (scientist): three defences and their cost in true information
 - [ ] Part 6 (builder): live map with replay from saved logs
@@ -32,7 +33,7 @@
 
 ## Decisions from the design (2026-12-23)
 - Fresh judge for the 100+ labels: a fresh Claude subagent (told to the user in setup).
-- The cut level (DESIGN 14.3) is set from measured speed BEFORE any grid result is seen. The default grid fits if s <= 2.0 seconds per qwen3:8b call.
+- The cut level (DESIGN 14.3) is set from measured speed BEFORE any grid result is seen. The code's estimate decides; the default grid fits if s <= 1.91 seconds per qwen3:8b call with the assumed weights.
 - Q1 is exploratory: 4 facts per type can only show very large differences.
 
 ## GPU sharing
