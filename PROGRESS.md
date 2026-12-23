@@ -27,7 +27,7 @@
 - [ ] Part 5 (scientist): patient-zero detector against three baselines, on held-out facts and networks
 - [ ] Part 5 (scientist): three defences and their cost in true information
 - [x] Part 6 (builder): live map with replay from saved logs, checked in the browser on fake runs (1440x900, 1280x720, 375 wide, light and dark)
-- [ ] Part 6: live map replays a REAL run
+- [x] Part 6: live map replays a REAL run (pilot run number0 chain false, checked in the browser, no console errors)
 - [ ] Part 7 (fresh scientist): review, fixes, re-check
 - [ ] Part 8 (writer): README, charts, limitations, demo script
 - [ ] Clean-install check of the README
