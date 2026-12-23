@@ -49,7 +49,7 @@ def test_log_fields(sim):
                "type".split()) == set(log[0])
     assert set("type run_id round node name role system_prompt user_prompt received gate_open quarantined "
                "raw_text text trimmed retried call_seed cache_key cached prompt_tokens output_tokens "
-               "duration_ms".split()) == set(messages(log)[0])
+               "duration_ms done_reason".split()) == set(messages(log)[0])
     assert set("type run_id round kind node detail".split()) == set(next(r for r in log if r["type"] == "event"))
     assert set("type run_id status n_calls n_cached wall_seconds finished_at".split()) == set(log[-1])
     assert len(messages(log)) == 30 == log[-1]["n_calls"]

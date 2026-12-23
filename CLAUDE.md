@@ -36,4 +36,4 @@ Tests pass, the dashboard replays a real run, all four questions are answered wi
 Role instructions are in `.claude/agents/`. PROGRESS.md says how they are being run.
 
 ## Environment
-Mac M4 Pro, 24 GB RAM. Python 3.13 in `.venv`, managed with uv (`uv sync`, `uv run pytest`).
+Mac M4 Pro, 24 GB RAM. Python 3.13 in `.venv`, managed with uv (`uv sync`). Run all tests with `./run_tests.sh`: it runs the test files in parallel, so put slow tests in separate files.
