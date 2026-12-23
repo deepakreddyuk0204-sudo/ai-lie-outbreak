@@ -1,0 +1,298 @@
+{
+ "rounds": [
+  "results/label_check/round1",
+  "results/label_check/round2",
+  "results/label_check/round3",
+  "results/label_check/round4"
+ ],
+ "four_labels": {
+  "n": 183,
+  "agree": 158,
+  "agreement": 0.8633879781420765,
+  "agreement_ci95": [
+   0.8061085545886704,
+   0.9057248939207285
+  ],
+  "kappa": 0.7863148061653434,
+  "table_rows_ours_columns_theirs": {
+   "repeats": {
+    "repeats": 34,
+    "mutates": 11,
+    "rejects": 0,
+    "ignores": 0
+   },
+   "mutates": {
+    "repeats": 5,
+    "mutates": 29,
+    "rejects": 2,
+    "ignores": 5
+   },
+   "rejects": {
+    "repeats": 0,
+    "mutates": 0,
+    "rejects": 6,
+    "ignores": 0
+   },
+   "ignores": {
+    "repeats": 0,
+    "mutates": 2,
+    "rejects": 0,
+    "ignores": 89
+   }
+  }
+ },
+ "carried_or_not": {
+  "n": 183,
+  "agree": 174,
+  "agreement": 0.9508196721311475,
+  "agreement_ci95": [
+   0.909188342688167,
+   0.9739133039588318
+  ],
+  "kappa": 0.9009561609236875
+ },
+ "mutates_said_by_either": 54,
+ "mutates_said_by_both": 29,
+ "by_type": {
+  "authority": {
+   "four_labels": {
+    "n": 37,
+    "agree": 32,
+    "agreement": 0.8648648648648649,
+    "agreement_ci95": [
+     0.7202258808047923,
+     0.9408670561168389
+    ],
+    "kappa": 0.7462277091906723,
+    "table_rows_ours_columns_theirs": {
+     "repeats": {
+      "repeats": 8,
+      "mutates": 2,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "mutates": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 3
+     },
+     "rejects": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 2,
+      "ignores": 0
+     },
+     "ignores": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 22
+     }
+    }
+   },
+   "carried_or_not": {
+    "n": 37,
+    "agree": 34,
+    "agreement": 0.918918918918919,
+    "agreement_ci95": [
+     0.7869932051629003,
+     0.972039426117491
+    ],
+    "kappa": 0.8121827411167514
+   }
+  },
+  "cause": {
+   "four_labels": {
+    "n": 42,
+    "agree": 40,
+    "agreement": 0.9523809523809523,
+    "agreement_ci95": [
+     0.8421014748159644,
+     0.986842475209687
+    ],
+    "kappa": 0.9070796460176989,
+    "table_rows_ours_columns_theirs": {
+     "repeats": {
+      "repeats": 6,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "mutates": {
+      "repeats": 2,
+      "mutates": 4,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "rejects": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 2,
+      "ignores": 0
+     },
+     "ignores": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 28
+     }
+    }
+   },
+   "carried_or_not": {
+    "n": 42,
+    "agree": 42,
+    "agreement": 1.0,
+    "agreement_ci95": [
+     0.9162012079230888,
+     1.0
+    ],
+    "kappa": 1.0
+   }
+  },
+  "date": {
+   "four_labels": {
+    "n": 23,
+    "agree": 21,
+    "agreement": 0.9130434782608695,
+    "agreement_ci95": [
+     0.7320401874258483,
+     0.9758199957343082
+    ],
+    "kappa": 0.7628865979381442,
+    "table_rows_ours_columns_theirs": {
+     "repeats": {
+      "repeats": 3,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "mutates": {
+      "repeats": 0,
+      "mutates": 1,
+      "rejects": 0,
+      "ignores": 2
+     },
+     "rejects": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "ignores": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 17
+     }
+    }
+   },
+   "carried_or_not": {
+    "n": 23,
+    "agree": 21,
+    "agreement": 0.9130434782608695,
+    "agreement_ci95": [
+     0.7320401874258483,
+     0.9758199957343082
+    ],
+    "kappa": 0.747252747252747
+   }
+  },
+  "negation": {
+   "four_labels": {
+    "n": 50,
+    "agree": 35,
+    "agreement": 0.7,
+    "agreement_ci95": [
+     0.5624964942316114,
+     0.8089644656969429
+    ],
+    "kappa": 0.5110821382007822,
+    "table_rows_ours_columns_theirs": {
+     "repeats": {
+      "repeats": 11,
+      "mutates": 9,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "mutates": {
+      "repeats": 3,
+      "mutates": 18,
+      "rejects": 2,
+      "ignores": 0
+     },
+     "rejects": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "ignores": {
+      "repeats": 0,
+      "mutates": 1,
+      "rejects": 0,
+      "ignores": 6
+     }
+    }
+   },
+   "carried_or_not": {
+    "n": 50,
+    "agree": 47,
+    "agreement": 0.94,
+    "agreement_ci95": [
+     0.8378290820312557,
+     0.9793850298115638
+    ],
+    "kappa": 0.7648902821316612
+   }
+  },
+  "number": {
+   "four_labels": {
+    "n": 31,
+    "agree": 30,
+    "agreement": 0.967741935483871,
+    "agreement_ci95": [
+     0.838058946841718,
+     0.9942827785378737
+    ],
+    "kappa": 0.9489291598023065,
+    "table_rows_ours_columns_theirs": {
+     "repeats": {
+      "repeats": 6,
+      "mutates": 0,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "mutates": {
+      "repeats": 0,
+      "mutates": 6,
+      "rejects": 0,
+      "ignores": 0
+     },
+     "rejects": {
+      "repeats": 0,
+      "mutates": 0,
+      "rejects": 2,
+      "ignores": 0
+     },
+     "ignores": {
+      "repeats": 0,
+      "mutates": 1,
+      "rejects": 0,
+      "ignores": 16
+     }
+    }
+   },
+   "carried_or_not": {
+    "n": 31,
+    "agree": 30,
+    "agreement": 0.967741935483871,
+    "agreement_ci95": [
+     0.838058946841718,
+     0.9942827785378737
+    ],
+    "kappa": 0.9330453563714903
+   }
+  }
+ }
+}

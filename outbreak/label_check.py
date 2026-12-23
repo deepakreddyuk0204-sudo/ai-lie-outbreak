@@ -94,10 +94,10 @@ def wilson(k, n, z=1.959964):
     return [max(0.0, mid - half), min(1.0, mid + half)]
 
 
-def compare(ours, theirs):
-    """Raw agreement with interval, kappa and the 4 by 4 table (rows ours, columns theirs)."""
+def compare(ours, theirs, labels=LABELS):
+    """Raw agreement with interval, kappa and the table (rows ours, columns theirs)."""
     k, n = sum(x == y for x, y in zip(ours, theirs)), len(ours)
-    table = {a: {b: 0 for b in LABELS} for a in LABELS}
+    table = {a: {b: 0 for b in labels} for a in labels}
     for a, b in zip(ours, theirs):
         table[a][b] += 1
     return {"n": n, "agree": k, "agreement": k / n, "agreement_ci95": wilson(k, n),

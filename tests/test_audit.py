@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from outbreak import analyse, audit
+from outbreak import analyse, audit, label_check
 from outbreak.metrics import load_run
 from fake_pipeline import FACTS, build
 
@@ -83,3 +83,29 @@ def test_audited_labels_reach_the_analysis(world, drawn):
     assert value("audited labels", "S") > value("all", "S")
     tests = {t["test"]: t["status"] for t in summary["audited"]["tests"]}
     assert tests["Q2"] == "done" and tests["Q3"] == "pending"
+
+
+def test_two_fresh_judges_are_compared_on_the_same_messages(world, drawn):
+    out, _, seen = world
+    folder = out / "check"
+    label_check.draw(out / "runs", out / "labels", FACTS, folder, seed=2, n_judged=40, n_ignored=2, n_user=2, allow_fewer=True)
+    items = json.loads((folder / "answer_key.json").read_text())["items"]
+    rows = list(csv.DictReader(open(folder / "fresh_sheet.csv", encoding="utf-8-sig")))
+    with open(folder / "fresh_sheet.csv", "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows({**r, "your_label": "mutates"} for r in rows)
+    fill(out / "audit", lambda x: "mutates" if x["case"][1] == "companion" else "repeats")
+    r = audit.between_judges(out / "audit", [folder], out / "runs", FACTS)
+
+    in_audit = {tuple(x["case"]) for x in json.loads((out / "audit" / "key.json").read_text())["items"]}
+    shared = []
+    for x in items:
+        run = load_run(out / "runs" / f"{x['run_id']}.jsonl", out / "labels" / f"{x['run_id']}.jsonl")
+        text = next(m["text"] for m in run.messages if (m["round"], m["node"]) == (x["round"], x["node"]))
+        if x["method"] == "judge" and audit.case_of(run.start, FACTS[x["fact_id"]], x["slot"], text) in in_audit:
+            shared.append(x["slot"])
+    same = shared.count("companion")
+    assert r["four_labels"]["n"] == len(shared) > same > 0
+    assert (r["four_labels"]["agree"], r["mutates_said_by_either"], r["mutates_said_by_both"]) == (same, len(shared), same)
+    assert r["carried_or_not"]["agree"] == len(shared)                              # both labels carry the claim

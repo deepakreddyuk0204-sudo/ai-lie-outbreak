@@ -640,7 +640,7 @@ def analyse(facts, plan, out, partial=False):
                    "wall_seconds": sum(r.end["wall_seconds"] for r in unique.values()),
                    "labels": sum(len(r.labels) for r in unique.values())},
         "entries": report.entries, "tests": tests, "detectable": detectable(tests), "defences": defences,
-        "audited": audited, "tests_without_negation": tests_without_type("negation", data, status, facts, plan, detector),
+        "audited": audited, "tests_without_type": {kind: tests_without_type(kind, data, status, facts, plan, detector) for kind in TYPES},
         "q1_without_flagged_facts": without_flagged, "q1_other_event_as_repeats": other_event})
 
     tables = out / "tables"

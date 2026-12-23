@@ -116,9 +116,10 @@ def test_question_1_without_the_flagged_facts(summary, tmp_path):
     assert analyse.flagged_targets(FACTS, "fake-record", tmp_path) is None
 
 
-def test_tests_again_without_negation(pipeline, summary):
+def test_tests_again_without_one_type(pipeline, summary):
     out, plan = pipeline
-    main, again = ({t["test"]: t for t in summary[k]} for k in ("tests", "tests_without_negation"))
+    assert set(summary["tests_without_type"]) == {x["type"] for x in FACTS.values()}
+    main, again = ({t["test"]: t for t in rows} for rows in (summary["tests"], summary["tests_without_type"]["negation"]))
     assert list(main) == list(again) and not any("p_holm" in t for t in again.values())
     assert {t["n"] for k, t in again.items() if k != "Q3"} == {16}
     assert again["Q1 spread"]["detail"]["n_types"] == 4

@@ -13,7 +13,8 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from pathlib import Path
 
-from .label_check import CODEBOOK, label_trust, read_sheet
+from .label_check import CODEBOOK, compare, label_trust, read_sheet
+from .metrics import CARRIES
 from .score import LABELS, SLOTS, UNJUDGED, planted_letters, relevant_text, versions, words
 from .sim import is_complete, read_run
 from .world import FactsError, load_facts
@@ -138,19 +139,58 @@ def report(folder):
     return out
 
 
+def between_judges(folder, rounds, runs_dir, facts):
+    """How far two fresh judges agree: the judge of a label check round and the judge of the audit, on the same messages.
+
+    The first read the whole message, the second only the relevant sentences. Saved as between_judges.json.
+    """
+    folder, pairs = Path(folder), []
+    key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
+    got = read_sheet(folder / "labels.csv", [x["item"] for x in key["items"]])
+    table = {tuple(x["case"]): got[x["item"]] for x in key["items"]}
+    for place in map(Path, rounds):
+        items = json.loads((place / "answer_key.json").read_text(encoding="utf-8"))["items"]
+        first = read_sheet(place / "fresh_sheet.csv", [x["item"] for x in items])
+        for x in items:
+            records = read_run(Path(runs_dir) / f"{x['run_id']}.jsonl")
+            text = next(r["text"] for r in records
+                        if r["type"] == "message" and (r["round"], r["node"]) == (x["round"], x["node"]))
+            fact = facts[records[0]["fact_id"]]
+            case = case_of(records[0], fact, x["slot"], text)
+            if x["method"] == "judge" and case in table:
+                pairs.append((fact["type"], first[x["item"]], table[case]))
+
+    def both(rows):
+        a, b = [x[1] for x in rows], [x[2] for x in rows]
+        yes_no = compare([x in CARRIES for x in a], [x in CARRIES for x in b], (True, False))
+        return {"four_labels": compare(a, b), "carried_or_not": {k: v for k, v in yes_no.items() if "table" not in k}}
+    out = {"rounds": [str(p) for p in rounds], **both(pairs),
+           "mutates_said_by_either": sum("mutates" in x[1:] for x in pairs),
+           "mutates_said_by_both": sum(x[1] == x[2] == "mutates" for x in pairs),
+           "by_type": {k: both([x for x in pairs if x[0] == k]) for k in sorted({x[0] for x in pairs})}}
+    (folder / "between_judges.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    return out
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="python -m outbreak.audit", description=__doc__.split("\n")[0])
-    p.add_argument("command", choices=("draw", "report"))
+    p.add_argument("command", choices=("draw", "report", "judges"))
     p.add_argument("--facts", default="data/facts.json")
     p.add_argument("--runs", default="results/runs")
     p.add_argument("--labels", default="results/labels")
     p.add_argument("--dir", default="results/audit")
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--round", nargs="+", default=[], help="judges: folders of the label check rounds")
     args = p.parse_args(argv)
     try:
         if args.command == "draw":
             n, decoys = draw(args.runs, args.labels, load_facts(args.facts), args.dir, args.seed)
             print(f"{n} sentences and {decoys} others mixed in, in {args.dir}/sheet.md")
+        elif args.command == "judges":
+            r = between_judges(args.dir, args.round, args.runs, load_facts(args.facts))
+            for name in ("four_labels", "carried_or_not"):
+                print(f"{name}: {r[name]['agree']} of {r[name]['n']}, kappa {r[name]['kappa']:.2f}")
+            print(f"mutates: said by either {r['mutates_said_by_either']}, by both {r['mutates_said_by_both']}")
         else:
             for label, x in report(args.dir)["label_trust"].items():
                 print(f"{label}: {x['same']} of {x['n']} kept")
