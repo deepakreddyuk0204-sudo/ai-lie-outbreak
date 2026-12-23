@@ -28,5 +28,10 @@
 - [ ] Part 8 (writer): README, charts, limitations, demo script
 - [ ] Clean-install check of the README
 
+## GPU sharing
+- 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.
+- Work that needs no GPU meanwhile: Part 1, Part 2 with the fake backend, the Part 3 facts and scorer code, the dashboard.
+
 ## Blocked or tried
 - Named subagents do not load in the first session ("Agent type 'architect' not found"). Retried; the CLI could not confirm them because it is not logged in.
+- 2026-12-23: the named subagents became available later in the same session. Part 1 was already running on a stand-in; use the named ones from Part 2 on, once their load tests pass.
