@@ -10,7 +10,7 @@
 
 ## Checklist
 - [x] Setup: machine check, questions, repo, subagent files, CLAUDE.md, PROGRESS.md
-- [ ] Setup: models downloaded, Python environment built
+- [x] Setup: models downloaded, Python environment built
 - [ ] Part 1 (architect): prior work read, DESIGN.md written
 - [ ] Part 2 (builder): networks and message rounds
 - [ ] Part 2 (builder): fake and Ollama backends, JSONL logs, tests
