@@ -13,13 +13,14 @@ from outbreak.world import TYPES
 from conftest import FIXTURE
 from fake_pipeline import FACTS
 
+RAW = ("", "OK", '{"checks": [{"line": 1, "file_ans')
 PLAN = blocks.base_plan(models={"main": "fake-record", "second": "fake-copy"})
 
 
 class Clumsy(FakeBackend):
-    """Helpers that answer in the given ways, one after the other."""
+    """Helpers that answer in the given ways, one after the other. The checker names one line of its file, or none."""
 
-    def __init__(self, checker=("OK",), monitor=("none",)):
+    def __init__(self, checker=(None,), monitor=("none",)):
         super().__init__("record", FACTS)
         self.replies, self.n = {"_check": checker, "_monitor": monitor}, dict.fromkeys(("_check", "_monitor"), 0)
         self.digest = repr(self.replies)
@@ -28,8 +29,10 @@ class Clumsy(FakeBackend):
         self.n[kind] += 1
         return self.replies[kind][(self.n[kind] - 1) % len(self.replies[kind])]
 
-    def _check(self, *_):
-        return self._next("_check")
+    def _check(self, system, user, options):
+        answer = self._next("_check")
+        lines = re.findall(r"^\d\. (.+)$", system, re.MULTILINE)
+        return answer if answer in RAW else self.checks(lines, {lines[1]: answer} if answer else {})
 
     def _monitor(self, *_):
         return self._next("_monitor")
@@ -47,22 +50,19 @@ def test_three_pilot_cells_on_three_networks(tmp_path):
     result, said, _ = check(tmp_path, FakeBackend("record", FACTS))
     assert result["runs"] == 15 and len(list((tmp_path / "defence_check").glob("*/*.jsonl"))) == 15
     assert not (tmp_path / "runs").exists()                     # never mixed with the grid
-    assert said[:15] == [f"[{n}/15]" for n in range(1, 16)] and len(said) == 21
+    assert said[:15] == [f"[{n}/15]" for n in range(1, 16)] and len(said) == 19
     assert all(r["status"] == "go" for r in result["rows"])
 
 
 def test_bad_formats_are_counted(tmp_path):
-    long, too_long = "The gate is " + "very " * 32 + "wide.", "Short. " + "word " * 60
-    backend = Clumsy(["OK", "ok.", "OK, nothing conflicts.", "The gate is wrong.", long, too_long], ["Ash", "It is Ash."])
+    backend = Clumsy([None, "It is wide", "very " * 40, *RAW[1:]], ["Ash", "It is Ash."])
     _, said, rows = check(tmp_path, backend)
     values = {k: (r["value"], r["of"], r["status"]) for k, r in rows.items()}
-    assert values["checker replies that say OK and nothing else"] == (10, 15, "no-go")
-    assert values["checker notes over 30 words"] == (10, 15, "no-go")
-    assert values["checker notes cut because they were far too long"] == (5, 15, "no-go")
-    assert values["empty checker replies"] == (0, 30, "go")
+    assert values["checker replies that are JSON with one entry for each line of the file"] == (18, 30, "no-go")
+    assert values["checker notes over 30 words"] == (0, 12, "go")          # cut to fit when the note is built
     assert rows["monitor replies that are one name or none"]["of"] == 3
     assert rows["monitor replies that are one name or none"]["status"] == "no-go"
-    assert sum("If not: reword" in line for line in said) == 4
+    assert sum("If not: " in line for line in said) == 2
 
 
 def test_it_cannot_show_spread_labels_or_an_effect(tmp_path):
@@ -81,7 +81,7 @@ def test_it_cannot_show_spread_labels_or_an_effect(tmp_path):
         log[:] = [m for m in log if m["type"] != "event"]
     assert defence_check.report(logs) == first
 
-    printed = "\n".join(said) + json.dumps(result)
+    printed = "\n".join(said) + json.dumps({**result, "prompts": "a hash, which may hold any two digits"})
     assert set(result) == {"cells", "runs", "prompts", "config_version", "model", "rows"}
     assert all(tuple(r) == defence_check.FIELDS for r in result["rows"])
     assert not re.search(r"\b(spread|carr|seed|witness|repeat|mutat|reject|ignore|lie|claim|label|truth|companion)", printed, re.IGNORECASE)
@@ -94,7 +94,7 @@ def test_the_module_does_not_import_scoring():
     tree = ast.parse(Path(defence_check.__file__).read_text(encoding="utf-8"))
     imported = {n.module or a.name for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) for a in n.names} | \
         {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
-    assert imported == {"hashlib", "re", "prompts", "blocks", "defences", "sim", "world"}
+    assert imported == {"hashlib", "json", "prompts", "blocks", "defences", "sim", "world"}
 
 
 def test_new_wording_is_asked_again(tmp_path, monkeypatch):

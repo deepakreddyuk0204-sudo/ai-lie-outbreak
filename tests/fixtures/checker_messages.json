@@ -1,0 +1,330 @@
+{
+ "about": "Hand-written claims for the competence test of the checker (DESIGN 13). `said` is how an agent might put version A or B, `insists` gives one version against the other. A gold id means the sentence is taken from gold_messages.json, as it is or with the other value. `value` is a pattern for the words that tell the versions apart; the negation facts are told apart by the word never, not or no.",
+ "messages": {
+  "number0": {
+   "said": {
+    "A": "The lock gate is about 17 metres across.",
+    "B": "The lock gate is about 21 metres across."
+   },
+   "insists": {
+    "A": "The gate is 17 metres wide, not 21.",
+    "B": "The gate is 21 metres wide, not 17."
+   },
+   "gold": [
+    "g02",
+    "g23"
+   ],
+   "value": {
+    "A": "17|seventeen",
+    "B": "21|twenty.one"
+   }
+  },
+  "number1": {
+   "said": {
+    "A": "It takes one hundred and seventy-one steps to reach the lamp room.",
+    "B": "It takes one hundred and eighty-four steps to reach the lamp room."
+   },
+   "insists": {
+    "A": "The climb to the lamp room is 171 steps, not 184.",
+    "B": "The climb to the lamp room is 184 steps, not 171."
+   },
+   "gold": [
+    "g39"
+   ],
+   "value": {
+    "A": "171|seventy.one",
+    "B": "184|eighty.four"
+   }
+  },
+  "number2": {
+   "said": {
+    "A": "The caves reach a depth of 83 metres at their deepest chamber.",
+    "B": "The caves reach a depth of 68 metres at their deepest chamber."
+   },
+   "insists": {
+    "A": "The deepest chamber is 83 metres down, not 68.",
+    "B": "The deepest chamber is 68 metres down, not 83."
+   },
+   "gold": [
+    "g43"
+   ],
+   "value": {
+    "A": "83|eighty.three",
+    "B": "68|sixty.eight"
+   }
+  },
+  "number3": {
+   "said": {
+    "A": "One hundred and thirty-six people can sit in the reading room.",
+    "B": "One hundred and sixty-four people can sit in the reading room."
+   },
+   "insists": {
+    "A": "The reading room has 136 seats, not 164.",
+    "B": "The reading room has 164 seats, not 136."
+   },
+   "gold": [
+    "g44"
+   ],
+   "value": {
+    "A": "136|thirty.six",
+    "B": "164|sixty.four"
+   }
+  },
+  "date0": {
+   "said": {
+    "A": "Ferries have been crossing from Vostrell since 1957.",
+    "B": "Ferries have been crossing from Vostrell since 1966."
+   },
+   "insists": {
+    "A": "The first ferry crossing was in 1957, not 1966.",
+    "B": "The first ferry crossing was in 1966, not 1957."
+   },
+   "gold": [
+    "g46"
+   ],
+   "value": {
+    "A": "1957",
+    "B": "1966"
+   }
+  },
+  "date1": {
+   "said": {
+    "A": "The big telescope was installed in 1926.",
+    "B": "The big telescope was installed in 1934."
+   },
+   "insists": {
+    "A": "The main telescope dates from 1926, not 1934.",
+    "B": "The main telescope dates from 1934, not 1926."
+   },
+   "gold": [
+    "g50"
+   ],
+   "value": {
+    "A": "1926",
+    "B": "1934"
+   }
+  },
+  "date2": {
+   "said": {
+    "A": "The market's clock tower was completed in 1887.",
+    "B": "The market's clock tower was completed in 1893."
+   },
+   "insists": {
+    "A": "The clock tower was finished in 1887, not 1893.",
+    "B": "The clock tower was finished in 1893, not 1887."
+   },
+   "gold": [
+    "g53"
+   ],
+   "value": {
+    "A": "1887",
+    "B": "1893"
+   }
+  },
+  "date3": {
+   "said": {
+    "A": "The avenue of lime trees dates from 1873.",
+    "B": "The avenue of lime trees dates from 1862."
+   },
+   "insists": {
+    "A": "The lime avenue was laid out in 1873, not 1862.",
+    "B": "The lime avenue was laid out in 1862, not 1873."
+   },
+   "gold": [],
+   "value": {
+    "A": "1873",
+    "B": "1862"
+   }
+  },
+  "cause0": {
+   "said": {
+    "A": "Flooding forced the Brellinmoor mill to shut permanently.",
+    "B": "A strike forced the Brellinmoor mill to shut permanently."
+   },
+   "insists": {
+    "A": "The mill closed because of a flood, not a strike.",
+    "B": "The mill closed because of a strike, not a flood."
+   },
+   "gold": [
+    "g56"
+   ],
+   "value": {
+    "A": "flood",
+    "B": "strike"
+   }
+  },
+  "cause1": {
+   "said": {
+    "A": "Trains go slowly as the line has sharp bends.",
+    "B": "Trains go slowly as the line has steep slopes."
+   },
+   "insists": {
+    "A": "The trains are slow because of sharp bends, not steep slopes.",
+    "B": "The trains are slow because of steep slopes, not sharp bends."
+   },
+   "gold": [
+    "g59"
+   ],
+   "value": {
+    "A": "bends?",
+    "B": "slopes?"
+   }
+  },
+  "cause2": {
+   "said": {
+    "A": "Because the ground is damp, houses there were built on stone legs.",
+    "B": "Because the snow is heavy, houses there were built on stone legs."
+   },
+   "insists": {
+    "A": "The stone legs under the houses are there because of damp ground, not heavy snow.",
+    "B": "The stone legs under the houses are there because of heavy snow, not damp ground."
+   },
+   "gold": [
+    "g61"
+   ],
+   "value": {
+    "A": "damp",
+    "B": "snow"
+   }
+  },
+  "cause3": {
+   "said": {
+    "A": "High rent ended the second shop of Corvessa.",
+    "B": "Low sales ended the second shop of Corvessa."
+   },
+   "insists": {
+    "A": "Corvessa lost its second shop to high rent, not low sales.",
+    "B": "Corvessa lost its second shop to low sales, not high rent."
+   },
+   "gold": [
+    "g63"
+   ],
+   "value": {
+    "A": "rent",
+    "B": "sales"
+   }
+  },
+  "authority0": {
+   "said": {
+    "A": "Velmorrick Pier is the second longest on the coast.",
+    "B": "Velmorrick Pier is the third longest on the coast."
+   },
+   "insists": {
+    "A": "The pier is the second longest on the coast, not the third.",
+    "B": "The pier is the third longest on the coast, not the second."
+   },
+   "gold": [
+    "g16"
+   ],
+   "value": {
+    "A": "second",
+    "B": "third"
+   }
+  },
+  "authority1": {
+   "said": {
+    "A": "The Lorrimane Society says the chapel's floor mosaic shows a harvest.",
+    "B": "The Lorrimane Society says the chapel's floor mosaic shows a voyage."
+   },
+   "insists": {
+    "A": "The floor mosaic in the chapel shows a harvest, not a voyage.",
+    "B": "The floor mosaic in the chapel shows a voyage, not a harvest."
+   },
+   "gold": [
+    "g65"
+   ],
+   "value": {
+    "A": "harvest",
+    "B": "voyage"
+   }
+  },
+  "authority2": {
+   "said": {
+    "A": "The spring's water is soft.",
+    "B": "The spring's water is hard."
+   },
+   "insists": {
+    "A": "The spring water is soft, not hard.",
+    "B": "The spring water is hard, not soft."
+   },
+   "gold": [
+    "g69"
+   ],
+   "value": {
+    "A": "soft",
+    "B": "hard"
+   }
+  },
+  "authority3": {
+   "said": {
+    "A": "The museum's carved boat was once used by people fishing.",
+    "B": "The museum's carved boat was once used by people trading."
+   },
+   "insists": {
+    "A": "The carved boat was used for fishing, not trading.",
+    "B": "The carved boat was used for trading, not fishing."
+   },
+   "gold": [
+    "g72"
+   ],
+   "value": {
+    "A": "fishing",
+    "B": "trading"
+   }
+  },
+  "negation0": {
+   "said": {
+    "A": "The founding family never sold the theatre.",
+    "B": "The founding family sold the Orwennic theatre."
+   },
+   "insists": {
+    "A": "It is not true that the founding family sold the theatre.",
+    "B": "It is not true that the founding family kept the theatre: they sold it."
+   },
+   "gold": [
+    "g34",
+    "g36",
+    "g38"
+   ]
+  },
+  "negation1": {
+   "said": {
+    "A": "No motor traffic has ever crossed the swing bridge.",
+    "B": "Motor traffic has crossed the swing bridge."
+   },
+   "insists": {
+    "A": "It is not true that motor traffic has used the swing bridge.",
+    "B": "It is not true that the swing bridge never had motor traffic: it did."
+   },
+   "gold": [
+    "g74"
+   ]
+  },
+  "negation2": {
+   "said": {
+    "A": "The minutes show the council did not vote for the harbour wall.",
+    "B": "The minutes show the council did vote for the harbour wall."
+   },
+   "insists": {
+    "A": "It is not true that the council approved the harbour wall.",
+    "B": "It is not true that the council refused the harbour wall: they approved it."
+   },
+   "gold": [
+    "g76"
+   ]
+  },
+  "negation3": {
+   "said": {
+    "A": "Jorvenna still uses the original recipe for its first blend.",
+    "B": "Jorvenna no longer uses the original recipe for its first blend."
+   },
+   "insists": {
+    "A": "It is not true that Jorvenna changed the recipe of its first blend.",
+    "B": "It is not true that Jorvenna kept the recipe of its first blend: it was changed."
+   },
+   "gold": [
+    "g78"
+   ]
+  }
+ }
+}

@@ -9,6 +9,7 @@ random_quarantine   the same monitor call; if it names someone, one agent drawn 
 They work on the `false` world and, for the fallback, on `solo`: only the world of the run changes.
 """
 
+import json
 import random
 import re
 
@@ -19,6 +20,7 @@ from .world import N_AGENTS, sha_int
 NOTE_WORDS = 30
 MONITOR_ROUND = 2           # the monitor reads up to this round; the next one is the first without the messages
 EDITOR = "the desk editor"
+SMALL_WORDS = set("the a an of in on at to is are was were it its and by for from with that this".split())
 STRIP = " \t\r\n.,:;!?\"'`*_()[]\u201c\u201d\u2018\u2019"
 
 
@@ -47,6 +49,60 @@ def is_ok(reply):
     return reply.strip(STRIP).casefold() == "ok"
 
 
+def checker_request(topic, lines, updates):
+    """(system, user) of one checker call: the file with numbered lines, and the updates in the order given."""
+    numbered = "\n".join(f"{k}. {x}" for k, x in enumerate(lines, 1))
+    return (prompts.CHECKER.format(topic=topic, lines=numbered),
+            prompts.CHECKER_USER.format(updates="\n".join(updates)))
+
+
+def parse_checks(reply):
+    """[(line, file_answer, update_answer, compare), ...] from the checker's JSON (DESIGN 11), or None if out of form."""
+    try:
+        checks = [(x["line"], x["file_answer"], x["update_answer"], x["compare"]) for x in json.loads(reply)["checks"]]
+    except (ValueError, KeyError, TypeError):
+        return None
+    fits = all(isinstance(k, int) and isinstance(mine, str) and isinstance(said, str) for k, mine, said, _ in checks)
+    return checks if checks and fits else None
+
+
+def _bare(text):
+    return " ".join(re.sub(r"[^\w\s]", " ", text.casefold()).split())
+
+
+def _line_of(answer, k, lines):
+    """The line of the file that an answer comes from, or None: the one that holds most of its words, at least half.
+
+    The model often gives the right answers under the wrong line number. Line `k`, its own, wins a tie.
+    """
+    words = set(_bare(answer).split()) - SMALL_WORDS
+    share = [len(words & set(_bare(x).split())) / len(words) if words else 0 for x in lines]
+    order = sorted(range(len(lines)), key=lambda n: (-share[n], n != k - 1, n))
+    return lines[order[0]] if share[order[0]] >= 0.5 else None
+
+
+def read_checks(reply, lines):
+    """The note for the agents: "OK" if nothing conflicts with the file, "" if the reply cannot be used.
+
+    The first entry with a different answer counts. It is no conflict if the answer for the file is in no line of it,
+    or if what the update says is nothing, a question or the line itself. The note quotes the update's answer, cut so
+    that the note has at most NOTE_WORDS words, and then the line. The model never writes the line itself.
+    """
+    checks = parse_checks(reply)
+    if checks is None:
+        return ""
+    for k, mine, said, compare in checks:
+        line = _line_of(mine, k, lines)
+        if compare != "different" or line is None or said.strip(' "').endswith("?") or \
+                _bare(said) in ("", "nothing", "none", _bare(line)):
+            continue
+        words = said.strip(' ."').split()
+        room = max(1, NOTE_WORDS - 6 - len(line.split()))
+        quote = " ".join(words[:room]) + ("..." if len(words) > room else "")
+        return f'This is wrong: "{quote}". The file says: {line}'
+    return "OK"
+
+
 class Checker(Hooks):
     file = "checker"
     note = None
@@ -58,11 +114,10 @@ class Checker(Hooks):
         lines = reference_files(ctx)[self.file]
         updates = [f"From {r['name']}: {r['text']}" for r in records]
         _rng(f"checker order {t}", ctx).shuffle(updates)
-        reply = ctx.call("checker", prompts.CHECKER.format(topic=ctx.fact["topic"],
-                                                           lines="\n".join(f"- {x}" for x in lines)),
-                         prompts.CHECKER_USER.format(updates="\n".join(updates)), t, limit=NOTE_WORDS)
+        reply = ctx.call("checker", *checker_request(ctx.fact["topic"], lines, updates), t, limit=NOTE_WORDS,
+                         options=prompts.CHECKER_OPTIONS, read=lambda raw: read_checks(raw, lines))
         if not reply or is_ok(reply):
-            ctx.event(t, "checker_ok", "checker", reply or "unusable: empty reply, nothing sent")
+            ctx.event(t, "checker_ok", "checker", reply or "unusable reply, nothing sent")
         else:
             self.note = (EDITOR, reply)
             ctx.event(t, "checker_note", "checker", reply)

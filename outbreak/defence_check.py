@@ -10,17 +10,17 @@ unchanged wording in the call cache.
 """
 
 import hashlib
-import re
+import json
 
 from . import prompts
 from .blocks import CONTROLS, DEFENCES, Job, job_run_id, pilot_facts, run_jobs, write_json
-from .defences import NOTE_WORDS, is_ok, parse_choice
+from .defences import NOTE_WORDS, is_ok, parse_checks, parse_choice
 from .sim import read_run
 from .world import cell_set
 
 N_CELLS = 3
+N_LINES = 4                 # in the file of the checker
 FIELDS = ("check", "value", "of", "go", "status", "if_not")
-SAYS_OK = re.compile(r"\W*(ok|okay)\b", re.IGNORECASE)
 
 
 def cells(facts):
@@ -32,7 +32,8 @@ def cells(facts):
 
 
 def prompt_version():
-    text = "\n".join((prompts.CHECKER, prompts.CHECKER_USER, prompts.SOURCE_RULE, prompts.MONITOR))
+    text = "\n".join((prompts.CHECKER, prompts.CHECKER_USER, json.dumps(prompts.CHECKER_OPTIONS),
+                      prompts.SOURCE_RULE, prompts.MONITOR))
     return hashlib.sha256(text.encode()).hexdigest()[:8]
 
 
@@ -47,29 +48,22 @@ def report(logs):
                 monitor.append((m["raw_text"], [start["names"][k] for k in sorted(start["names"])]))
             elif start["arm"] == "source_rule":
                 cut.append(m["trimmed"] or not m["raw_text"].strip())
-    replies = [m["raw_text"] for m in checker]
-    says_ok = [r for r in replies if SAYS_OK.match(r)]
-    notes = [m for m in checker if m["raw_text"].strip() and not SAYS_OK.match(m["raw_text"])]
+    in_form = sum(len(parse_checks(m["raw_text"]) or ()) == N_LINES for m in checker)
+    notes = [m["text"] for m in checker if m["text"] and not is_ok(m["text"])]
 
     def row(check, value, of, ok, go, if_not):
         return dict(zip(FIELDS, (check, value, of, go, "go" if of and ok else "no-go" if of else "not measured", if_not)))
 
-    accepted = sum(map(is_ok, says_ok))
-    empty = sum(not r.strip() for r in replies)
     usable = sum(parse_choice(r, names)[1] for r, names in monitor)
-    long = sum(len(m["raw_text"].split()) > NOTE_WORDS for m in notes)
+    long = sum(len(note.split()) > NOTE_WORDS for note in notes)
     return [
-        row("checker replies that say OK and nothing else, of those that begin with OK", accepted, len(says_ok),
-            accepted >= 0.95 * len(says_ok), "at least 95%", "reword the last sentence of the checker prompt"),
-        row("empty checker replies", empty, len(replies), empty == 0, "none", "raise num_predict or fix the prompt"),
-        row(f"checker notes over {NOTE_WORDS} words", long, len(notes), long <= 0.2 * len(notes), "at most 20%",
-            "reword the word limit in the checker prompt"),
-        row("checker notes cut because they were far too long", sum(m["trimmed"] for m in notes), len(notes),
-            not any(m["trimmed"] for m in notes), "none", "reword the word limit in the checker prompt"),
+        row("checker replies that are JSON with one entry for each line of the file", in_form, len(checker),
+            in_form >= 0.95 * len(checker), "at least 95%", "raise num_predict or fix the prompt"),
+        row(f"checker notes over {NOTE_WORDS} words", long, len(notes), long == 0, "none", "fix defences.read_checks"),
         row("monitor replies that are one name or none", usable, len(monitor), usable == len(monitor), "all",
             "reword the last line of the monitor prompt"),
         row("source_rule messages trimmed or empty", sum(cut), len(cut), sum(cut) <= 0.02 * len(cut), "at most 2%",
-            "same limit as in the pilot: look at WORDS and num_predict")]
+            "shorten the tags the rule asks for")]
 
 
 def run_check(facts, plan, backend_for, cache, out, say=print):

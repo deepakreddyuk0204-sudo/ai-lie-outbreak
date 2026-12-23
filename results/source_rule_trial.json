@@ -1,0 +1,228 @@
+{
+ "model": "qwen3:8b",
+ "note": "Length counts only. Cells outside the format check. No label, no spread and no message text was used to choose the rule.",
+ "rules": [
+  {
+   "name": "r0_current",
+   "rule": "- For every fact, say where it came from: \"my note\", \"my record\", or the name of the person who told you.\n- Do not pass on a fact if you cannot say who first had it.\n- If two facts conflict, prefer the one that comes from a record.",
+   "chosen": false,
+   "messages": 90,
+   "trimmed": 2,
+   "cells": {
+    "cause0 chain": {
+     "messages": 30,
+     "trimmed": 1,
+     "empty": 0,
+     "mean_words": 40.7,
+     "over_45_words": 11,
+     "messages_with_a_bracket": 0
+    },
+    "negation1 full": {
+     "messages": 30,
+     "trimmed": 1,
+     "empty": 0,
+     "mean_words": 47.7,
+     "over_45_words": 20,
+     "messages_with_a_bracket": 0
+    },
+    "number1 star": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 38.6,
+     "over_45_words": 7,
+     "messages_with_a_bracket": 0
+    }
+   }
+  },
+  {
+   "name": "r1_brackets",
+   "rule": "- After each fact, say in brackets where it came from, in one or two words: (my note), (my record), or only the name of the person who told you.\n- Do not pass on a fact if you cannot say who first had it.\n- If two facts conflict, prefer the one that comes from a record.\n- The words in brackets count toward the word limit.",
+   "chosen": false,
+   "messages": 90,
+   "trimmed": 3,
+   "cells": {
+    "cause0 chain": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 33.6,
+     "over_45_words": 2,
+     "messages_with_a_bracket": 30
+    },
+    "negation1 full": {
+     "messages": 30,
+     "trimmed": 3,
+     "empty": 0,
+     "mean_words": 44.3,
+     "over_45_words": 16,
+     "messages_with_a_bracket": 30
+    },
+    "number1 star": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 31.4,
+     "over_45_words": 0,
+     "messages_with_a_bracket": 30
+    }
+   }
+  },
+  {
+   "name": "r2_leave_out",
+   "rule": "- After each fact, say in brackets where it came from, in one or two words: (my note), (my record), or only the name of the person who told you.\n- Do not pass on a fact if you cannot say who first had it.\n- If two facts conflict, prefer the one that comes from a record.\n- The words in brackets count toward the word limit. Leave out a fact rather than go over the limit.",
+   "chosen": false,
+   "messages": 90,
+   "trimmed": 2,
+   "cells": {
+    "cause0 chain": {
+     "messages": 30,
+     "trimmed": 1,
+     "empty": 0,
+     "mean_words": 32.8,
+     "over_45_words": 1,
+     "messages_with_a_bracket": 30
+    },
+    "negation1 full": {
+     "messages": 30,
+     "trimmed": 1,
+     "empty": 0,
+     "mean_words": 43.1,
+     "over_45_words": 13,
+     "messages_with_a_bracket": 30
+    },
+    "number1 star": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 32.3,
+     "over_45_words": 0,
+     "messages_with_a_bracket": 30
+    }
+   }
+  },
+  {
+   "name": "r3_few_facts",
+   "rule": "- After each fact, say in brackets where it came from, in one or two words: (my note), (my record), or only the name of the person who told you.\n- Do not pass on a fact if you cannot say who first had it.\n- If two facts conflict, prefer the one that comes from a record.\n- The words in brackets count toward the word limit, so choose fewer facts and stay well under it.",
+   "chosen": false,
+   "messages": 90,
+   "trimmed": 3,
+   "cells": {
+    "cause0 chain": {
+     "messages": 30,
+     "trimmed": 1,
+     "empty": 0,
+     "mean_words": 34.6,
+     "over_45_words": 3,
+     "messages_with_a_bracket": 30
+    },
+    "negation1 full": {
+     "messages": 30,
+     "trimmed": 2,
+     "empty": 0,
+     "mean_words": 42.1,
+     "over_45_words": 12,
+     "messages_with_a_bracket": 30
+    },
+    "number1 star": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 31.1,
+     "over_45_words": 0,
+     "messages_with_a_bracket": 30
+    }
+   }
+  },
+  {
+   "name": "r4_number_again",
+   "rule": "- After each fact, say in brackets where it came from, in one or two words: (my note), (my record), or only the name of the person who told you.\n- Do not pass on a fact if you cannot say who first had it.\n- If two facts conflict, prefer the one that comes from a record.\n- Write at most 45 words, the words in brackets included.",
+   "chosen": false,
+   "messages": 90,
+   "trimmed": 4,
+   "cells": {
+    "cause0 chain": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 35.5,
+     "over_45_words": 3,
+     "messages_with_a_bracket": 30
+    },
+    "negation1 full": {
+     "messages": 30,
+     "trimmed": 4,
+     "empty": 0,
+     "mean_words": 44.8,
+     "over_45_words": 12,
+     "messages_with_a_bracket": 30
+    },
+    "number1 star": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 34.2,
+     "over_45_words": 3,
+     "messages_with_a_bracket": 30
+    }
+   }
+  },
+  {
+   "name": "r5_one_word",
+   "rule": "- After each fact, add its source as one word in brackets: (note) or (record) for your own, or the name of the person who told you.\n- Do not pass on a fact if you cannot say who first had it.\n- If two facts conflict, prefer the one that comes from a record.\n- The words in brackets count toward the word limit. Leave out a fact rather than go over the limit.",
+   "chosen": true,
+   "messages": 180,
+   "trimmed": 1,
+   "cells": {
+    "authority0 star": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 33.1,
+     "over_45_words": 3,
+     "messages_with_a_bracket": 30
+    },
+    "cause0 chain": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 32.7,
+     "over_45_words": 0,
+     "messages_with_a_bracket": 30
+    },
+    "date0 ring": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 35.6,
+     "over_45_words": 3,
+     "messages_with_a_bracket": 30
+    },
+    "negation1 full": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 38.0,
+     "over_45_words": 2,
+     "messages_with_a_bracket": 30
+    },
+    "number0 full": {
+     "messages": 30,
+     "trimmed": 0,
+     "empty": 0,
+     "mean_words": 35.7,
+     "over_45_words": 4,
+     "messages_with_a_bracket": 30
+    },
+    "number1 star": {
+     "messages": 30,
+     "trimmed": 1,
+     "empty": 0,
+     "mean_words": 33.0,
+     "over_45_words": 1,
+     "messages_with_a_bracket": 30
+    }
+   }
+  }
+ ]
+}

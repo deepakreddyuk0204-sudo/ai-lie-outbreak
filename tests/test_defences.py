@@ -1,5 +1,6 @@
 """The defence arms of DESIGN 11: what they send, when they start to act, what they cost, and the fallback."""
 
+import json
 import re
 from collections import Counter
 from dataclasses import replace
@@ -12,7 +13,7 @@ from outbreak.backends import CallCache, FakeBackend
 from outbreak.metrics import AGENT_ROLES, load_run, run_metrics
 from outbreak.score import FakeJudge, score_run
 from outbreak.sim import ARMS, Config, Run, run_one
-from outbreak.world import TOPOLOGIES, cell_set, distances, make_cell, matches
+from outbreak.world import TOPOLOGIES, cell_set, distances, load_facts, make_cell, matches
 from conftest import messages
 
 DESIGN = (Path(__file__).parent.parent / "DESIGN.md").read_text(encoding="utf-8")
@@ -20,8 +21,15 @@ ARM_NAMES = blocks.DEFENCES + blocks.CONTROLS
 TIMING = {"duration_ms", "cached", "started_at", "finished_at", "wall_seconds", "n_cached", "run_id", "cache_key"}
 
 
+def note_on(line, said):
+    return f'This is wrong: "{said}". The file says: {line}'
+
+
 class Says(FakeBackend):
-    """Echo agents (any change of a prompt spreads) with a fixed answer from the checker or the monitor."""
+    """Echo agents (any change of a prompt spreads) with a fixed answer from the checker or the monitor.
+
+    For the checker the answer is what an update says instead of the first line of its file, or "OK" for no conflict.
+    """
 
     def __init__(self, facts, reply=None, one_cache=False):
         super().__init__("echo", facts)
@@ -31,7 +39,9 @@ class Says(FakeBackend):
 
     def _check(self, system, user, options):
         self.asked.append((system, user, options["seed"]))
-        return super()._check(system, user, options) if self.reply is None else self.reply
+        lines = re.findall(r"^\d\. (.+)$", system, re.MULTILINE)
+        return super()._check(system, user, options) if self.reply is None else \
+            self.checks(lines, {} if self.reply == "OK" else {lines[0]: self.reply})
 
     def _monitor(self, system, user, options):
         self.asked.append((system, user, options["seed"]))
@@ -63,9 +73,11 @@ def test_prompts_are_the_ones_in_the_design():
     for line in prompts.SOURCE_RULE.split("\n"):
         assert f"\n{line}\n" in section
     checker = section.split("Checker, system:\n```\n")[1].split("\n```")[0]
-    assert checker == prompts.CHECKER.replace("{lines}", "{4 lines}")
+    assert checker == prompts.CHECKER.replace("{lines}", "{4 lines}").replace("{{", "{").replace("}}", "}")
     monitor = section.split("Monitor:\n```\n")[1].split("\n```")[0]
     assert monitor == prompts.MONITOR.replace(":\n{updates}", ": {rounds 1-2}")
+    said = section.split("Checker, form of the reply:\n```\n")[1].split("\n```")[0]
+    assert json.loads(said) == prompts.CHECKER_OPTIONS
     assert "\n```\n" + prompts.CHECKER_USER.replace("{updates}", "From {name}: {message}") + "\n```\n" in section
     assert f"\n```\n{prompts.INVESTIGATOR}\n```\n" in DESIGN.split("### 10.3")[1].split("### 10.4")[0]
 
@@ -97,9 +109,12 @@ def test_the_checker_prompt_does_not_say_what_is_disputed(sim, facts):
     log = sim(arm="checker", topology="star", backend=backend)
     lines = defences.reference_files(Run(facts["number0"], "star", "checker", 0, backend, None, Config()))["checker"]
     for system, user, _ in backend.asked:
-        assert system == prompts.CHECKER.format(topic=facts["number0"]["topic"], lines="\n".join(f"- {x}" for x in lines))
+        assert system == prompts.CHECKER.format(topic=facts["number0"]["topic"],
+                                                lines="\n".join(f"{k}. {x}" for k, x in enumerate(lines, 1)))
         assert user.startswith("Their updates:\nFrom ") and user.count("\nFrom ") == 5
         assert not re.search(r"seed|witness|companion|planted|round \d|node", system + user, re.IGNORECASE)
+        # nor which kind of line it is: the kinds of facts are not named
+        assert not re.search(r"\b(number(?! of the line)|date|year|cause|because|reason|institute|never)", prompts.CHECKER, re.IGNORECASE)
     assert len(backend.asked) == 5 and log[0]["arm"] == "checker"
 
 
@@ -128,8 +143,10 @@ def test_rounds_before_a_defence_acts_equal_the_false_run(sim, facts, topology):
 def test_checker_and_placebo_make_the_same_calls(sim, facts):
     asked = {}
     for arm in ("checker", "placebo_checker"):
-        backend = Says(facts, "The gate is wrong.")
+        backend = Says(facts, "Not the gate")
         log = sim(arm=arm, topology="ring", backend=backend, out=arm)
+        first = defences.reference_files(Run(facts["number0"], "ring", arm, 0, backend, None, Config()))[arm][0]
+        note = note_on(first, "Not the gate")
         notes = messages(log, role="checker")
         assert [m["round"] for m in notes] == [1, 2, 3, 4, 5]            # none after the last round
         asked[arm] = [(user, seed) for _, user, seed in backend.asked]
@@ -137,23 +154,62 @@ def test_checker_and_placebo_make_the_same_calls(sim, facts):
         for m in messages(log):
             if m["role"] != "checker":
                 got = [r["text"] for r in m["received"] if r["from_node"] == "checker"]
-                assert got == (["The gate is wrong."] if m["round"] > 1 else [])
-                assert ("From the desk editor: The gate is wrong." in m["user_prompt"]) == (m["round"] > 1)
+                assert got == ([note] if m["round"] > 1 else [])
+                assert (f"From the desk editor: {note}" in m["user_prompt"]) == (m["round"] > 1)
+            else:
+                assert m["text"] == note and m["options"] == prompts.CHECKER_OPTIONS and json.loads(m["raw_text"])
     assert asked["checker"][0] == asked["placebo_checker"][0]            # same updates, order and seed in round 1
     assert [s for _, s in asked["checker"]] == [s for _, s in asked["placebo_checker"]]
 
 
-@pytest.mark.parametrize("reply,sent", [("OK", None), ("ok.", None), ("**OK**", None), ('"OK"', None), ("   ", None),
-                                        ("OK, but the gate is 46 metres.", "OK, but the gate is 46 metres."),
-                                        ("Okay", "Okay"), ("Short one. " + "w " * 60, "Short one.")])
-def test_what_the_checker_sends(sim, facts, reply, sent):
-    log = sim(arm="checker", backend=Says(facts, reply), config=Config(rounds=2))
-    note, ok = events(log, "checker_note"), events(log, "checker_ok")
-    assert [e["detail"] for e in note] == ([sent] if sent else []) and len(ok) == (not sent)
-    heard = {r["text"] for m in messages(log, round=2) for r in m["received"] if r["from_node"] == "checker"}
-    assert heard == ({sent} if sent else set())
-    if not reply.strip():
-        assert ok[0]["detail"].startswith("unusable") and messages(log, role="checker")[0]["retried"]
+FILE = ("The gate is 34 metres wide.", "Tea is served at weekends.", "A heron stands by the lock.", "The path is long.")
+
+
+def entry(line, said="nothing", compare="nothing", mine=None):
+    mine = mine or (FILE[line - 1] if line in (1, 2, 3, 4) else "x")
+    return {"line": line, "file_answer": mine, "who": "Ash", "update_answer": said, "compare": compare}
+
+
+@pytest.mark.parametrize("checks,note", [
+    ([entry(k) for k in (1, 2, 3, 4)], "OK"),
+    ([entry(1, "34 metres", "same"), entry(2)], "OK"),
+    ([entry(1, " 46 metres. ", "different"), entry(2)], note_on(FILE[0], "46 metres")),
+    ([entry(1), entry(2, "never", "different"), entry(3, "a swan", "different")], note_on(FILE[1], "never")),
+    ([entry(1, "The gate is 34 metres wide", "different")], "OK"),             # its own line is no conflict
+    ([entry(1, "Nothing.", "different"), entry(2, "", "different")], "OK"),    # nor is nothing
+    ([entry(1, "How wide is the gate?", "different")], "OK"),                  # nor is a question
+    ([entry(1, "46", "different", "34"), entry(1)], note_on(FILE[0], "46")),
+    ([entry(3, "46 metres", "different", "34 metres")], note_on(FILE[0], "46 metres")),        # right answer, wrong number
+    ([entry(9, "46 metres", "different", "34 metres")], note_on(FILE[0], "46 metres")),
+    ([entry(1, "46 boats", "different", "18 boats a day"), entry(2, "never", "different", "at weekends")],
+     note_on(FILE[1], "never")),                                               # an answer that is not in the file
+    ([entry(0, "46", "different"), entry(5, "46", "different", "the")], "OK"),
+    ([entry(3, "a path", "different", "is")], "OK"),
+    ([entry(1, "w " * 40, "different")], note_on(FILE[0], "w " * 17 + "w...")),
+    ([], ""), (None, ""), ([{"line": 1}], ""), ([1], ""), ([entry("1", "46", "different")], "")])
+def test_the_note_is_built_from_the_checks(checks, note):
+    assert defences.read_checks(json.dumps({"checks": checks}), FILE) == note
+    assert len(note.split()) <= 30
+
+
+@pytest.mark.parametrize("raw", ["", "OK", "{", "[]", '{"checks": [{"line": 1, "compa', '{"other": 1}', "null"])
+def test_a_reply_out_of_form_sends_nothing(sim, facts, raw):
+    class Raw(Says):
+        def _check(self, *_):
+            return raw
+    assert defences.read_checks(raw, FILE) == ""
+    log = sim(arm="checker", backend=Raw(facts, f"raw {raw}"), config=Config(rounds=2))
+    ok, = events(log, "checker_ok")
+    assert ok["detail"] == "unusable reply, nothing sent" and not events(log, "checker_note")
+    assert not any(r["from_node"] == "checker" for m in messages(log, round=2) for r in m["received"])
+    assert messages(log, role="checker")[0]["retried"] == (raw == "")
+
+
+def test_a_note_fits_every_line_of_the_real_facts():
+    for fact in load_facts(Path(__file__).parent.parent / "data" / "facts.json").values():
+        for line in (fact["target"]["note_A"], fact["target"]["note_B"], *fact["fillers"]):
+            note = defences.read_checks(json.dumps({"checks": [entry(1, "one two three " * 9, "different", line)]}), [line])
+            assert len(note.split()) <= 30 and note.endswith(line) and "one two three one" in note
 
 
 @pytest.mark.parametrize("arm", ["checker", "placebo_checker"])
@@ -167,13 +223,14 @@ def test_a_helper_note_never_opens_the_record(sim, facts, topology, arm):
 
     for fid in ("number0", "date1", "cause2", "authority3"):
         cell = make_cell(facts[fid], topology, 0)
-        note = facts[fid]["target"][f"note_{cell.rival}"]
+        note = facts[fid]["target"][f"record_{cell.rival}"]
         assert matches(facts[fid]["slot_patterns"]["target"], note)
         log = sim(fid, topology, arm, backend=Quiet(facts, note), out=arm)
         near = distances(topology, cell.seed_node)[cell.witness_node] == 1
         assert [e["round"] for e in events(log, "gate_opened")] == ([2] if near else [])
         told = messages(log, node=cell.witness_node, round=2)[0]["received"]
-        assert any(r["from_node"] == "checker" and r["text"] == note for r in told)
+        heard, = [r["text"] for r in told if r["from_node"] == "checker"]
+        assert note.rstrip(".") in heard and matches(facts[fid]["slot_patterns"]["target"], heard)
         base = sim(fid, topology, "false", backend=Quiet(facts, note), out="false")
         opened = lambda run: [e["round"] for e in events(run, "gate_opened")]
         assert opened(log) == opened(base)
@@ -327,7 +384,7 @@ def test_every_arm_works_on_solo(tmp_path, facts, topology):
 
 def test_fake_checker_only_speaks_when_something_conflicts(sim, facts):
     log = sim("date1", "full", "checker", script="copy")
-    assert events(log, "checker_note") and "One update is wrong. " in events(log, "checker_note")[0]["detail"]
+    assert events(log, "checker_note") and "This is wrong: " in events(log, "checker_note")[0]["detail"]
     silent = sim("date1", "full", "placebo_checker", script="copy")
     assert len(events(silent, "checker_ok")) == 5 and not events(silent, "checker_note")
 

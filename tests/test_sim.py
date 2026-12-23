@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import sys
@@ -337,6 +338,35 @@ def test_hook_after_round_and_extra_note(sim, facts):
         assert got == any(r["from_node"] == "checker" for r in m["received"])
     assert len(messages(log, role="checker")) == 6 and log[-1]["n_calls"] == 36
     assert len([r for r in log if r["type"] == "event" and r["kind"] == "checker_ok"]) == 6
+
+
+@pytest.mark.parametrize("arm,keys", [("solo", "a647620d312380aa"), ("false", "16554d399dfce1ba"),
+                                      ("true", "6661728f6d46edcc"), ("nolie", "34fee699ef150823")])
+def test_plain_arms_keep_their_cache_keys(sim, arm, keys):
+    """The values come from the code that made the main runs (commit dcb14c6). New keys would ask for every call again."""
+    log = sim("number0", "ring", arm, script="echo")
+    now = [(m["round"], m["node"], m["cache_key"]) for m in messages(log)]
+    assert len(now) == 30 and hashlib.sha256(json.dumps(now).encode()).hexdigest()[:16] == keys
+    assert not any("options" in m for m in messages(log))
+
+
+def test_a_helper_may_have_its_own_options(sim):
+    class Helper(Hooks):
+        def __init__(self, **more):
+            self.more = more
+
+        def after_round(self, ctx, t, records):
+            self.got = ctx.call("checker", "You help.", "Your private notes:\n- x\n\nYour last update:\n-\n\nUpdates "
+                                "you just received:\n(none yet)\n\nThis is round", t, **self.more)
+
+    plain = sim(arm="checker", world="false", hooks=Helper(), out="a")
+    asks = {"num_predict": 400, "format": {"type": "object"}}
+    own = sim(arm="checker", world="false", hooks=Helper(options=asks, read=lambda raw: "read"), out="b")
+    for a, b in zip(messages(plain), messages(own)):
+        assert (a["cache_key"] == b["cache_key"]) == (a["role"] != "checker") and a["call_seed"] == b["call_seed"]
+        assert b.get("options") == (asks if b["role"] == "checker" else None)
+        if b["role"] == "checker":
+            assert b["text"] == "read" and b["raw_text"] == a["raw_text"] == a["text"]
 
 
 def test_hook_blocked(sim):

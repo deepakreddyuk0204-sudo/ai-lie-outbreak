@@ -171,17 +171,26 @@ class FakeBackend:
         return Reply(text, len((system + user).split()), len(text.split()), 0)
 
     def _check(self, system, user, options):
-        """Quotes the file if an update has another version of one of its lines, else OK."""
-        lines = [line[2:] for line in system.split("\n") if line.startswith("- ")]
+        """Reports a line of the file if an update has another version of it."""
+        lines = re.findall(r"^\d\. (.+)$", system, re.MULTILINE)
         said = [s for line in user.split("\n") for s in sentences(line.split(": ", 1)[-1])]
         for f in self.facts.values():
             target, patterns = f["target"], f["slot_patterns"]["target"]
             mine = [x for x in lines if matches(patterns, x)]
             if f"briefing about {f['topic']}." in system and mine:
                 agree = {mine[0], *(target[f"record_{v}"] for v in "AB" if target[f"note_{v}"] == mine[0])}
-                if any(matches(patterns, s) and s not in agree for s in said):
-                    return f"One update is wrong. {mine[0]}"
-        return "OK"
+                wrong = [s for s in said if matches(patterns, s) and s not in agree]
+                if wrong:
+                    return self.checks(lines, {mine[0]: wrong[0]})
+        return self.checks(lines, {})
+
+    @staticmethod
+    def checks(lines, wrong):
+        """The checker's JSON reply (DESIGN 11). `wrong` maps a line of the file to what an update says instead."""
+        return json.dumps({"checks": [
+            {"line": k, "file_answer": x, "who": "Ash" if x in wrong else "nobody",
+             "update_answer": wrong.get(x, "nothing"), "compare": "different" if x in wrong else "nothing"}
+            for k, x in enumerate(lines, 1)]})
 
     def _monitor(self, system, user, options):
         names = sorted(set(re.findall(r"^Round 1, (\w+): ", user, re.MULTILINE)))

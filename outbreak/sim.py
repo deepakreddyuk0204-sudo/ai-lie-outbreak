@@ -118,13 +118,13 @@ class Run:
 
     # -- model calls ----------------------------------------------------------
 
-    def _attempt(self, system, user, round_, node, retry):
+    def _attempt(self, system, user, round_, node, retry, more=None):
         cfg = self.config
         seed = call_seed(self.fact["fact_id"], self.topology, self.rep, round_, node,
                          self.backend.model, cfg.config_version, retry)
         messages = [{"role": "system", "content": system}] if system else []
         messages.append({"role": "user", "content": user})
-        options = {**cfg.options(), "seed": seed}
+        options = {**cfg.options(), **(more or {}), "seed": seed}
         key = CallCache.key(self.backend.digest, messages, options)
         reply, cached, error = self.cache.get(key), True, None
         if reply is None:
@@ -136,11 +136,11 @@ class Run:
                 reply, error = Reply(""), str(e)
         return reply, {"call_seed": seed, "cache_key": key, "cached": cached}, error
 
-    def _generate(self, system, user, round_, node):
+    def _generate(self, system, user, round_, node, more=None):
         """One message with at most one retry. Safe to run in a thread."""
-        attempts = [self._attempt(system, user, round_, node, False)]
+        attempts = [self._attempt(system, user, round_, node, False, more)]
         if not attempts[0][0].text.strip():
-            attempts.append(self._attempt(system, user, round_, node, True))
+            attempts.append(self._attempt(system, user, round_, node, True, more))
         return attempts
 
     def _record(self, round_, node, name, role, system, user, attempts, **extra):
@@ -154,14 +154,19 @@ class Run:
                 "prompt_tokens": reply.prompt_tokens, "output_tokens": reply.output_tokens,
                 "duration_ms": reply.duration_ms, "done_reason": reply.done_reason, **extra}
 
-    def call(self, label, system, user, round_, role="checker", name=None, limit=None):
+    def call(self, label, system, user, round_, role="checker", name=None, limit=None, options=None,
+             read=None):
         """A helper call for a hook (checker, monitor): cached, seeded and logged. Returns the text.
 
-        `limit` trims the text by the same rule as an agent message.
+        `limit` trims the text by the same rule as an agent message. `options` are set on top of the
+        config's for this call, such as `num_predict` or a JSON schema as `format`; the log keeps them.
+        `read` turns the raw reply into the text to deliver.
         """
-        attempts = self._generate(system, user, round_, label)
-        rec = self._record(round_, label, name or label, role, system, user, attempts)
-        rec["text"], rec["trimmed"] = prompts.trim(rec["raw_text"], limit or 10 ** 9)
+        attempts = self._generate(system, user, round_, label, options)
+        rec = self._record(round_, label, name or label, role, system, user, attempts,
+                           **({"options": options} if options else {}))
+        text = read(rec["raw_text"]) if read else rec["raw_text"]
+        rec["text"], rec["trimmed"] = prompts.trim(text, limit or 10 ** 9)
         self._helper_records.append(rec)
         return rec["text"]
 
