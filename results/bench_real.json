@@ -1,0 +1,20 @@
+{
+ "measured_at": "2026-12-23T14:26:16+00:00",
+ "model": "qwen3:8b",
+ "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+ "s": 0.93,
+ "parallel": 5,
+ "weights": {
+  "judge": 0.989,
+  "oddness": 0.071,
+  "ministral": 0.5964671146567193
+ },
+ "how": {
+  "s": "60 real pilot calls in 56 s: two processes side by side (--share 1/2 and 2/2), --parallel 5, server with 10 slots, empty cache",
+  "one_process_parallel_5": 1.15,
+  "one_process_parallel_4_in_the_pilot": 1.18,
+  "judge": "pilot labelling: 840 s for 917 judged messages, one process, 4 at a time",
+  "ministral": "weight taken from results/bench.json",
+  "why_not_bench_json": "its prompts are shorter than real ones (269 prompt and 38 reply tokens on average; the pilot had 353 and 56), and it never waits for a round to end"
+ }
+}

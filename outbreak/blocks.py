@@ -318,8 +318,25 @@ def run_jobs(jobs, facts, plan, backend_for, cache, out_dir, time_limit=None, cl
     return result
 
 
-def score_all(facts, plan, judge, cache, out, parallel=1, say=print):
-    """Label every finished run: the second model's runs for the target slot only (DESIGN 7)."""
+def share_of_facts(facts, share):
+    """The facts for one of several processes working side by side. `share` is "1/2", "2/2" and so on.
+
+    Split by fact, never by run: runs that must share cached calls (the arms of one cell) have the same fact.
+    """
+    try:
+        k, n = map(int, share.split("/"))
+    except ValueError:
+        k = n = 0
+    if not 1 <= k <= n:
+        raise BlockError(f"--share must look like 1/2 or 2/2, not {share!r}")
+    return set(sorted(facts)[k - 1::n])
+
+
+def score_all(facts, plan, judge, cache, out, parallel=1, say=print, only=None):
+    """Label every finished run: the second model's runs for the target slot only (DESIGN 7).
+
+    `only` is a set of fact ids, None for all.
+    """
     from .score import score_run
     paths = sorted((Path(out) / "runs").glob("*.jsonl"))
     if not paths:
@@ -328,6 +345,8 @@ def score_all(facts, plan, judge, cache, out, parallel=1, say=print):
     for n, path in enumerate(paths, 1):
         records = read_run(path)
         start = records[0]
+        if only is not None and start["fact_id"] not in only:
+            continue
         slots = "auto"
         if start["model"] == second:
             slots = "target"
@@ -374,6 +393,8 @@ def parser():
         c.add_argument("--ollama-url", help=f"default ${URL_ENV} or {DEFAULT_URL}")
         c.add_argument("--timeout", type=float, default=120.0)
         c.add_argument("--parallel", type=int)
+        if name != "check":
+            c.add_argument("--share", help="work on part of the facts only, e.g. 1/2 here and 2/2 in a second process")
     run = sub.choices["run"]
     what = run.add_mutually_exclusive_group(required=True)
     what.add_argument("--block", nargs="+", choices=ORDER)
@@ -442,6 +463,7 @@ def main(argv=None):
                                      num_predict=args.num_predict or 120, models=models)
         if args.parallel:
             settings = {**settings, "parallel": args.parallel}
+        only = share_of_facts(facts, args.share) if getattr(args, "share", None) else None
         made = {}
 
         def backend_for(role):
@@ -456,7 +478,7 @@ def main(argv=None):
         if args.command == "score":
             from .score import FakeJudge
             judge = FakeJudge(facts) if args.backend == "fake" else backend_for("main")
-            score_all(facts, settings, judge, cache, out, args.parallel or 2)
+            score_all(facts, settings, judge, cache, out, args.parallel or 2, only=only)
             return 0
 
         load_defences()
@@ -473,6 +495,8 @@ def main(argv=None):
                 block_jobs(blocks[0], facts, None)       # raises: a plan is needed
             raise BlockError("run G0 alone, then make the plan (DESIGN 14.3), then run the other blocks")
         jobs = [j for b in blocks for j in block_jobs(b, facts, plan)]
+        if only is not None:
+            jobs = [j for j in jobs if j.fact_id in only]
         check_arms(jobs)
         result = run_jobs(jobs, facts, settings, backend_for, cache, out / "runs", args.time_limit)
         print(f"runs={len(jobs)} done={result['done']} skipped={result['skipped']} left={result['left']} "

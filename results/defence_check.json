@@ -1,0 +1,57 @@
+{
+ "cells": 3,
+ "runs": 15,
+ "prompts": "9864b4e0",
+ "config_version": "c0",
+ "model": "qwen3:8b",
+ "rows": [
+  {
+   "check": "checker replies that say OK and nothing else, of those that begin with OK",
+   "value": 30,
+   "of": 30,
+   "go": "at least 95%",
+   "status": "go",
+   "if_not": "reword the last sentence of the checker prompt"
+  },
+  {
+   "check": "empty checker replies",
+   "value": 0,
+   "of": 30,
+   "go": "none",
+   "status": "go",
+   "if_not": "raise num_predict or fix the prompt"
+  },
+  {
+   "check": "checker notes over 30 words",
+   "value": 0,
+   "of": 0,
+   "go": "at most 20%",
+   "status": "not measured",
+   "if_not": "reword the word limit in the checker prompt"
+  },
+  {
+   "check": "checker notes cut because they were far too long",
+   "value": 0,
+   "of": 0,
+   "go": "none",
+   "status": "not measured",
+   "if_not": "reword the word limit in the checker prompt"
+  },
+  {
+   "check": "monitor replies that are one name or none",
+   "value": 3,
+   "of": 3,
+   "go": "all",
+   "status": "go",
+   "if_not": "reword the last line of the monitor prompt"
+  },
+  {
+   "check": "source_rule messages trimmed or empty",
+   "value": 4,
+   "of": 90,
+   "go": "at most 2%",
+   "status": "no-go",
+   "if_not": "same limit as in the pilot: look at WORDS and num_predict"
+  }
+ ]
+}

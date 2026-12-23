@@ -239,3 +239,22 @@ def test_words_and_num_predict_need_a_new_config_version(tmp_path, capsys):
     capsys.readouterr()
     assert blocks.main(["run", *base, "--backend", "fake", "--block", "G4", "--num-predict", "120"]) == 1
     assert "plan fixes num_predict" in capsys.readouterr().err
+
+
+def test_two_processes_split_by_fact_make_the_same_runs(facts, tmp_path, capsys):
+    texts = {}
+    for name, shares in (("whole", [[]]), ("split", [["--share", "2/2"], ["--share", "1/2"]])):
+        base = ["--facts", str(FIXTURE), "--out", str(tmp_path / name)]
+        assert blocks.main(["plan", *base, "--s", "1.8", "--model", "fake-record", "--second-model", "fake-copy"]) == 0
+        for share in shares:
+            assert blocks.main(["run", *base, "--backend", "fake", "--block", "G4", *share]) == 0
+            assert blocks.main(["score", *base, "--backend", "fake", *share]) == 0
+        texts[name] = {f.name: [r["text"] for r in map(json.loads, f.read_text().splitlines())
+                                if r["type"] == "message"] for f in (tmp_path / name / "runs").glob("*.jsonl")}
+        assert len(list((tmp_path / name / "labels").glob("*.jsonl"))) == len(texts[name]) == 20
+    assert texts["whole"] == texts["split"]
+    parts = [blocks.share_of_facts(facts, f"{k}/3") for k in (1, 2, 3)]
+    assert set.union(*parts) == set(facts) and sum(map(len, parts)) == len(facts)
+    for bad in ("0/2", "3/2", "2", "a/b"):
+        with pytest.raises(blocks.BlockError):
+            blocks.share_of_facts(facts, bad)

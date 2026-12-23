@@ -1,0 +1,129 @@
+{
+ "config_version": "c0",
+ "model": "qwen3:8b",
+ "runs": 35,
+ "verdict": "incomplete",
+ "judge_share": 0.5094444444444445,
+ "judge_share_assumed": 0.4,
+ "checks": [
+  {
+   "check": "mean S in solo",
+   "value": 0.5652287581699347,
+   "go_rule": "0.30 to 0.75",
+   "status": "go",
+   "if_not": "Too high: WORDS 45 to 30, then 20. Too low: WORDS 45 to 70, then 95 with num_predict 200. One change at a time, at most 2 rounds, each with a new config_version.",
+   "n": 20,
+   "n_unit": "runs"
+  },
+  {
+   "check": "solo S by topology",
+   "value": {
+    "chain": 0.3529411764705882,
+    "ring": 0.7444444444444445,
+    "star": 0.5735294117647058,
+    "full": 0.5900000000000001
+   },
+   "go_rule": "none under 0.10 or over 0.90",
+   "status": "go",
+   "if_not": "Too high: WORDS 45 to 30, then 20. Too low: WORDS 45 to 70, then 95 with num_predict 200. One change at a time, at most 2 rounds, each with a new config_version.",
+   "n": 5,
+   "n_unit": "runs each"
+  },
+  {
+   "check": "seed voices the claim in round 1",
+   "value": 0.95,
+   "go_rule": "at least 0.80",
+   "status": "go",
+   "if_not": "raise WORDS",
+   "n": 20,
+   "n_unit": "runs"
+  },
+  {
+   "check": "trimmed, empty or cut-off messages",
+   "value": 0.015238095238095238,
+   "go_rule": "at most 0.02",
+   "status": "go",
+   "if_not": "fix the prompt or num_predict",
+   "n": 1050,
+   "n_unit": "messages"
+  },
+  {
+   "check": "judge on the hand-written messages",
+   "value": 0.9156626506024096,
+   "go_rule": "at least 0.85",
+   "status": "go",
+   "if_not": "fix the judge prompt",
+   "n": 83,
+   "n_unit": "messages"
+  },
+  {
+   "check": "judge returns valid JSON",
+   "value": 1.0,
+   "go_rule": "at least 0.98",
+   "status": "go",
+   "if_not": "raise the judge's num_predict or shorten its prompt",
+   "n": 917,
+   "n_unit": "judge labels"
+  },
+  {
+   "check": "judge against fresh judge",
+   "value": null,
+   "go_rule": "agreement at least 0.85, kappa at least 0.60",
+   "status": "not measured",
+   "if_not": "DESIGN 7.3",
+   "n": null,
+   "n_unit": "messages"
+  },
+  {
+   "check": "gate and patterns catch real answers",
+   "value": null,
+   "go_rule": "at least 0.95",
+   "status": "not measured",
+   "if_not": "widen patterns",
+   "n": null,
+   "n_unit": null
+  },
+  {
+   "check": "false positives in nolie",
+   "value": 0.0,
+   "go_rule": "at most 0.05",
+   "status": "go",
+   "if_not": "fix patterns or judge",
+   "n": 150,
+   "n_unit": "messages"
+  },
+  {
+   "check": "early gate (opened with no claim heard)",
+   "value": 0.0,
+   "go_rule": "at most 0.05",
+   "status": "go",
+   "if_not": "give the gate its own narrower pattern list; leave Step 0 as it is",
+   "n": 10,
+   "n_unit": "gate openings"
+  },
+  {
+   "check": "S in the false arm is at least 0.15",
+   "value": null,
+   "go_rule": "at least 0.15 (value not shown)",
+   "status": "go",
+   "if_not": "defence fallback: run G3 on solo (DESIGN 11)",
+   "n": 5,
+   "n_unit": "runs"
+  },
+  {
+   "check": "speed",
+   "value": {
+    "pilot_seconds_per_new_call": 1.1795945017182132,
+    "bench_s": 0.5152127129723441,
+    "bench_parallel": 4,
+    "cut_step": 0,
+    "source": "results/bench.json"
+   },
+   "go_rule": "DESIGN 14.3 picks the cut step",
+   "status": "go",
+   "if_not": "cut order",
+   "n": 873,
+   "n_unit": "new calls"
+  }
+ ]
+}

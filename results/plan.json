@@ -1,0 +1,101 @@
+{
+ "s": 0.93,
+ "s_source": "results/bench_real.json",
+ "weights": {
+  "ministral": 0.5964671146567193,
+  "judge": 0.989,
+  "oddness": 0.071
+ },
+ "weights_measured": [
+  "judge",
+  "ministral",
+  "oddness"
+ ],
+ "judge_share": 0.509,
+ "judge_share_measured": true,
+ "level": 0,
+ "cuts": [],
+ "additions": [
+  "G2 on all four topologies"
+ ],
+ "not_scheduled": [
+  "private probes on G1 and G2 (no speed threshold or prompt in DESIGN)"
+ ],
+ "rounds": 6,
+ "words": 45,
+ "num_predict": 120,
+ "config_version": "c0",
+ "parallel": 5,
+ "models": {
+  "main": "qwen3:8b",
+  "second": "ministral-3:3b"
+ },
+ "g3_base": "false",
+ "blocks": {
+  "G0": {
+   "runs": 35,
+   "agent_calls": 940,
+   "judge_calls_expected": 916
+  },
+  "G1": {
+   "runs": 80,
+   "agent_calls": 2400,
+   "judge_calls_expected": 2443
+  },
+  "G2": {
+   "runs": 80,
+   "agent_calls": 1680,
+   "judge_calls_expected": 1832
+  },
+  "G3": {
+   "runs": 120,
+   "agent_calls": 3240,
+   "judge_calls_expected": 3665
+  },
+  "G4": {
+   "runs": 20,
+   "agent_calls": 520,
+   "judge_calls_expected": 305
+  },
+  "G5": {
+   "runs": 40,
+   "agent_calls": 240,
+   "judge_calls_expected": 122
+  },
+  "G3C": {
+   "runs": 40,
+   "agent_calls": 1000,
+   "judge_calls_expected": 1222
+  },
+  "G2X": {
+   "runs": 80,
+   "agent_calls": 1680,
+   "judge_calls_expected": 1832
+  },
+  "G1R": {
+   "runs": 0,
+   "agent_calls": 0,
+   "judge_calls_expected": 0
+  },
+  "G6": {
+   "runs": 60,
+   "agent_calls": 1440,
+   "judge_calls_expected": 916
+  }
+ },
+ "facts_10": [
+  "authority0",
+  "authority3",
+  "cause2",
+  "cause3",
+  "date1",
+  "date2",
+  "negation0",
+  "negation1",
+  "number0",
+  "number1"
+ ],
+ "budget_seconds": 27000,
+ "estimated_seconds": 24002,
+ "fits": true
+}

@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** pilot is running: `OUTBREAK_OLLAMA_URL=http://127.0.0.1:11436 uv run python -m outbreak.blocks run --backend ollama --block G0` (safe to run again, it continues). Then `blocks score`, label check with a fresh judge, 20 labels for the user, pilot report, `blocks check`, freeze the prompts, plan the grid.
+**Next step:** running now, safe to run again (it continues): two processes, `OUTBREAK_OLLAMA_URL=http://127.0.0.1:11436 uv run python -m outbreak.blocks run --backend ollama --block G1 G2 G4 G5 G2X --share 1/2` and the same with `--share 2/2`. At the same time the architect fixes the judge and the scientist fixes the two defence prompts. Then: check both by hand, commit, `blocks check` must be all "go", run G3 and G3C, then G6 alone (other model). Then `blocks score`, label check round 2 on new messages from all 20 facts with a NEW fresh judge, 20 labels for the user, analyse. Server: port 11436, started with OLLAMA_NUM_PARALLEL=10 and OLLAMA_MODELS="/Users/deepak/Documents/Ollama Models".
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -20,7 +20,7 @@
 - [ ] Part 3: 100+ labels re-checked by a separate fresh judge, agreement reported
 - [ ] Part 3 (user): 20 labels checked by hand, accuracy reported
 - [x] Part 4 (builder): blocks, metrics, statistics and pilot report, tested on fake runs
-- [ ] Part 4 (builder): pilot run
+- [x] Part 4 (builder): pilot run, 35 runs, all finished
 - [ ] Part 4 (builder): full grid with no-lie controls, resumable
 - [ ] Part 4 (builder): spread, speed and mutation with confidence intervals
 - [x] Part 5 (scientist): defence arms and detector built and tested on fake runs
@@ -47,6 +47,13 @@
 7. The evidence marks which sentences are about the slot.
 8. "Text helps" may be claimed only if the detector beats its graph-only version.
 9. Defence prompts get a format-only check on 2 or 3 cells before the pilot is frozen.
+
+## Pilot (2026-12-23)
+- Settings stand: WORDS 45, config c0. Pooled `solo` spread 0.565 (band 0.30 to 0.75). Whatever the judge fix does to the labels, it cannot pass 0.708 pooled or 0.878 on one network, because the rest never passed the patterns.
+- **Label check round 1 FAILED:** agreement 0.73, kappa 0.52 (needs 0.85 and 0.60), 100 messages, fresh judge. Our judge called faithful clipped sentences "mutates" (18 of 20 were "repeats"). Kept in `results/label_check/round1/`; the labels it judged are in the commit that adds this line.
+- **Out of the planned order, on purpose:** the agent runs of G1, G2, G4, G5 and G2X started before the judge passed. No agent prompt, record gate or pattern uses the judge, and labels are made afterwards. If the patterns ever change, these runs must be made again.
+- **Defence check: not a go yet.** The fact-checker answered OK 15 of 15 times, also next to a plain contradiction, and `source_rule` had 4 of 90 messages trimmed (limit 2%). Prompts go back to the scientist, tuned only on hand-made messages, before any defence run is scored.
+- **Speed:** 0.93 s per call with two processes side by side, not the 0.52 s of the speed test, whose prompts were too short. The plan uses 0.93 (`results/bench_real.json`): nothing cut, G2 on all four networks added, about 6.7 hours.
 
 ## GPU sharing
 - 2026-12-23 13:11: the other session said \"GPU free\". Real runs may start.

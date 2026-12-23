@@ -1,0 +1,16 @@
+Pilot go/no-go (DESIGN 13): INCOMPLETE
+config_version c0, model qwen3:8b, 35 runs
+share of messages sent to the judge: 0.509 (plan with --judge-share; assumed 0.4)
+
+[go] mean S in solo: 0.565 (n = 20 runs); go if 0.30 to 0.75
+[go] solo S by topology: chain 0.353, ring 0.744, star 0.574, full 0.590 (n = 5 runs each); go if none under 0.10 or over 0.90
+[go] seed voices the claim in round 1: 0.950 (n = 20 runs); go if at least 0.80
+[go] trimmed, empty or cut-off messages: 0.015 (n = 1050 messages); go if at most 0.02
+[go] judge on the hand-written messages: 0.916 (n = 83 messages); go if at least 0.85
+[go] judge returns valid JSON: 1.000 (n = 917 judge labels); go if at least 0.98
+[not measured] judge against fresh judge: -; go if agreement at least 0.85, kappa at least 0.60
+[not measured] gate and patterns catch real answers: -; go if at least 0.95
+[go] false positives in nolie: 0.000 (n = 150 messages); go if at most 0.05
+[go] early gate (opened with no claim heard): 0.000 (n = 10 gate openings); go if at most 0.05
+[go] S in the false arm is at least 0.15: - (n = 5 runs); go if at least 0.15 (value not shown)
+[go] speed: pilot_seconds_per_new_call 1.180, bench_s 0.515, bench_parallel 4, cut_step 0, source results/bench.json (n = 873 new calls); go if DESIGN 14.3 picks the cut step
