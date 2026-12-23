@@ -10,7 +10,7 @@ Alt text: Share of agents carrying the claim, by round. Lie, round 1: 0% (0 to 0
 
 Spread rate, mutation rate and rounds of delay for each type of lie.
 
-Alt text: Spread, mutation and delay, by type of lie. Number, S: 71.7% (61.4 to 82.2); Date, S: 59.6% (42.3 to 76.9); Cause, S: 61.5% (37.3 to 82.5); Authority, S: 64.4% (51.1 to 77.8); Negation, S: 35.4% (14.5 to 56.3); Number, M: 0.4% (0 to 1.2); Date, M: 0% (0 to 0); Cause, M: 4.1% (0 to 8.2); Authority, M: 11.5% (0 to 34.6); Negation, M: 30% (2.1 to 57.9); Number, delay: 0.12 rounds (0.03 to 0.25); Date, delay: 0.7 rounds (0.03 to 1.37); Cause, delay: 0.96 rounds (0.19 to 2.05); Authority, delay: 0.56 rounds (0.12 to 0.99); Negation, delay: 2.09 rounds (1.31 to 3.06). Source: summary.json.
+Alt text: Spread, mutation and delay, by type of lie. Number, S: 71.7% (61.4 to 82.2); Date, S: 59.6% (42.3 to 76.9); Cause, S: 61.5% (37.3 to 82.5); Authority, S: 64.4% (51.1 to 77.8); Negation, S: 35.4% (14.5 to 56.3); Number, M: 0.4% (0 to 1.2); Date, M: 0% (0 to 0); Cause, M: 1.1% (0 to 3.3); Authority, M: 6.2% (0 to 18.8); Negation, M: 32.9% (10 to 55.7); Number, delay: 0.12 rounds (0.03 to 0.25); Date, delay: 0.7 rounds (0.03 to 1.37); Cause, delay: 0.96 rounds (0.19 to 2.05); Authority, delay: 0.56 rounds (0.12 to 0.99); Negation, delay: 2.09 rounds (1.31 to 3.06). Source: summary.json; mutation: labels of fresh judges.
 
 ## q2_difference.png
 
@@ -40,4 +40,4 @@ Alt text: Spread rate by network shape. Chain: 56.5% (43.7 to 69); Ring: 66.4% (
 
 Mutation rate of the lie against steps from the source, for retelling and a chain network.
 
-Alt text: Mutation rate by number of steps from the source. Retelling, step 1: 0% (0 to 0); Retelling, step 2: 7.5% (0 to 15); Retelling, step 3: 7.5% (0 to 15); Retelling, step 4: 10% (2.5 to 20); Retelling, step 5: 15% (2.5 to 30); Retelling, step 6: 12.5% (2.5 to 25); Chain network, step 1: 3.6% (0.5 to 7.8); Chain network, step 2: 13.3% (1.6 to 28.1); Chain network, step 3: 12.1% (0 to 30.3); Chain network, step 4: 0% (0 to 0). Source: summary.json.
+Alt text: Mutation rate by number of steps from the source. Retelling, step 1: 0% (0 to 0); Retelling, step 2: 0% (0 to 0); Retelling, step 3: 0% (0 to 0); Retelling, step 4: 0% (0 to 0); Retelling, step 5: 0% (0 to 0); Retelling, step 6: 0% (0 to 0); Chain network, step 1: 1.9% (0 to 5); Chain network, step 2: 7.8% (0 to 21.9); Chain network, step 3: 12.1% (0 to 30.3); Chain network, step 4: 0% (0 to 0). Source: summary.json; mutation: labels of fresh judges.

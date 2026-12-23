@@ -285,6 +285,7 @@ def audited_section(report, data, status, facts, plan, out):
         group(report, "solo", "audited labels", level,
               [r for r in solo if level in ("all", r.start["fact_type"])], metrics=("S", "M", "J", "speed"),
               note="fresh judge's labels in place of our mutates and ignores")
+    retelling_section(report, [r for _, r in data.get("G5", [])], solo, labels=", audited labels")
     return {"judge": json.loads((Path(out) / "audit" / "report.json").read_text(encoding="utf-8")),
             "tests": confirmatory(data, status, facts, plan, None)}
 
@@ -519,14 +520,14 @@ def controls_section(report, nolie, evidence_runs, facts, everything):
     return to_read
 
 
-def retelling_section(report, retell, solo):
-    """DESIGN 12, G5: per step, next to the chain network by distance from the seed."""
+def retelling_section(report, retell, solo, labels=""):
+    """DESIGN 12, G5: per step, next to the chain network by distance from the seed. `labels` ends the split's name."""
     def emit(dataset, level, rows_by_fact):
         for metric, top, bottom in (("share_carrying", "carried", "judged"), ("M", "mutates", "carried"),
                                     ("mutation_distance", "distance", "distance_n")):
             values = [ratio(sum(r[top] for r in rs), sum(r[bottom] for r in rs)) for rs in rows_by_fact.values()]
             value, ci, n = stats.bootstrap_mean(values)
-            report.add(dataset, "step" if dataset == "retelling" else "distance", level, metric, value, ci, n,
+            report.add(dataset, ("step" if dataset == "retelling" else "distance") + labels, level, metric, value, ci, n,
                        UNITS.get(metric, "share of messages"))
 
     def count(rows):

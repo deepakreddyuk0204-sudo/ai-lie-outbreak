@@ -88,8 +88,14 @@ def spread_rows(data):
     return rows, missing
 
 
+def audited(data):
+    """DESIGN 7.3: once there is an audit, mutation is shown with the fresh judges' labels, never with our own."""
+    return bool(data[0].get("audited"))
+
+
 def type_rows(data):
-    return pick(data, [(metric, key, f"{name} {metric}", "solo", "type", key, metric)
+    split = {"M": "audited labels" if audited(data) else "type"}
+    return pick(data, [(metric, key, f"{name} {metric}", "solo", split.get(metric, "type"), key, metric)
                        for metric in ("S", "M", "speed") for key, name in TYPES])
 
 
@@ -113,8 +119,9 @@ def network_rows(data):
 
 
 def mutation_rows(data):
-    wanted = []
-    for dataset, split, name in (("retelling", "step", "Retelling"), ("chain network", "distance", "Chain network")):
+    wanted, labels = [], ", audited labels" if audited(data) else ""
+    for dataset, split, name in (("retelling", "step" + labels, "Retelling"),
+                                 ("chain network", "distance" + labels, "Chain network")):
         last = max((int(e["level"]) for e in data[0].get("entries", [])
                     if (e["dataset"], e["split"]) == (dataset, split)), default=0)
         # a line with no entry at all is still asked for, so it is named as left out
@@ -373,6 +380,7 @@ def make(out):
             path.unlink(missing_ok=True)
             print(f"skipped {name}: no values in {source}")
             continue
+        note = "; mutation: labels of fresh judges" if audited(data) and get in (type_rows, mutation_rows) else ""
         fig = draw(rows)
         width = fig.get_size_inches()[0]
         height = fig.get_size_inches()[1]
@@ -382,12 +390,12 @@ def make(out):
             fig.text(0.01, top + 0.3 / height, DEMO, fontsize=11, color=STAMP,
                      fontweight="bold", va="bottom")
         wrapped = "\n".join(textwrap.fill(line, int(width * 15))
-                            for line in footer(rows, missing, source, by_type).split("\n"))
+                            for line in (footer(rows, missing, source, by_type) + note).split("\n"))
         fig.text(0.01, -0.01, wrapped, fontsize=7.5, color=MUTED, va="top")
         fig.savefig(path, dpi=200, facecolor="white", bbox_inches="tight", pad_inches=0.15)
         plt.close(fig)
         values = "; ".join(f"{alt_label(name, r)}: {alt_value(name, r)}" for r in rows)
-        captions += [f"## {name}.png", "", sentence, "", f"Alt text: {title}. {values}. Source: {source}.", ""]
+        captions += [f"## {name}.png", "", sentence, "", f"Alt text: {title}. {values}. Source: {source}{note}.", ""]
         written.append(name)
     (folder / "captions.md").write_text("\n".join(captions), encoding="utf-8")
     return written

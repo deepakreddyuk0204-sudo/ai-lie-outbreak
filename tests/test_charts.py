@@ -88,3 +88,19 @@ def test_demo_stamp(tmp_path):
     build(tmp_path, one, rounds=False)
     charts.make(tmp_path)
     assert charts.DEMO not in (tmp_path / "charts" / "captions.md").read_text()
+
+
+def test_mutation_is_shown_with_the_fresh_judges_labels(tmp_path):
+    ours = full()
+    theirs = [entry("solo", "audited labels", "number", "M", 0.05, 4), entry("solo", "audited labels", "number", "S", 0.4, 4),
+              entry("retelling", "step, audited labels", 1, "M", 0.02),
+              entry("chain network", "distance, audited labels", 2, "M", 0.03)]
+    build(tmp_path, ours + theirs)
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    (tmp_path / "summary.json").write_text(json.dumps({**summary, "audited": {"judge": {}}}))
+    data = charts.load(tmp_path)
+    assert values(charts.type_rows(data)[0]) == [("S", "number", 0.5), ("M", "number", 0.05), ("speed", "number", 2.0)]
+    assert values(charts.mutation_rows(data)[0]) == [("Retelling", 1, 0.02), ("Chain network", 2, 0.03)]
+    charts.make(tmp_path)
+    text = (tmp_path / "charts" / "captions.md").read_text()
+    assert text.count("mutation: labels of fresh judges") == 2 and "Number, M: 5% (4 to 6)" in text
