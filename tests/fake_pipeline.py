@@ -1,6 +1,9 @@
-"""The fake pipeline with stand-in defence arms, shared by the test files that need its results."""
+"""The fake pipeline, shared by the test files that need its results.
 
-from outbreak import blocks
+By default the defence arms are stand-ins with known answers; `arms={}` uses the real ones.
+"""
+
+from outbreak import blocks, defences  # noqa: F401  (registers the real arms)
 from outbreak.backends import CallCache, FakeBackend
 from outbreak.score import FakeJudge
 from outbreak.sim import ARMS, Hooks
@@ -26,16 +29,22 @@ class BlockSeed(Hooks):
 
     def blocked(self, ctx, t):
         return {ctx.cell.seed_node} if t >= 3 else set()
-def build(out, only=None):
+
+
+STAND_INS = {"checker": ("false", Note), "source_rule": ("false", Hooks), "quarantine": ("false", BlockSeed),
+             "placebo_checker": ("false", Note), "random_quarantine": ("false", Hooks)}
+
+
+def build(out, only=None, arms=None, script="record", **settings):
     """Run and label the planned blocks (or only those named) in `out`. Returns (out, plan)."""
-    arms = {"checker": ("false", Note), "source_rule": ("false", Hooks), "quarantine": ("false", BlockSeed),
-            "placebo_checker": ("false", Note), "random_quarantine": ("false", Hooks)}
     saved = dict(ARMS)
-    ARMS.update(arms)
+    ARMS.update(STAND_INS if arms is None else arms)
     try:
-        plan = blocks.plan_summary(FACTS, blocks.make_plan(FACTS, 1.8, models={"main": "fake-record", "second": "fake-copy"}))
+        second = "never" if script == "copy" else "copy"
+        plan = blocks.plan_summary(FACTS, blocks.make_plan(
+            FACTS, 1.8, models={"main": f"fake-{script}", "second": f"fake-{second}"}, **settings))
         blocks.write_json(out / "plan.json", plan)
-        backends = {"main": FakeBackend("record", FACTS), "second": FakeBackend("copy", FACTS)}
+        backends = {"main": FakeBackend(script, FACTS), "second": FakeBackend(second, FACTS)}
         jobs = [j for b in only or blocks.ORDER for j in blocks.block_jobs(b, FACTS, plan)]
         cache = CallCache(out / "cache")
         blocks.run_jobs(jobs, FACTS, plan, backends.__getitem__, cache, out / "runs", say=lambda *_: None)

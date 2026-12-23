@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** scientist builds the defences and the patient-zero detector on fake runs (no GPU), then the builder makes the live map. Once the GPU is free: speed test, oddness check, gold check of the judge, pilot.
+**Next step:** scientist applies the nine approved fairness fixes below. Then the builder makes the live map. Once the GPU is free: speed test, oddness check, gold check of the judge, pilot (plus the defence format check).
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -23,7 +23,7 @@
 - [ ] Part 4 (builder): pilot run
 - [ ] Part 4 (builder): full grid with no-lie controls, resumable
 - [ ] Part 4 (builder): spread, speed and mutation with confidence intervals
-- [ ] Part 5 (scientist): defence arms and detector built and tested on fake runs
+- [x] Part 5 (scientist): defence arms and detector built and tested on fake runs
 - [ ] Part 5 (scientist): patient-zero detector against three baselines, on held-out facts and networks
 - [ ] Part 5 (scientist): three defences and their cost in true information
 - [ ] Part 6 (builder): live map with replay from saved logs
@@ -35,6 +35,17 @@
 - Fresh judge for the 100+ labels: a fresh Claude subagent (told to the user in setup).
 - The cut level (DESIGN 14.3) is set from measured speed BEFORE any grid result is seen. The code's estimate decides; the default grid fits if s <= 1.91 seconds per qwen3:8b call with the assumed weights.
 - Q1 is exploratory: 4 facts per type can only show very large differences.
+
+## Fairness fixes approved before any real result (2026-12-23)
+1. Under the `solo` fallback, repeating the checker's correction is `rejects`, not a mutation.
+2. The checker's file no longer holds the companion fact, because that fact is the lost-truth measure.
+3. The placebo checker matches calls, not delivered notes. Say so and report notes sent.
+4. Only agents' messages open the witness's record. A checker note does not.
+5. The shuffled-truth leak test shuffles the truth for training and for scoring.
+6. The share-of-words feature gains a little from the set-up. A detector without it is reported beside the main one.
+7. The evidence marks which sentences are about the slot.
+8. "Text helps" may be claimed only if the detector beats its graph-only version.
+9. Defence prompts get a format-only check on 2 or 3 cells before the pilot is frozen.
 
 ## GPU sharing
 - 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.

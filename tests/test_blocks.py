@@ -7,7 +7,7 @@ import pytest
 
 from outbreak import blocks
 from outbreak.backends import CallCache, FakeBackend
-from outbreak.sim import is_complete, read_run
+from outbreak.sim import ARMS, is_complete, read_run
 from outbreak.world import distances, make_cell
 from conftest import FIXTURE
 
@@ -178,7 +178,11 @@ def test_five_round_grid_runs_five_rounds(facts, tmp_path):
     assert log[0]["rounds"] == 5 and log[0]["config_version"] == "c0-t5" and log[-1]["n_calls"] == 25
 
 
-def test_cli(tmp_path, capsys):
+def test_cli(tmp_path, capsys, monkeypatch):
+    # as if outbreak/defences.py were not there
+    monkeypatch.setattr(blocks, "load_defences", lambda: None)
+    for arm in blocks.DEFENCES + blocks.CONTROLS:
+        monkeypatch.delitem(ARMS, arm, raising=False)
     base = ["--facts", str(FIXTURE), "--out", str(tmp_path)]
     assert blocks.main(["run", *base, "--backend", "fake", "--block", "G1"]) == 1
     assert "needs a plan" in capsys.readouterr().err

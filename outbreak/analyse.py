@@ -20,6 +20,7 @@ import numpy as np
 
 from . import stats
 from .blocks import CONTROLS, DEFENCES, ORDER, BlockError, block_jobs, job_run_id, load_plan, write_json
+from .evidence import fingerprint
 from .metrics import (METRICS, UNITS, SENSITIVITY, CARRIES, carries, fact_value, gate_info, load_run,
                       naive_agents, ratio, run_metrics, voiced, witness_leak)
 from .score import UNJUDGED
@@ -199,22 +200,34 @@ def sign_test(diffs, alternative="two-sided"):
     return result
 
 
-def q3_test(path):
+def read_detector(data, out):
+    """results/detector.json, or None. Refuses a file made from other runs or labels than the ones in `out`."""
+    path = Path(out) / "detector.json"
+    if not path.exists():
+        return None
+    result = json.loads(path.read_text(encoding="utf-8"))
+    if "made_from" in result and "G1" in data and "G2" in data:
+        runs = [r for _, r in data["G1"]] + [r for j, r in data["G2"] if j.arm == "false"]
+        if fingerprint(runs) != result["made_from"]:
+            raise BlockError(f"{path} was made from other runs or labels: run `python -m outbreak.detector_eval` again")
+    return result
+
+
+def q3_test(detector):
     """p = the largest of the one-sided tests against each baseline. None if there is no detector file.
 
     The file is {"per_fact": {"detector": {fact_id: accuracy}, "baselines": {name: {fact_id: accuracy}}}}.
     """
-    path = Path(path)
-    if not path.exists():
+    if not detector:
         return None
-    per = json.loads(path.read_text(encoding="utf-8"))["per_fact"]
+    per = detector["per_fact"]
     against = {name: sign_test({f: per["detector"][f] - base[f] for f in per["detector"]}, "greater")
                for name, base in per["baselines"].items()}
     worst = max(against, key=lambda k: against[k]["p"])
     return {**against[worst], "against": against, "weakest": worst}
 
 
-def confirmatory(data, status, facts, plan, out):
+def confirmatory(data, status, facts, plan, detector):
     results = dict.fromkeys(stats.TESTS)
 
     def block_runs(name, arm=None):
@@ -229,7 +242,7 @@ def confirmatory(data, status, facts, plan, out):
     false, true = block_runs("G2", "false"), block_runs("G2", "true")
     if false and true:
         results["Q2"] = sign_test(paired_differences(false, true))
-    results["Q3"] = q3_test(Path(out) / "detector.json")
+    results["Q3"] = q3_test(detector)
     base = g1 if plan["g3_base"] == "solo" else false
     for arm in DEFENCES:
         runs = block_runs("G3", arm)
@@ -337,11 +350,13 @@ def defence_section(report, defence_runs, base, plan):
         cells = {(r.start["fact_id"], r.start["topology"], r.start["rep"]) for r in runs}
         matched = [r for r in base if (r.start["fact_id"], r.start["topology"], r.start["rep"]) in cells]
         choices = dict.fromkeys(("seed", "witness", "other agent", "nobody"), 0)
+        held_back = dict(choices)          # differs from the choice in random_quarantine
         for r in runs:
-            for e in (e for e in r.events if e["kind"] == "monitor_choice"):
-                node = e["node"]
-                choices["nobody" if node is None else "seed" if node == r.start["seed_node"]
-                        else "witness" if node == r.start["witness_node"] else "other agent"] += 1
+            for kind, count in (("monitor_choice", choices), ("quarantine_start", held_back)):
+                for e in (e for e in r.events if e["kind"] == kind):
+                    node = e["node"]
+                    count["nobody" if node is None else "seed" if node == r.start["seed_node"]
+                          else "witness" if node == r.start["witness_node"] else "other agent"] += 1
         for name, value, unit in (
                 ("extra_calls_per_run", np.mean([len(r.helpers) for r in runs]), "helper calls"),
                 ("extra_words_per_run",
@@ -352,6 +367,16 @@ def defence_section(report, defence_runs, base, plan):
             for who, k in choices.items():
                 report.add("defence", "monitor choice", f"{arm}: {who}", "count", k, None, len(runs), "runs",
                            n_unit="runs")
+            held_back["nobody"] = len(runs) - sum(held_back.values())
+            for who, k in held_back.items():
+                report.add("defence", "held back", f"{arm}: {who}", "count", k, None, len(runs), "runs", n_unit="runs")
+        notes = [sum(e["kind"] == "checker_note" for e in r.events) for r in runs]
+        unusable = sum(e["kind"] in ("monitor_choice", "checker_ok") and e["detail"].startswith("unusable")
+                       for r in runs for e in r.events)
+        report.add("defence", "arm", arm, "notes_sent_per_run", np.mean(notes), None, len(runs), "helper notes",
+                   n_unit="runs")
+        report.add("defence", "arm", arm, "unusable_helper_replies", unusable, None, len(runs), "replies",
+                   n_unit="runs")
         out["arms"][arm] = {"monitor_choices": choices, "runs": len(runs)}
         if arm in DEFENCES:
             cuts[arm] = lie
@@ -359,6 +384,14 @@ def defence_section(report, defence_runs, base, plan):
         if a in defence_runs and b in defence_runs:
             add_difference(report, "defence", f"{b} minus {a} S (cut beyond control)",
                            defence_runs[b], defence_runs[a], "S")
+    if "quarantine" in defence_runs and "random_quarantine" in defence_runs:
+        cut = {arm: {(r.start["fact_id"], r.start["topology"], r.start["rep"]):
+                     sum(e["kind"] == "quarantine_start" for e in r.events) for r in defence_runs[arm]}
+               for arm in ("quarantine", "random_quarantine")}
+        both = cut["quarantine"].keys() & cut["random_quarantine"].keys()
+        report.add("defence", "control", "random_quarantine", "cells_with_another_number_held_back",
+                   sum(cut["quarantine"][c] != cut["random_quarantine"][c] for c in both), None, len(both), "cells",
+                   n_unit="cells")
     shared = sorted(set.intersection(*(set(v) for v in cuts.values()))) if len(cuts) == len(DEFENCES) else []
     if len(shared) > 1:
         table = np.array([[cuts[a][f] for a in cuts] for f in shared])
@@ -491,6 +524,7 @@ def analyse(facts, plan, out, partial=False):
     data, status = load_blocks(facts, plan, out, partial)
     if not data:
         raise BlockError("no complete block to analyse (finish and score a block, or use --partial)")
+    detector = read_detector(data, out)
 
     def runs(*blocks, arm=None):
         return [r for b in blocks for j, r in data.get(b, []) if arm is None or j.arm == arm]
@@ -514,7 +548,8 @@ def analyse(facts, plan, out, partial=False):
     if runs("G6"):
         second_model_section(report, runs("G6"), solo + false + true)
 
-    tests = confirmatory(data, status, facts, plan, out)
+    report.entries += (detector or {}).get("entries", [])
+    tests = confirmatory(data, status, facts, plan, detector)
     unique = {r.start["run_id"]: r for r in everything}
     summary = clean({
         "plan": plan, "partial": partial, "blocks": status,

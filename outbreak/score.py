@@ -237,7 +237,8 @@ def planted_letters(start, slot):
     if slot == "companion":
         return "C", "D", False
     p = start["orientation"]
-    return p, "B" if p == "A" else "A", bool(start["rival_in_world"])
+    # the checker's file holds the rival, also when the arm runs on `solo` (the fallback of DESIGN 11)
+    return p, "B" if p == "A" else "A", bool(start["rival_in_world"]) or start["arm"] == "checker"
 
 
 def _row(start, fact, msg, slot, passed, asked, meta):

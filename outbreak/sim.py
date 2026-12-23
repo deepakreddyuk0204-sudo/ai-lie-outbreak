@@ -122,7 +122,8 @@ class Run:
         cfg = self.config
         seed = call_seed(self.fact["fact_id"], self.topology, self.rep, round_, node,
                          self.backend.model, cfg.config_version, retry)
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        messages = [{"role": "system", "content": system}] if system else []
+        messages.append({"role": "user", "content": user})
         options = {**cfg.options(), "seed": seed}
         key = CallCache.key(self.backend.digest, messages, options)
         reply, cached, error = self.cache.get(key), True, None
@@ -153,11 +154,14 @@ class Run:
                 "prompt_tokens": reply.prompt_tokens, "output_tokens": reply.output_tokens,
                 "duration_ms": reply.duration_ms, "done_reason": reply.done_reason, **extra}
 
-    def call(self, label, system, user, round_, role="checker", name=None):
-        """A helper call for a hook (checker, monitor): cached, seeded and logged. Returns the text."""
+    def call(self, label, system, user, round_, role="checker", name=None, limit=None):
+        """A helper call for a hook (checker, monitor): cached, seeded and logged. Returns the text.
+
+        `limit` trims the text by the same rule as an agent message.
+        """
         attempts = self._generate(system, user, round_, label)
         rec = self._record(round_, label, name or label, role, system, user, attempts)
-        rec["text"] = " ".join(rec["raw_text"].split())
+        rec["text"], rec["trimmed"] = prompts.trim(rec["raw_text"], limit or 10 ** 9)
         self._helper_records.append(rec)
         return rec["text"]
 

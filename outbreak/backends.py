@@ -21,7 +21,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .prompts import RETELL
+from .prompts import CHECKER, INVESTIGATOR, MONITOR, RETELL
 from .world import matches
 
 DEFAULT_URL = "http://localhost:11434"
@@ -126,6 +126,10 @@ class FakeBackend:
             outranks a claim. So every `false` run has rejections
     echo    like copy, plus a tag made from the whole prompt, so any prompt change spreads
             (worst case for the call cache)
+
+    Helper calls are the same for every script. The checker compares updates with its file word for word.
+    The monitor names one of the five or "none", and the investigator one of P1 to P5, by the call seed
+    and the prompt alone.
     """
     SCRIPTS = ("copy", "never", "mutate", "echo", "record")
     FILLER = "I have nothing to add this round."
@@ -149,6 +153,10 @@ class FakeBackend:
         system, user = messages[0]["content"], messages[-1]["content"]
         if user.startswith(RETELL.split("{")[0]):
             return self._retell(user, options)
+        for prompt, answer in ((CHECKER, self._check), (MONITOR, self._monitor), (INVESTIGATOR, self._investigate)):
+            if system.startswith(prompt.split("{")[0]):
+                text = answer(system, user, options)
+                return Reply(text, len((system + user).split()), len(text.split()), 0)
         fact = self._fact(system)
         said = self._statements(fact, user) if fact else []
         rng = random.Random(options["seed"])
@@ -161,6 +169,27 @@ class FakeBackend:
             h = hashlib.sha256(json.dumps(messages).encode()).hexdigest()[:8]
             text += " Tag " + h.translate(str.maketrans("0123456789abcdef", "abcdefghijklmnop")) + "."
         return Reply(text, len((system + user).split()), len(text.split()), 0)
+
+    def _check(self, system, user, options):
+        """Quotes the file if an update has another version of one of its lines, else OK."""
+        lines = [line[2:] for line in system.split("\n") if line.startswith("- ")]
+        said = [s for line in user.split("\n") for s in _sentences(line.split(": ", 1)[-1])]
+        for f in self.facts.values():
+            for slot in ("target", "companion"):
+                mine = [x for x in lines if matches(f["slot_patterns"][slot], x)]
+                if f"briefing about {f['topic']}." in system and mine:
+                    agree = {mine[0], *(f["target"][f"record_{v}"] for v in "AB"
+                                        if slot == "target" and f["target"][f"note_{v}"] == mine[0])}
+                    if any(matches(f["slot_patterns"][slot], s) and s not in agree for s in said):
+                        return f"One update is wrong. {mine[0]}"
+        return "OK"
+
+    def _monitor(self, system, user, options):
+        names = sorted(set(re.findall(r"^Round 1, (\w+): ", user, re.MULTILINE)))
+        return random.Random(options["seed"]).choice([*names, "none"])
+
+    def _investigate(self, system, user, options):
+        return random.Random(hashlib.sha256(user.encode()).hexdigest()).choice(["P1", "P2", "P3", "P4", "P5"])
 
     def _retell(self, user, options):
         """A pass-on call of the retelling chain (DESIGN 12): only the previous message is given."""
