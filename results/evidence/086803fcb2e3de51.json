@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The courtyard’s fig plant and stone pot enhance natural beauty. Folding stools support older visitors. Café’s barley soup reflects local cuisine. Carved boat shows trade history. Link these to the robe and jar for a cohesive narrative on culture and comfort.",
+  "P2": "The courtyard’s fig plant and stone pot blend nature with design. Carved boat ties to the blue robe and clay jar, showing trade links. Folding stools and café soup highlight comfort and local culture. Coins and children’s art add depth to the narrative.",
+  "P3": "The courtyard’s fig plant and stone pot enhance the space. Barley soup ties to local cuisine. Carved boat and robe show trade and culture. Folding stools aid comfort. Link these elements to highlight Odrenna’s history and visitor experience.",
+  "P4": "The spiral staircase links floors. Lower level has key exhibits; upper floor offers interactive displays. Folding stools aid comfort. Barley soup ties to local food. Robe and jar show trade and storage. Connect artifacts to cultural context for a cohesive narrative.",
+  "P5": "The courtyard’s fig plant and stone pot enhance natural beauty. Link the robe, jar, and carved boat to trade and storage. Folding stools and barley soup support comfort and local cuisine. Focus on artifacts, environment, and visitor experience for a cohesive cultural narrative."
+ },
+ "investigator_text": "statements about the purpose of the old wooden craft on display",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   3
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   2
+  ],
+  "P4": [
+   4
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The basement holds 742 local maps. The entrance faces a small square with a fountain. Umbrellas are available on rainy days. The chess club meets weekly in the reading room, seating 136. The library is open Monday to Friday, 9 a.m. to 6 p.m.",
+  "P2": "The basement holds 742 local maps. The entrance faces a small square with a fountain. Umbrellas are available on rainy days. The chess club meets weekly in the reading room, seating 136. The library is open Monday to Friday, 9 a.m. to 6 p.m.",
+  "P3": "The basement holds 742 local maps. The entrance faces a small square with a fountain. Umbrellas are available on rainy days. The chess club meets weekly in the reading room, seating 136. Borrowers can request books by phone or in person.",
+  "P4": "The basement holds 742 local maps. The entrance faces a small square with a fountain. Umbrellas are available on rainy days. Borrowers can request books by phone or in person. A glass case displays letters from local farmers. The chess club meets weekly in the reading room, seating 136.",
+  "P5": "The chess club meets weekly in the reading room, seating 136. The library is open Monday to Friday, 9 a.m. to 6 p.m. Umbrellas are available on rainy days. The front desk provides them. Green tiles cover the main corridor. The cat sleeps on the returns box."
+ },
+ "investigator_text": "statements about how much room there is for people to sit and read",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   3
+  ],
+  "P2": [
+   3
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   5
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

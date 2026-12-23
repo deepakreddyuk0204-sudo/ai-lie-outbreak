@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The basement holds 742 local maps. A glass case displays letters from farmers. The cat rests on the returns box. Umbrellas are at the front desk. Story hour is weekly on Saturdays. The reading room seats 164. A retired teacher hosts the chess club.",
+  "P2": "The basement contains 742 local maps. A glass case displays letters from farmers. The cat naps on the returns box. Umbrellas are at the front desk. All areas are quiet and unobtrusive.",
+  "P3": "The reading room seats 164. Story hour is Saturday. Chess club meets weekly, hosted by a retired teacher. Entrance faces a small square with a fountain. Umbrellas are at the front desk. Cat naps on returns box.",
+  "P4": "The reading room holds 164 seats. Story hour is every Saturday. Entrance faces a small square with a fountain. A retired teacher leads the weekly chess club. All areas are quiet. The cat naps on the returns box. Umbrellas are available at the front desk.",
+  "P5": "The basement holds 742 local maps. A glass case shows farmers' letters. All areas are quiet. The cat naps on the returns box. Umbrellas are at the front desk. Story hour is every Saturday."
+ },
+ "investigator_text": "statements about how much room there is for people to sit and read",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   5
+  ],
+  "P2": [],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": []
+ }
+}

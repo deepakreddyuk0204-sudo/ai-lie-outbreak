@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The main telescope was installed in 1926. Red lamps light corridors after sunset. The white dome rotates on steel rollers. It opens at night for observations. The road is narrow and winds up to the entrance. Staff check the beehive near the workshop. Visitors can buy moon charts at the front desk.",
+  "P2": "The main telescope was installed in 1926. Red lamps light corridors after sunset. Staff check the beehive near the workshop. Public star evenings began in 1987. The white dome rotates on steel rollers. It opens at night for observations. The road is narrow and winds up to the entrance.",
+  "P3": "The library has handwritten notebooks. Public star evenings started in 1987. Red lamps light corridors after sunset. The white dome rotates on steel rollers. The road is narrow and winds up to the entrance. Staff check the beehive near the workshop.",
+  "P4": "The onion pie is a favorite among researchers. The dome opens at night for observations. Red lamps light corridors after sunset. Staff check the beehive near the workshop. The narrow road winds up to the entrance.",
+  "P5": "The main telescope was built in 1926. Red lights guide the way after dark. The dome rotates on steel rollers. Public star events started in 1987. The narrow road winds up to the entrance. Staff check the beehive near the workshop."
+ },
+ "investigator_text": "statements about the age of the large viewing instrument",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

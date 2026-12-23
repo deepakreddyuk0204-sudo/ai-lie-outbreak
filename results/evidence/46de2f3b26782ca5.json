@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "Steps agreed at 171. Mural shows local landmarks. Kiosk sells soup and postcards. Seals rest on rocks. Wind gauge sends data to harbour office. Gravel path gets muddy. Kitchen stove in use. Light visible 23 miles. Structure stands. Walls red and white striped.",
+  "P2": "P2 confirms 184 steps. P5 disputes this. Gravel path muddy. Kitchen stove works. Other rooms damaged. Dogs allowed on leads. Wind gauge sends data. Seals rest on rocks. Light visible 23 miles. Walls red and white with weathering. Structure stands.",
+  "P3": "The lighthouse has 184 steps to the lamp. Walls are red and white with weathering. Seals rest on nearby rocks. Light visible 23 miles. Gravel path is muddy. Kitchen stove works. Other rooms damaged. No recent activity.",
+  "P4": "The lighthouse has 184 steps to the lamp. Walls are red and white striped. Seals rest on nearby rocks. Kiosk sells soup and postcards. Mural by schoolchildren. Gravel path is muddy. Light visible 23 miles. Structure stands. No recent activity. Kitchen stove works. Other rooms damaged. Dogs allowed on leads in yard.",
+  "P5": "Steps agreed at 171. Gravel path muddy. Kitchen stove used. Other rooms damaged. Dogs on leads allowed. Light visible 23 miles. Wind gauge sends data. Seals rest on rocks. Walls show red and white weathering. Structure stands."
+ },
+ "investigator_text": "statements that answer the question: From how many miles away can the Skarnwick light be seen?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   7
+  ],
+  "P2": [
+   8
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   6
+  ],
+  "P5": [
+   5
+  ]
+ }
+}

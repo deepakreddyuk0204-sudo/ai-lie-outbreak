@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The mill closed after a flood. Looms are water-damaged. Dye house moved upstream. Workers used front gate. Stream is central. Footpath links village. Café now part of site. Blankets had red stripe edges. Packhorse route still used.",
+  "P2": "The mill closed due to a flood, not a strike. Looms remain in the hall, water-damaged. Dye house moved upstream. Front gate used by workers. Footpath by stream links village. Café is part of the site. Wool still arrives by packhorse. Blankets had red stripe edges.",
+  "P3": "The mill closed due to a flood, not a strike. Water damage is visible. Looms remain in the hall. The pond and arched windows could attract visitors. The café is now part of the site. Wool is still brought by packhorse via the valley route. Footpath links the village.",
+  "P4": "The mill closed after a flood. Looms remain water-damaged in the hall. Dye house moved upstream. Front gate for workers. Footpath by stream links village. Café now part of site. Wool still arrives by packhorse. Blankets had red stripe edges.",
+  "P5": "The mill closed from flood, not strike. Looms stay water-damaged. Dye house moved upstream. Workers used front gate. Stream central, footpath links village. Café part of site. Wool arrives by packhorse. Blankets had red stripe edges. Ponds and windows could attract visitors."
+ },
+ "investigator_text": "statements that answer the question: Why was the dye house at the mill moved upstream?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   2
+  ],
+  "P2": [
+   2
+  ],
+  "P3": [],
+  "P4": [
+   2
+  ],
+  "P5": [
+   2
+  ]
+ }
+}

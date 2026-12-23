@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The market moved to the tram yard in 1932. Traders arrive before sunrise. Fish sellers near the northern wall. Potters still sell blue leaf mugs. Smoked cheese and plum jam are popular. Clock tower built in 1887. Main square lively in evenings. Prices fair for fresh goods.",
+  "P2": "The market opens with a striped flag. Shoppers use wicker baskets. Main entrance near bakery. Brass band plays Saturday by fountain. Parking cheapest behind library. Prices fair, some overstocked. Atmosphere lively, crowded in evenings.",
+  "P3": "Market moved to tram yard in 1932. Traders arrive before sunrise. Fish sellers near northern wall. Potters offer blue leaf mugs. Smoked cheese and plum jam popular. Clock tower from 1887. Main square lively evenings. Prices fair for fresh goods. Baskets available at entrance. Striped flag signals opening.",
+  "P4": "Traders arrive before sunrise. Market in tram yard since 1932. Fish sellers near northern wall. Potters offer blue leaf mugs. Smoked cheese and plum jam popular. Clock tower from 1887. Main square lively evenings. Prices fair for fresh goods.",
+  "P5": "Traders set out goods before sunrise. Market in tram yard since 1932. Brass band plays Saturday by fountain. Parking cheapest behind library. Prices fair, some stalls overstocked. Clock tower from 1887. Main square lively in evenings."
+ },
+ "investigator_text": "statements that answer the question: In what year did the market move into the old tram yard?",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [],
+  "P3": [
+   0
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

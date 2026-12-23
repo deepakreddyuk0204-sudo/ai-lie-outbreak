@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The family still owns the theatre. Ceiling has painted clouds and instruments. Stage has curved backdrop and is large. Curtain remains original. Orchestra pit holds a small band. Posters line the side corridor. Schools use space for performances. Box office closes early.",
+  "P2": "The ceiling shows painted clouds and instruments. Box office closes early. Schools use the space for performances. Curtain remains original. Marble staircase leads to balcony. Seats are dark blue velvet. Lighting is dim but adjustable. Ginger cake is served in the bar. Orchestra pit holds a small band.",
+  "P3": "The ceiling has painted clouds and instruments. Curtain is original. Marble staircase leads to balcony. Seats are dark blue velvet. Orchestra pit holds a small band. Ginger cake is served in the bar. Schools use the space for performances. Box office closes early. Lighting is dim but adjustable.",
+  "P4": "The ceiling has painted clouds and instruments. Schools use the space for performances. Curtain remains original. Marble staircase leads to balcony. Seats are dark blue velvet. Lighting is dim but adjustable. Ginger cake is served in the bar. Box office closes early. Foyer has a bar. Family still owns the theatre.",
+  "P5": "The family still owns the theatre. Ceiling has painted clouds and instruments. Marble staircase leads to balcony. Seats are dark blue velvet. Lighting is dim but adjustable. Schools use space for performances. Curtain remains original. Ginger cake is served in the bar. Foyer has a bar. Orchestra pit holds a small band."
+ },
+ "investigator_text": "statements that answer the question: Was the theatre's painted stage curtain ever replaced?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   3
+  ],
+  "P2": [
+   3
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   2
+  ],
+  "P5": [
+   6
+  ]
+ }
+}

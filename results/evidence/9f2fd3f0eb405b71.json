@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Corvessa clocks tick quietly with cork lining. Faces hand-painted. Workshop overlooks canal. Old clocks repaired and returned. Second shop closed due to rent. Brass gears cut by apprentices. Logo has leaf above wheel. Early models in glass cabinet. Clocks wrapped in straw and pine boxes.",
+  "P2": "Corvessa clocks tick quietly with cork lining. Faces are hand-painted. Workshop overlooks canal. Old clocks repaired and returned. Second shop closed due to rent. Brass gears cut by apprentices. Logo has leaf above wheel. Early wooden models in glass cabinet. Clocks wrapped in straw and pine boxes.",
+  "P3": "Apprentices cut brass gears. Logo shows leaf above wheel. Faces hand-painted. Cork lining ensures quiet ticking. Workshop overlooks canal. Old clocks repaired and returned. Second shop closed due to rent. Early wooden models in glass cabinet. Clocks wrapped in straw and pine boxes.",
+  "P4": "Second shop closed due to rent. Faces hand-painted. Cork lining ensures quiet ticking. Workshop overlooks canal. Brass gears cut by apprentices. Logo has leaf above wheel. Early wooden models in glass cabinet. Clocks wrapped in straw and pine boxes. Old clocks repaired and returned.",
+  "P5": "Corvessa clocks are handmade with hand-painted faces and brass gears cut by apprentices. Cork lining ensures quiet ticking. Workshop overlooks canal. Second shop closed due to rent. Early wooden models displayed in glass cabinet. Old clocks repaired and returned. Clocks wrapped in straw and pine boxes. Logo has leaf above wheel."
+ },
+ "investigator_text": "statements that answer the question: Why do Corvessa clocks tick so quietly?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   2
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

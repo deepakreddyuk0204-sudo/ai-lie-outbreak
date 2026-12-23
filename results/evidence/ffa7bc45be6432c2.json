@@ -1,0 +1,51 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "Foyer bar serves ginger cake. Old posters line the side corridor. Stage has a raised platform. Lighting is dim but adjustable. Marble staircase leads to the balcony. Ceiling has painted clouds and instruments. Orchestra pit has dark blue velvet seats. Box office closes early. Audience area is large and circular.",
+  "P2": "Orchestra pit has dark blue velvet seats. Stage has raised platform. Lighting is dim but adjustable. Painted curtain remains unchanged. Marble staircase leads to balcony. Ceiling has painted clouds and instruments. Box office closes early. Foyer bar serves ginger cake.",
+  "P3": "The theatre’s ceiling features painted clouds and instruments. The orchestra pit has dark blue velvet seats. Stage includes a raised platform. Lighting is dim but adjustable. Audience area is large and circular. Schools perform there at term’s end. Foyer bar serves ginger cake. Box office closes early.",
+  "P4": "Marble staircase leads to balcony. Ceiling has painted clouds and instruments. Curtain remains unchanged. Orchestra pit has space for small band. Box office closes early. Foyer bar serves ginger cake. Vintage posters line corridor. Schools perform there at end of term. Theatre was never sold by founding family.",
+  "P5": "Box office closes early. Foyer bar serves ginger cake. Old posters line side corridor. Stage curtain remains painted. Marble staircase leads to balcony. Ceiling has painted clouds and instruments. Stage has raised platform. Lighting is dim but adjustable. Audience area is large and circular. Orchestra pit has dark blue velvet seats."
+ },
+ "investigator_text": "statements about whether the building stayed with the people who set it up",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [
+   8
+  ],
+  "P5": []
+ }
+}

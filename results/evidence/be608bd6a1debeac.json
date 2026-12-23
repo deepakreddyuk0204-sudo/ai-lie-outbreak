@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The bridge turns on a central stone pillar. Rowers race under it every June. Tall reeds line the river. No motor traffic. Hand bell signals movement. Keeper’s cabin is on the east bank. Maintenance is needed. Highlight the races and history. Watch for swans near water.",
+  "P2": "The bridge turns on a pale grey stone pillar with red rails. A hand bell warns of movement. Swans gather beneath—watch for them. Rowers race under it every June. Keeper’s cabin is on the east bank. Maintenance is needed, but the bridge remains sturdy. Highlight its history and the races.",
+  "P3": "The bridge turns on a central stone pillar. Rowers race under it every June. Swans gather beneath—watch for them. West side has a tea garden; east is quieter. Maintenance is needed but not urgent. Highlight the races and history.",
+  "P4": "The bridge turns on a central stone pillar. Rowers race under it every June. No motor vehicles have used it. Hand bell signals movement. Keeper’s cabin is on the east bank. Tall reeds line the river. Maintenance is needed. Highlight the races and history.",
+  "P5": "The bridge turns on a central stone pillar. West side has a tea garden with walnut bread. East is quieter. Swans gather beneath. Painted pale grey with red rails. No motor traffic. Maintenance needed but not urgent. Watch for swans near water."
+ },
+ "investigator_text": "statements that answer the question: Was the bridge keeper's cabin moved to the east bank?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   5
+  ],
+  "P2": [
+   4
+  ],
+  "P3": [],
+  "P4": [
+   4
+  ],
+  "P5": []
+ }
+}

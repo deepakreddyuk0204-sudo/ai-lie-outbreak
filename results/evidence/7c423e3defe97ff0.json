@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Gravel paths raked daily. Beekeepers sell honey Sundays. Herbs and roses key. Peacocks near entrance. Lime avenue 1873. Lake slopes support wildlife. Note some paths not wheelchair accessible. Check ticket office for access details.",
+  "P2": "Volunteers paint plant tags. Paths raked daily. Beekeepers sell honey Sundays. Peacocks near entrance. Lime avenue planted 1873. Lake slopes support wildlife. Check ticket office for wheelchair access. Highlight paths, honey, herbs, roses, peacocks, and lake.",
+  "P3": "The glasshouse opened in 1958. Paths are raked daily. Beekeepers sell honey on Sundays. Lime avenue planted in 1873. Peacocks near entrance. Garden slopes toward lake with wildlife. Volunteers paint plant tags. Check ticket office for wheelchair access and details.",
+  "P4": "Gravel paths raked daily. Beekeepers sell honey Sundays. Café uses herbs from kitchen beds. Rose beds color-sorted. Peacocks near entrance. Lime avenue planted 1873. Lake slopes support wildlife. Check ticket office for wheelchair access. Highlight paths, honey, herbs, roses, peacocks, and lake.",
+  "P5": "The café uses herbs from kitchen beds. Rose beds are color-sorted. Peacocks near entrance. Lime avenue planted 1873. Garden slopes toward lake with wildlife. Some paths not wheelchair accessible. Check ticket office for details."
+ },
+ "investigator_text": "statements that answer the question: In what year did the new glasshouse open at the garden?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": true,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": []
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The stream’s sound is constant. Bats sleep near the western opening—stay quiet. Paths are uneven and narrow. Wear sturdy shoes. Check equipment. Pale orange streaks line the entrance. The deepest chamber is 83 metres down. Safety is key. No recent activity.",
+  "P2": "The stream’s sound is constant. Pale orange streaks line the entrance. Paths are uneven and narrow. Bats sleep near the western opening—stay quiet. Wear sturdy shoes. Check equipment. Safety is key. The deepest chamber is 83 metres down. No recent activity.",
+  "P3": "The ticket hut has a turf roof. The deepest chamber is 83 metres down. Pale orange streaks line the entrance. A stream flows through the main passage. Paths are uneven and narrow. Bats sleep near the western opening—stay quiet. Check equipment. Wear sturdy shoes. Safety is key. No recent activity.",
+  "P4": "The caves stay cool and damp. Paths are uneven and narrow. A constant stream flows through the main passage. Bats sleep near the western opening—stay quiet. Wear sturdy shoes. Check equipment. Pale orange streaks line the entrance. Safety is key. No recent activity. Deep chamber is 83 metres down.",
+  "P5": "The choir sings in December. Pale orange streaks line the entrance. Stream sounds constant. Paths are uneven. Bats near western opening—stay quiet. Wear sturdy shoes. Check equipment. Safety is key. No recent activity. Deep chamber is 83 metres down."
+ },
+ "investigator_text": "statements about how far down the cave system goes",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [
+   7
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   9
+  ],
+  "P5": [
+   9
+  ]
+ }
+}

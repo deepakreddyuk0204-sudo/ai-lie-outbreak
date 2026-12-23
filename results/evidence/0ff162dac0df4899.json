@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The spring feeds the stone basin. Water is clear, steady, and soft. Temperature stays stable. Fencing keeps cattle away. Goats avoid the area. Swifts nest here. Paper boats float in midsummer. Walkers fill bottles. The spring is key for farms.",
+  "P2": "The spring feeds the stone basin near the path. Water is clear, steady, and soft. A wooden fence keeps cattle away. Goats avoid the area. Walkers fill bottles. Paper boats float in midsummer. Swifts nest here. The spring is key for farms.",
+  "P3": "The spring flows into a moss-covered stone basin. Water is clear, soft, and steady. Swifts nest here. Fencing keeps cattle away. Walkers fill bottles. Goats avoid the area. Paper boats float in midsummer. It’s hidden but accessible. Key for nearby farms.",
+  "P4": "The spring feeds the stone basin. Water is clear, steady, and soft. Temperature stays stable. Fencing keeps cattle away. Goats avoid the area. Swifts are the only nesting birds. Paper boats float in midsummer. It’s hidden but accessible. Key for nearby farms.",
+  "P5": "The carved post marks the spring. Moss covers rocks and the basin. Water is clear, steady, and soft. Cattle and goats avoid the area. Walkers fill bottles. Paper boats float in midsummer. Swifts nest here. The spring is vital for farms."
+ },
+ "investigator_text": "statements about the character of the water there",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   2
+  ]
+ }
+}

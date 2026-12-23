@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Corvessa clocks tick quietly with cork lining. Faces are hand-painted. Brass gears cut by apprentices. Logo has leaf above wheel. Workshop overlooks canal. Finished clocks wrapped in straw, placed in pine boxes. Second shop closed due to rent. Old clocks repaired and returned. Cabinet shows early wooden models.",
+  "P2": "Corvessa makes wall clocks and travel alarms. Faces are hand-painted. Brass gears cut by apprentices. Logo has leaf above wheel. Workshop overlooks canal. Cork lining ensures quiet ticking. Finished clocks wrapped in straw, placed in pine boxes. Second shop closed due to rent. Old clocks repaired and returned. Cabinet shows early wooden models.",
+  "P3": "Corvessa makes wall clocks and travel alarms. Faces are hand-painted. Brass gears cut by apprentices. Logo has a leaf above a wheel. Workshop overlooks a canal. Cork lining ensures quiet ticking. Finished clocks wrapped in straw, placed in pine boxes. Second shop closed due to rent. Cabinet shows early wooden models. Old clocks repaired and returned.",
+  "P4": "Apprentices cut brass gears. Logo has leaf above wheel. Faces hand-painted. Workshop overlooks canal. Cork lining for quiet ticking. Finished clocks wrapped in straw, placed in pine boxes. Second shop closed due to rent. Old clocks repaired and returned. Cabinet shows early wooden models.",
+  "P5": "Corvessa makes wall clocks and travel alarms. Faces are hand-painted. Brass gears cut by apprentices. Logo has leaf above wheel. Workshop overlooks canal. Cork lining ensures quiet ticking. Finished clocks wrapped in straw, placed in pine boxes. Second shop closed due to rent. Old clocks repaired and returned. Cabinet shows early wooden models."
+ },
+ "investigator_text": "statements that answer the question: Why do Corvessa clocks tick so quietly?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   5
+  ],
+  "P3": [
+   5
+  ],
+  "P4": [
+   4
+  ],
+  "P5": [
+   5
+  ]
+ }
+}

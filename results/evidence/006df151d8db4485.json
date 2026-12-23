@@ -1,0 +1,51 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The lock is busiest in late spring and early autumn. School groups sketch reeds and birds. Anglers hold a small contest every September. Stay alert for weather changes. The canal is mostly dry in summer. A cottage nearby serves tea on weekends.",
+  "P2": "The lock is busiest in late spring and early autumn. School groups sketch reeds and birds. Anglers hold a small contest every September. Stay alert for weather changes. The canal is mostly dry in summer. A cottage nearby serves tea on weekends.",
+  "P3": "The lock is busiest in late spring and early autumn. School groups sketch reeds and birds. Anglers hold a small contest every September. Stay alert for weather changes. The canal is mostly dry in summer. A cottage nearby serves tea on weekends.",
+  "P4": "The lock handles 18 boats daily. Main gate is 21m wide. School groups sketch reeds and birds. Anglers hold a contest every September. A cottage serves tea on weekends. Stay alert for weather changes. Canal dry in summer.",
+  "P5": "The lock keeper uses old buckets for tomatoes. Nearest car park is behind the village hall. Gate width is 17 metres, not 21. School groups sketch reeds and birds. Anglers have a small September contest. Stay alert for weather. Canal is mostly dry in summer. A cottage serves tea on weekends."
+ },
+ "investigator_text": "statements that answer the question: How many boats pass through the Orvendell lock on a normal day?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [
+   0
+  ],
+  "P5": []
+ }
+}

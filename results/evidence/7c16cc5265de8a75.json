@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The reading room seats 164. Basement holds 742 local maps. A cat naps on the returns box. Entrance faces a small square with a fountain. Front desk lends umbrellas. No children under 12 after 5 p.m. Green tiles line the main corridor. Open 9 a.m. to 6 p.m., Monday–Saturday. Chess club and story hour are weekly family events.",
+  "P2": "The reading room seats 164. The basement holds 742 maps. A cat naps on the returns box. Front desk lends umbrellas. Green tiles line the main corridor. No children under 12 after 5 p.m. Chess club and story hour are weekly events. Open 9 a.m. to 6 p.m. Monday–Saturday.",
+  "P3": "The reading room has 164 seats. The basement stores 742 local maps. A cat naps on the returns box. Green tiles line the main corridor. Front desk lends umbrellas. No children under 12 after 5 p.m. Chess club and story hour are weekly family events. Hours: 9 a.m. to 6 p.m., Monday–Saturday.",
+  "P4": "The basement holds 742 local maps. A long glass case shows letters from local farmers. Chess club and story hour are weekly family events. Front desk lends umbrellas. Green tiles line the main corridor. Cat naps on returns box. No children under 12 after 5 p.m. Open Monday–Saturday, 9 a.m. to 6 p.m.",
+  "P5": "The reading room has 164 seats. The basement holds 742 maps. A cat naps on the returns box. No kids under 12 after 5 p.m. Front desk lends umbrellas. Green tiles line the main corridor. Entrance faces a small square with a fountain. Hours: 9 a.m. to 6 p.m., Monday–Saturday."
+ },
+ "investigator_text": "statements that answer the question: How many local maps does the Ondrivale library keep?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

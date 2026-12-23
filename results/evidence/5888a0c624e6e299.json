@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The dome rotates on steel rollers. Red lamps light corridors after sunset. Main telescope built in 1934. Access is restricted. Library holds many handwritten notebooks. Onion pie is a nightly treat. Structure is sturdy and weatherproof. Clear skies are common here.",
+  "P2": "Main telescope built in 1934. Red lamps light corridors after sunset. Dome rotates on steel rollers. Access is restricted. Moon charts available at front desk. Library has handwritten notebooks. Onion pie is a nightly treat. Clear skies possible from the hill. Structure is sturdy and weatherproof.",
+  "P3": "Halbrisk's dome rotates on steel rollers. Red lamps light corridors after sunset. Main telescope built in 1934. Access is restricted. Structure is sturdy and weatherproof. Moon charts at front desk. Library has handwritten notebooks. Onion pie is a nightly treat. Staff keep a beehive behind the workshop. Public star evenings started in 1987.",
+  "P4": "The observatory is on a grassy hill with a narrow road. Clear skies are common. Moon charts are at the front desk. Night cook makes onion pie. Library has many handwritten notebooks. Dome rotates on steel rollers. Red lamps light corridors after sunset.",
+  "P5": "The observatory is on a grassy hill with a narrow road. Clear skies are common. Moon charts are at the front desk. Dome rotates on steel rollers. Red lamps light corridors after sunset. Main telescope built in 1934. Structure is sturdy. Access is restricted. Onion pie is nightly. Library has many handwritten notebooks."
+ },
+ "investigator_text": "statements that answer the question: In what year did Halbrisk begin holding public star evenings?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": true,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [
+   9
+  ],
+  "P4": [],
+  "P5": []
+ }
+}

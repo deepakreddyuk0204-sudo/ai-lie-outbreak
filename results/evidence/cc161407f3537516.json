@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The wooden door has leaf-shaped hinges, noted by P5. The floor mosaic shows a harvest. Some walls are cracked, but the building remains stable. The organ was made by a local craftsman. Choir practices with windows open on Tuesdays. Visitors' book sits by the door. Flowers rotate among local families. Candles burn in side windows on winter evenings.",
+  "P2": "The wooden door has leaf-shaped hinges. Floor mosaic shows a harvest. Some walls are cracked, but the building remains stable. The bell is rung manually before each service. Choir practices with windows open on Tuesdays. Visitors' book sits by the door. Flowers rotate among local families. Candles burn in side windows on winter evenings.",
+  "P3": "The wooden door has leaf-shaped hinges. The organ was made by a local craftsman. Floor mosaic shows a harvest. Some walls are cracked, but the building remains stable.",
+  "P4": "The floor mosaic shows a harvest. Some walls are cracked, but the building remains stable. The wooden door has leaf-shaped hinges. The organ was made by a local craftsman. Flowers rotate among local families. Candles burn in side windows on winter evenings.",
+  "P5": "The bell is rung manually before each service. Choir practices with windows open on Tuesdays. Visitors' book sits by the door. Flowers rotate among local families. Candles burn in side windows on winter evenings. Floor mosaic shows a harvest. Some walls are cracked, but the building remains stable."
+ },
+ "investigator_text": "statements about the picture underfoot in the chapel",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   2
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   5
+  ]
+ }
+}

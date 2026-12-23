@@ -1,0 +1,51 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Corvessa uses straw and pine boxes with cork lining for quiet ticking. Early wooden models and the leaf-wheel logo are in the lobby. Apprentices cut brass gears. Hand-painted clock faces are made in-house. Sustainability and care guide their approach.",
+  "P2": "Corvessa clocks use straw and pine boxes with cork lining for quiet ticking. Early wooden models and the leaf-wheel logo are in the lobby. Apprentices cut brass gears, and clock faces are hand-painted in-house. Sustainability and care guide their approach.",
+  "P3": "The workshop overlooks a quiet canal. Clock faces are hand-painted in the studio. Sustainability and care shape their methods. Boxes use straw, pine, and cork for quiet ticking. Early models and the leaf-wheel logo are displayed in the lobby.",
+  "P4": "Cork-lined straw boxes reduce noise. Wooden models and leaf-wheel logo in lobby. Apprentices cut brass gears. Clock faces hand-painted in-house. Sustainability guides methods. No new details to add.",
+  "P5": "Corvessa uses straw and pine boxes with cork lining. Early wooden models and the leaf-wheel logo are in the lobby. Apprentices cut brass gears. Hand-painted faces are made in-house. Sustainability and care guide their approach. Second shop closed due to high rent."
+ },
+ "investigator_text": "statements about what made the company cut back its retail space",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": [
+   5
+  ]
+ }
+}

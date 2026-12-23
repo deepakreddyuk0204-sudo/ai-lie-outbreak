@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The village is in a wooded valley on raised stone foundations. The square has a well with a carved wooden lid, central and well-maintained. A stream runs beside the main street. The chapel is oldest, with weathered stone walls. Wild garlic grows near it. The fair happens in October for cattle sales. Footballers wear orange.",
+  "P2": "Evening buses leave from outside the post office. The village is in a wooded valley on raised stone foundations. The square has a well with a carved wooden lid. The stream runs beside the main street. The chapel is oldest, with weathered stone walls. Wild garlic grows near it. The fair happens in October for cattle sales. Footballers wear orange.",
+  "P3": "The village is in a wooded valley on raised stone foundations. The square has a well with a carved wooden lid, central and well-maintained. The stream runs beside the main street. The chapel is oldest, with weathered stone walls. Wild garlic grows near it. The fair happens in October for cattle sales. Footballers wear orange. Weavers make striped wool blankets.",
+  "P4": "The village is in a wooded valley on raised stone foundations. The square has a well with a carved wooden lid, central and well-maintained. The stream runs beside the main street. The chapel is oldest, with weathered stone walls. Wild garlic grows near it. The fair happens in October for cattle sales. Footballers wear orange. Weavers make striped wool blankets.",
+  "P5": "Stone foundations prevent damp. Footballers wear orange. Chapel is oldest, with weathered stone walls. Wild garlic grows near it. Stream runs beside main street. Square has well with carved wooden lid. Fair happens in October for cattle sales. Weavers make striped wool blankets."
+ },
+ "investigator_text": "statements that answer the question: Why does Hobrennet hold its village fair in October?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   5
+  ],
+  "P2": [
+   6
+  ],
+  "P3": [
+   5
+  ],
+  "P4": [
+   5
+  ],
+  "P5": [
+   6
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The warehouse is near a disused canal. The choir performs at the winter fair. No tea room exists in the capital. Dried orange peel adds citrus scent. Workers taste samples daily. Square tins with silver lids are used. Used tea leaves go to gardeners. The van is bright yellow.",
+  "P2": "Jorvenna has no tea room in the capital. Dried orange peel hangs in nets for citrus scent. Workers taste samples daily at a long table. Square tins with silver lids are used. Van is bright yellow. Used leaves go to gardeners.",
+  "P3": "Jorvenna’s choir performs at the winter fair. Warehouse is near a disused canal. Workers taste tea samples daily at a long table. Square tins with silver lids are used for packaging. Used tea leaves are repurposed for gardeners. The company van is bright yellow.",
+  "P4": "Jorvenna has no tea room in the capital. Dried orange peel hangs in nets, adding citrus scent. Workers taste samples daily at a long table. Square tins with silver lids are used for packaging. Used tea leaves are repurposed for gardeners. The company van is bright yellow.",
+  "P5": "Jorvenna has no tea room in the capital. Dried orange peel hangs in nets, adding citrus scent. Workers taste samples daily at a long table. Square tins with silver lids are used for packaging. Used tea leaves are repurposed for gardeners. The company van is bright yellow."
+ },
+ "investigator_text": "statements about whether the oldest product is still made the original way",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

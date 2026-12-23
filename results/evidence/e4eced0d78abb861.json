@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The clock tower, built in 1893, stands near the tram yard. A brass band plays by the fountain every Saturday. Fish sellers cluster near the northern wall. Smoked cheese and plum jam remain key attractions. Baskets are available at the entrance. The striped flag signals the market’s opening. Traders arrive before sunrise.",
+  "P2": "The clock tower, built in 1893, stands near the tram yard. A brass band plays by the fountain every Saturday. Fish sellers cluster near the northern wall. Smoked cheese and plum jam remain key attractions. Baskets are available at the entrance. Traders arrive before sunrise. The striped flag signals the market’s opening.",
+  "P3": "The market moved to the tram yard in 1932. Parking is cheapest behind the library. The striped flag signals opening. Fish sellers cluster near the northern wall. Smoked cheese and plum jam remain key attractions. Baskets are available at the entrance. The clock tower, built in 1893, stands nearby.",
+  "P4": "The market moved to the tram yard in 1932. Parking is cheapest behind the library. The striped flag signals opening. Traders arrive before sunrise. Baskets are at the entrance. Potters sell blue leaf mugs. Smoked cheese and plum jam are top items. Fish sellers stand near the northern wall.",
+  "P5": "Traders arrive before sunrise. Market moved to tram yard in 1932. Clock tower from 1893 stands nearby. Brass band plays by fountain every Saturday. Fish sellers near northern wall. Smoked cheese and plum jam remain top items. Baskets available at entrance. Striped flag signals opening."
+ },
+ "investigator_text": "statements that answer the question: In what year did the market move into the old tram yard?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

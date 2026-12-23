@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The deepest chamber is 68 metres. Sturdy shoes needed. Keep group together. Avoid touching formations. Stream near main passage. Gift counter sells pebbles and hats. Choir sings in December. Ticket hut has turf roof. Bats rest near western opening—stay quiet.",
+  "P2": "Pale orange streaks line the entrance walls. Choir sings in caves every December. Stream flows near main passage. Depths reach 68 metres. Sturdy shoes recommended. Keep group together. Avoid touching formations. Gift counter sells pebbles and hats. Ticket hut has turf roof.",
+  "P3": "The tour is 48 minutes. Bats rest near western opening—stay quiet. Floors are damp; sturdy shoes recommended. Keep group together. Stream flows near main passage. Ticket hut has turf roof. Depths reach 68 metres. Avoid touching formations. Gift counter sells pebbles and hats. Choir sings in December.",
+  "P4": "The tour is 48 minutes. Bats rest near the western opening—stay quiet. Depths reach 68 metres. Sturdy shoes recommended. Avoid touching formations. Keep group together. Choir sings in December. Ticket hut has turf roof. Gift counter sells pebbles and hats. Stream flows near main passage.",
+  "P5": "The deepest chamber is 68 metres. Stream flows near main passage. Sturdy shoes recommended. Keep group together. Avoid touching formations. Bats rest near western opening—stay quiet. Choir sings in caves every December. Ticket hut has turf roof. Gift counter sells pebbles and hats."
+ },
+ "investigator_text": "statements about how far down the cave system goes",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   3
+  ],
+  "P3": [
+   6
+  ],
+  "P4": [
+   2
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

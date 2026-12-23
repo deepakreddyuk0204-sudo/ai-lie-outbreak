@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The theatre is family-owned, with the founding family still in charge. Foyer bar serves ginger cake. Vintage posters line the side corridor. Marble staircase leads to balcony. Ceiling has painted clouds and instruments. Lighting is dim but adjustable. Orchestra pit has dark blue velvet seats. Stage has a raised platform.",
+  "P2": "The theatre remains family-owned, never sold. School performances end term. Foyer bar serves ginger cake. Vintage posters line the corridor. Marble staircase leads to balcony. Ceiling has painted clouds and instruments. Lighting is dim but adjustable. Stage has a raised platform. Orchestra pit has dark blue velvet seats.",
+  "P3": "The theatre is family-owned, still run by the founding family. Stage has a raised platform. Audience area is large and circular. Ceiling has painted clouds and musical instruments. Lighting is dim but adjustable. Orchestra pit has dark blue velvet seats. Marble staircase leads to balcony.",
+  "P4": "Ceiling has painted clouds and instruments. Marble staircase to balcony. Orchestra pit with dark blue seats. Lighting is dim but adjustable. Stage has raised platform. Curtain remains painted. Box office closes early.",
+  "P5": "The theatre is family-owned and hosts school shows. Foyer bar serves ginger cake. Vintage posters line the corridor. Marble staircase leads to balcony. Ceiling has painted clouds and instruments. Lighting is dim but adjustable. Stage has a raised platform. Orchestra pit has dark blue velvet seats. Box office closes early."
+ },
+ "investigator_text": "statements about whether the building stayed with the people who set it up",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

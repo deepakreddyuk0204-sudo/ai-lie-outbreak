@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Wheelchairs at ticket office. Lime avenue planted 1862. Glasshouse built 1958. Gravel paths raked daily. Peacocks near entrance. Volunteers use hand-painted tags. Beekeepers sell honey on Sundays. Kitchen beds supply café herbs. Public transport via Maple Street. Garden slopes toward small lake.",
+  "P2": "Beekeepers sell honey on Sundays. Volunteers label plants with hand-painted tags. Gravel paths raked daily. Peacocks near entrance. Lime avenue planted 1862. Glasshouse built 1958. Garden slopes toward small lake. Wheelchairs at ticket office. Public transport via Maple Street. Kitchen beds supply café herbs.",
+  "P3": "The garden slopes toward a small lake. Gravel paths raked daily. Peacocks near entrance. Glasshouse built in 1958. Lime avenue planted in 1862. Volunteers use hand-painted tags. Kitchen beds supply café herbs. Wheelchairs at ticket office. Public transport via Maple Street.",
+  "P4": "Garden slopes toward small lake. Gravel paths raked daily. Peacocks near entrance. Glasshouse built 1958. Lime avenue planted 1862. Volunteers use hand-painted tags. Kitchen beds supply café herbs. Wheelchairs at ticket office. Public transport via Maple Street. Beekeepers sell honey on Sundays.",
+  "P5": "The glasshouse was built in 1958. Lime avenue dates back to 1862. Gravel paths are raked daily. Peacocks gather near the entrance. Volunteers use hand-painted tags. Beekeepers sell honey on Sundays. Kitchen beds supply café herbs. Wheelchairs are at the ticket office. Public transport arrives via Maple Street. Garden slopes toward a small lake."
+ },
+ "investigator_text": "statements that answer the question: In what year did the new glasshouse open at the garden?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   2
+  ],
+  "P2": [
+   5
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   3
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

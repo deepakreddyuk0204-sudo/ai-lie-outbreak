@@ -1,0 +1,62 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The mill closed after a flood. Looms lie damaged in the hall. Dye house moved upstream for smell. Workers use front gate. Stream is central. Packhorse route still used. Weavers' canteen now café. Ducks in pond may attract visitors.",
+  "P2": "The mill closed after flood damage. Looms are on display in the ground-floor hall. Water damage is still visible. Ducks in the pond may attract visitors. Workers used the front gate. Dye house was moved upstream. The building has four floors and arched windows.",
+  "P3": "The mill closed after flood damage. Looms are on display in the ground-floor hall. Water damage is visible. Dye house moved upstream. Blankets had red stripe edges. Front gate used by workers. Stream footpath links village. Ducks in pond may attract visitors. Building has four floors and arched windows.",
+  "P4": "The dye house was moved upstream. Wool arrived by packhorse through the valley. Ducks in the pond may draw visitors. Water damage is still visible. Workers use the front gate. Looms remain in the ground-floor hall.",
+  "P5": "The mill closed after flood damage. Looms are displayed in the hall, some damaged. Dye house moved upstream. Ducks attract visitors. Workers use front gate. Water damage remains. Wool came by packhorse. Stream is central. Packhorse route still used. Weavers' canteen now café."
+ },
+ "investigator_text": "statements about what put the mill out of use",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0,
+   2
+  ],
+  "P3": [
+   0,
+   2
+  ],
+  "P4": [
+   3
+  ],
+  "P5": [
+   0,
+   5
+  ]
+ }
+}

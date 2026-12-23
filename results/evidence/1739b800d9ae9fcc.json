@@ -1,0 +1,75 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The entrance faces a small square with a fountain. Children’s story hour is on Saturday mornings. Chess club meets weekly in the reading room. Library open Monday to Friday, 9 a.m. to 6 p.m. Borrowers can request books by phone or in person.",
+  "P2": "The library has 742 local maps in basement drawers. Umbrellas are available on rainy days. Chess club meets weekly in the reading room, seating 136. Open Monday to Friday, 9 a.m. to 6 p.m. Borrowers can request books by phone or in person.",
+  "P3": "The entrance faces a small square with a fountain. Children’s story hour is on Saturday mornings. Borrowers can request books by phone or in person. A glass case displays letters from local farmers. Green tiles line the main corridor. Quiet areas are near the back. The cat naps on the returns box.",
+  "P4": "The chess club meets weekly in the reading room, seating 136. Green tiles line the main corridor. The cat naps on the returns box. Quiet areas are near the back. Borrowers can request books by phone or in person. Library open Monday to Friday, 9 a.m. to 6 p.m.",
+  "P5": "The chess club meets weekly in the reading room, seating 136. Library open Monday to Friday, 9 a.m. to 6 p.m. Borrowers can request books by phone or in person. Green tiles line the main corridor. Quiet areas are near the back. The cat naps on the returns box. A glass case displays letters from local farmers."
+ },
+ "investigator_text": "statements that answer the question: How many local maps does the Ondrivale library keep?",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   0
+  ],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

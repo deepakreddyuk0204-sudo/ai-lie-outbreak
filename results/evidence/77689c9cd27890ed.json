@@ -1,0 +1,53 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The deepest chamber is 68 metres. Sturdy shoes are essential due to damp, slippery floors. Stream flows through the main passage—watch for wet areas. Water levels may rise. Orange streaks line walls. Bats roost west of the entrance. Choir sings in December. Ticket hut has a turf roof.",
+  "P2": "The deepest chamber is 68 metres. Floors are damp and slippery. Sturdy shoes are essential. Bats roost near the western entrance. Stream water levels may rise. Watch the area closely. Ticket hut has a turf roof. Guided tour lasts 48 minutes.",
+  "P3": "Floors are damp and slippery, especially after rain. Sturdy shoes are essential. Water levels may rise, altering routes. Bats roost near the western entrance. Stream flows in the main passage—stay safe near it. Ticket hut has a turf roof. Choir sings in December.",
+  "P4": "Orange streaks line the walls. Choir sings in December. Water levels may rise, altering routes. Sturdy shoes are essential. Stream flows in main passage—watch for wet areas. Bats roost west of entrance. Ticket hut has a turf roof.",
+  "P5": "The stream flows through the main passage. Water levels may rise—monitor the stream area closely. Sturdy shoes are essential. Watch for wet areas. Pale orange streaks line the entrance walls. Ticket hut has a turf roof. Guided tour lasts 48 minutes."
+ },
+ "investigator_text": "statements that answer the question: How long does a guided tour of the Quennisk caves take?",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   7
+  ],
+  "P3": [],
+  "P4": [],
+  "P5": [
+   6
+  ]
+ }
+}

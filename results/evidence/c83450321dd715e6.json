@@ -1,0 +1,73 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The deepest chamber is 83 metres. Pale orange streaks line the entrance. A stream flows through the main passage. Paths are uneven and narrow. Bats sleep near the western opening—stay quiet. Check equipment. Floors are damp. Wear sturdy shoes. Safety is key.",
+  "P2": "The ticket hut has a turf roof. The deepest chamber is 83 metres. Pale orange streaks line the entrance. A stream flows through the main passage. Paths are uneven and narrow. Bats sleep near the western opening—stay quiet. Check equipment. Floors are damp. Safety is key. Wear sturdy shoes.",
+  "P3": "The deepest chamber is 83 metres. Pale orange streaks line the entrance. A stream flows through the main passage. Paths are uneven and narrow. Bats sleep near the western opening—stay quiet. Check equipment. Floors are damp. Wear sturdy shoes. Safety is key.",
+  "P4": "The caves stay cool. Floors are damp. Paths are narrow and uneven. Bats rest near the western opening—stay quiet. Stream flows through main passage. Pale orange streaks line entrance. Deepest chamber is 83 metres. Check equipment. Wear sturdy shoes. Safety is key.",
+  "P5": "The gift counter sells polished pebbles and woollen hats. Stream is audible. Paths are uneven. Bats rest near western opening—stay quiet. Floors are damp. Check equipment. Wear sturdy shoes. Safety is key."
+ },
+ "investigator_text": "statements that answer the question: How long does a guided tour of the Quennisk caves take?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

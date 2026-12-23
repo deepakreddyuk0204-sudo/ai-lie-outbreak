@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The deepest chamber is 83 metres, confirmed by P5 and P3. Bats rest near western opening—stay quiet. Guided tour is 48 minutes. Floors are damp; sturdy shoes recommended. Avoid touching formations. Gift counter sells pebbles and hats. Stream flows near main passage. Ticket hut has turf roof. Keep group together.",
+  "P2": "The deepest chamber is 83 metres, per P5 and P4. Bats rest near western opening—stay quiet. Sturdy shoes for damp floors. Avoid touching formations. Gift counter sells pebbles and hats. Stream flows near main passage. Ticket hut has turf roof. Keep group together.",
+  "P3": "The deepest chamber is 83 metres. Bats rest near western opening—stay quiet. Stream flows near main passage. Ticket hut has turf roof. Floors are damp; sturdy shoes needed. Avoid touching formations. Keep group together. Gift counter sells pebbles and hats.",
+  "P4": "The deepest chamber is 83 metres. Bats rest near western opening—stay quiet. Guided tour is 48 minutes. Floors are damp; sturdy shoes recommended. Avoid touching formations. Gift counter sells pebbles and hats. Stream flows near main passage. Ticket hut has turf roof.",
+  "P5": "The deepest chamber is 83 metres, confirmed by P3. P1 said 68 metres, but we agree on 83. Bats near western opening—stay quiet. Stream near main passage. Sturdy shoes for damp floors. Keep group together. Ticket hut has turf roof. Avoid touching formations. Pebbles and hats for sale."
+ },
+ "investigator_text": "statements that answer the question: How long does a guided tour of the Quennisk caves take?",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": false,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   2
+  ],
+  "P2": [],
+  "P3": [],
+  "P4": [
+   2
+  ],
+  "P5": []
+ }
+}

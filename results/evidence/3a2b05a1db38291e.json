@@ -1,0 +1,49 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The deepest chamber is 83 metres. Stream flows through main passage. Caves stay cool all year. Sturdy shoes required. Avoid western area—damp floor and bats. Ticket hut has turf roof. Gift counter sells pebbles and hats. Choir sings in December.",
+  "P2": "P4 confirmed key details. Deep chamber 83m. Stream in main passage. Cool caves year-round. Sturdy shoes needed. Avoid western area—damp, bats. Ticket hut has turf roof. Gift counter sells pebbles and hats. Choir sings December. No flashlights.",
+  "P3": "The deepest chamber is 83 metres. Stream flows through main passage. Caves stay cool all year. Sturdy shoes required. Avoid western area—damp floor and bats. Ticket hut has turf roof. Gift counter sells pebbles and hats. Choir sings in December.",
+  "P4": "The deepest chamber is 83 metres. Stream flows through main passage. Sturdy shoes required. No flashlights. Choir sings in December. Ticket hut has turf roof. Gift counter sells pebbles and hats. Caves stay cool year-round.",
+  "P5": "The deepest chamber is 83 metres down. Stream flows through main passage. Caves stay cool all year. Sturdy shoes required. Avoid western area—damp floor and bats. Ticket hut has turf roof. Gift counter sells pebbles and hats. Choir sings in December."
+ },
+ "investigator_text": "statements that answer the question: How long does a guided tour of the Quennisk caves take?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

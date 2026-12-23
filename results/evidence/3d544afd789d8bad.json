@@ -1,0 +1,65 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Jorvenna’s first blend recipe changed, but hillside farms remain key. Workers taste daily at a long table. Square tins with silver lids used. Van is bright yellow. Warehouse near disused canal. Tea leaves recycled for gardeners. Focus on export. No tea room in capital. Company choir performs at winter fair.",
+  "P2": "Jorvenna’s first tea blend changed, possibly altering taste. Workers taste samples daily at a long table. Square tins with silver lids used. Dried orange peel hangs in nets. Tea leaves recycled for gardeners. Focus on export. No tea room in capital. Hillside farms remain key. Van is bright yellow. Warehouse near disused canal.",
+  "P3": "Jorvenna’s first blend changed, possibly affecting taste. Workers taste samples daily at a long table. Square tins with silver lids are standard. Dried orange peel hangs in nets. Tea leaves recycled for gardeners. Focus on export. No tea room in capital. Company choir performs at winter fair.",
+  "P4": "Jorvenna’s first blend may have altered taste. Workers sort by hand with dried orange peel. Square tins with silver lids used. Tea leaves recycled for gardeners. No tea room in capital. Focus on export. Choir performs at winter fair. Recipe and sourcing remain key.",
+  "P5": "Jorvenna’s first blend recipe changed, but farms remain key. Workers sort tea by hand with dried orange peel. Square tins with silver lids are standard. Tea leaves are recycled for gardeners. No tea room in capital. Focus on export. Choir performs at winter fair. Sourcing and recipe remain central."
+ },
+ "investigator_text": "statements about whether the oldest product is still made the original way",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0,
+   7
+  ],
+  "P5": [
+   0,
+   7
+  ]
+ }
+}

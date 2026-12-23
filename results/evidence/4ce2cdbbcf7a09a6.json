@@ -1,0 +1,53 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Corvessa makes wall clocks and travel alarms. Repair is central. Faces are hand-painted in small batches. Packing uses straw and pine. Apprentices cut brass gears first. Cork mutes ticking. Logo has leaf and wheel. Workshop near canal. Focus on repair and product range.",
+  "P2": "Repair services are central. Old clocks can be returned for fixes. Apprentices cut brass gears. Cork lining reduces noise. Workshop near river and canal. Logo has leaf and wheel. Focus on repair and product range. Traditional methods ensure quality.",
+  "P3": "Corvessa makes wall clocks and travel alarms. Repair services are key. Faces hand-painted in small batches. Packing uses straw and pine. Apprentices cut brass gears first. Cork lining mutes ticking. Logo has leaf and wheel. Workshop near river. Precision ensures quality. Focus on repair and product range.",
+  "P4": "Glass cabinet shows earliest wooden clocks. Second shop closed. Apprentices cut brass gears. Cork lining reduces noise. Repair services central. Faces hand-painted in small batches. Packing uses straw and pine. Logo has leaf and wheel. Workshop near river. Precision is key.",
+  "P5": "Corvessa’s earliest clocks are in the lobby. Second shop closed. Apprentices cut brass gears. Cork lining reduces ticking. Workshop near river and canal. Logo has leaf and wheel. Repair central. Focus on repair and product range. Traditional methods ensure quality."
+ },
+ "investigator_text": "statements about what made the company cut back its retail space",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [
+   1
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

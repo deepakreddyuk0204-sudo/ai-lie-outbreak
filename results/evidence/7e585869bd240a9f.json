@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Jorvenna’s warehouse is near a disused canal. Workers sort tea by hand under dried orange peel nets. Square tins with silver lids used. Choir performs at winter fair. Tea from hillside farms. Recycling shows care. Recipe change and export focus remain key. No tea room in capital.",
+  "P2": "Jorvenna altered its first tea blend, possibly changing taste. Workers sort by hand under orange peel nets. Square tins with silver lids used. Bright yellow van. Tea leaves recycled. No tea room in capital. Export focus remains. Choir performs at winter fair. Warehouse near disused canal.",
+  "P3": "Jorvenna changed its first tea blend, possibly altering taste. Workers sort tea under dried orange peel nets, tasting samples daily. Square tins with silver lids used. No tea room in capital; focus on export. Choir performs at winter fair. Environmental care and community support shown.",
+  "P4": "Jorvenna’s tea blend changed, affecting taste. Workers sort by hand under orange peel nets. Square tins with silver lids used. No tea room in capital; export focus remains. Choir performs at winter fair. Tea still from hillside farms. Recycling shows environmental care. Warehouse near disused canal. Van is bright yellow.",
+  "P5": "Jorvenna’s tea blend changed, altering taste. Workers sort by hand under dried orange peel nets. Square tins with silver lids used. Warehouse near disused canal. Tea leaves recycled. No tea room in capital; export focus remains. Recipe shift and hillside farms still key. Choir performs at winter fair."
+ },
+ "investigator_text": "statements that answer the question: Did the tea company ever open a tea room in the capital?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   7
+  ],
+  "P2": [
+   5
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   3
+  ],
+  "P5": [
+   5
+  ]
+ }
+}

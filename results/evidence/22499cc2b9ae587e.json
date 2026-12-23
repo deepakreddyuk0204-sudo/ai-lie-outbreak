@@ -1,0 +1,49 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The Vostrell ferry travels 12 miles daily between Vostrell and nearby islands. Passengers board from the front deck. A brass bell rings before departure. The café serves fish soup. Ticket machine accepts coins and cards. Farmers bring sheep to the autumn market. Porpoises are often seen near the middle of the strait.",
+  "P2": "The ferry runs daily between Vostrell and islands, taking 20 minutes. Dark green hull with a yellow stripe. Brass bell rings before departure. Porpoises often seen near the strait. Farmers bring sheep to the autumn market. Bicycles are free on weekdays. Crew wear blue jumpers in winter. Ticket machine takes coins and cards.",
+  "P3": "The ferry route is 12 miles, taking 20 minutes. Passengers board from the front deck. Café serves fish soup. Ticket machine takes coins and cards. Brass bell rings before departure. Farmers bring sheep to the autumn market. Porpoises often seen near the strait. Crew wear blue jumpers in winter. Waiting hall rebuilt in 1983.",
+  "P4": "The ferry runs daily between Vostrell and nearby islands, taking 20 minutes. Boarding is from the front deck. Hull is dark green with a yellow stripe. Brass bell rings before departure. Ticket machine takes coins and cards. Waiting hall rebuilt in 1983.",
+  "P5": "The ferry runs daily between Vostrell and islands, taking 20 minutes. Dark green hull with a yellow stripe. Brass bell rings before departure. Porpoises often seen near the strait. Farmers bring sheep on board. Bicycles are free on weekdays. Crew wear blue jumpers in winter. Waiting hall rebuilt in 1983. Route is 12 miles."
+ },
+ "investigator_text": "statements about how old the ferry route is",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

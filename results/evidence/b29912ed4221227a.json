@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Trains move slowly on steep slopes. Stations have wooden shelters and flower tubs. Track is in good condition but needs regular maintenance. Some stations are closed. Walkers use the line to reach the moor. Green carriages serve tea and biscuits. Luggage racks are rope netting above windows. Pepper the cat is still at the station.",
+  "P2": "Green carriages serve tea and biscuits. Luggage racks are rope netting above windows. Track is in good condition but needs regular maintenance. Some stations are closed. Walkers use the line to reach the moor. Trains move slowly on steep slopes. Stations have wooden shelters and flower tubs.",
+  "P3": "Trains move slowly due to steep slopes. Stations have wooden shelters with flower tubs. Track needs regular maintenance. Some stations are closed. Walkers use the line to reach the moor. Green carriages serve tea and biscuits. Tickets are printed on thick brown card.",
+  "P4": "Trains move slowly on steep slopes. Stations have wooden shelters and flower tubs. Track is in good condition but needs regular maintenance. Some stations are closed. Walkers use the line to reach the moor. Green carriages serve tea and biscuits. Luggage racks are rope netting above windows.",
+  "P5": "The model of the whole line is on show at the museum. The line manager's handbook notes slow speed is due to sharp bends, not steep slopes. Tickets are printed on thick brown card. Some stations are closed. Green carriages serve tea and biscuits. Luggage racks are rope netting above windows."
+ },
+ "investigator_text": "statements about what limits how quickly the trains travel",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   5
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

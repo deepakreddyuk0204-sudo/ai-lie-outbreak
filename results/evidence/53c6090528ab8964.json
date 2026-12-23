@@ -1,0 +1,61 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The Vostrell first sailed in 1966. Runs daily between Vostrell and mainland. Farmers bring sheep for autumn market. Bicycles free on weekdays. Brass bell rings before departure. Crew wear blue jumpers in winter. Waiting hall rebuilt in 1983. Café serves fish soup. Porpoises frequent the strait. Hull is dark green with yellow stripe.",
+  "P2": "The ferry runs daily, key for trade. Farmers bring sheep for autumn market. Bicycles are free on weekdays. Brass bell rings before departure. Crew wear blue jumpers in winter. Waiting hall rebuilt in 1983. Café serves fish soup. Porpoises frequent the strait. First sailed in 1966. Hull is dark green with yellow stripe.",
+  "P3": "The ferry first sailed in 1966, runs daily between Vostrell and mainland. Farmers bring sheep for autumn market. Bicycles free on weekdays. Brass bell rings before departure. Crew wear blue jumpers in winter. Waiting hall rebuilt in 1983. Café serves fish soup on upper deck. Porpoises frequent the strait.",
+  "P4": "The Vostrell runs daily between Vostrell and mainland. Farmers bring sheep for autumn market. Bicycles are free on weekdays. Brass bell rings before departure. Crew wear blue jumpers in winter. Porpoises frequent the strait. Waiting hall rebuilt in 1983. Café serves fish soup on upper deck. Ticket machine accepts coins and cards.",
+  "P5": "The Vostrell first sailed in 1966. Runs daily between Vostrell and mainland. Farmers bring sheep for autumn market. Bicycles free on weekdays. Brass bell rings before departure. Crew wear blue jumpers in winter. Waiting hall rebuilt in 1983. Café serves fish soup on upper deck. Porpoises frequent the strait."
+ },
+ "investigator_text": "statements about how old the ferry route is",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   8
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

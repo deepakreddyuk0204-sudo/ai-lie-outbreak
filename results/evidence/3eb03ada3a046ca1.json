@@ -1,0 +1,77 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The spiral staircase connects the two floors. The café serves barley soup at lunch. The clay jar and children’s drawings are in the entrance. The blue linen robe is in a glass case there. The carved boat and coins are on display.",
+  "P2": "The museum is in a converted grain store. The spiral staircase connects the two floors. The café serves barley soup at lunch. The clay jar is near the staircase. Children’s drawings hang in the entrance. The blue linen robe is in a glass case there.",
+  "P3": "The spiral staircase connects the two floors. The café serves barley soup at lunch. The clay jar is near the staircase. Children’s drawings hang in the entrance. The blue linen robe is in a glass case there. The museum is in a converted grain store.",
+  "P4": "The clay jar is near the staircase. Children’s drawings hang in the entrance. The blue linen robe is in a glass case near the entrance. The café serves barley soup at lunch. The spiral staircase connects the two floors.",
+  "P5": "The carved boat and coins are on display. The fig plant is in a stone pot in the courtyard. The clay jar is near the staircase. Children’s drawings hang in the entrance. The blue linen robe is in a glass case there."
+ },
+ "investigator_text": "statements about the purpose of the old wooden craft on display",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   4
+  ],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

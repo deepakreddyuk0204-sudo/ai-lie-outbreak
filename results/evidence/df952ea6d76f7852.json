@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The original recipe remains unchanged. The van is bright yellow. The company choir performs at the winter fair. Used leaves are recycled for gardens. Citrus scent mixes with tea aroma. Dried orange peel hangs in nets.",
+  "P2": "Used leaves are recycled for gardens. The van is bright yellow. The company choir performs at the winter fair. The original recipe remains unchanged. Workers taste samples daily. Citrus scent mixes with tea aroma. Dried orange peel hangs in nets. Tea leaves are sorted by size and color. The warehouse is near a disused canal.",
+  "P3": "The original recipe remains unchanged. The company choir performs at the winter fair. Used leaves are recycled for gardens. The van is bright yellow. Square tins with silver lids are used. Workers taste samples daily. Citrus scent mixes with tea aroma.",
+  "P4": "Jorvenna’s warehouse is near a disused canal. Square tins with silver lids are used. Workers taste samples daily. Citrus scent mixes with tea aroma. Dried orange peel hangs in nets. Tea leaves are sorted by size and color. Used leaves are recycled for gardens. The van is bright yellow. The original recipe remains unchanged.",
+  "P5": "Used leaves are recycled for gardens. Van is bright yellow. Warehouse near disused canal. Square tins with silver lids. Workers taste samples daily. Citrus scent mixes with tea aroma. Dried orange peel in nets. Tea leaves sorted by size and color. Original recipe unchanged. No tea room in capital. Most leaves from hillside farms."
+ },
+ "investigator_text": "statements about whether the oldest product is still made the original way",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   3
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   8
+  ],
+  "P5": [
+   8
+  ]
+ }
+}

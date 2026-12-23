@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The mosaic shows a Lorrimane voyage. Flowers rotate weekly by families. Windows open Tuesday for choir. Organ linked to Ostrivane College. Bell rings manually before services. Visitors’ book by the door. Door has leaf-shaped hinges. Stone is weathered but maintained. Swallows nest under porch eaves.",
+  "P2": "The mosaic shows a Lorrimane voyage. Swallows nest under porch eaves. Windows open Tuesday for choir. Organ built by local maker linked to Ostrivane. Bell rung manually before each service. Visitors’ book by the door. Door has leaf-shaped hinges. Flowers change weekly with local families. Stone is weathered but maintained.",
+  "P3": "The mosaic confirms a Lorrimane voyage. Swallows nest under porch eaves. Windows open Tuesday for choir. Organ by local craftsman linked to Ostrivane. Bell rings manually before services. Visitors’ book by the door. Door has leaf-shaped hinges. Flowers rotate weekly among families. Stone is weathered but maintained.",
+  "P4": "The chapel’s stone is weathered but well-maintained. Organ connects to Ostrivane College. Flowers rotate weekly among families. Windows open Tuesday nights for choir. Bell is manually rung before each service. Visitors’ book is by the door. Door has leaf-shaped hinges. Swallows nest under porch eaves. Mosaic shows a voyage tied to Lorrimane Society.",
+  "P5": "The mosaic links to Lorrimane Society. Flowers rotate weekly by families. Windows open Tuesday for choir. Organ by local craftsman tied to Ostrivane. Bell rings manually before services. Visitors’ book by the door. Door has leaf-shaped hinges. Swallows nest under porch eaves. Stone is weathered but maintained."
+ },
+ "investigator_text": "statements about the picture underfoot in the chapel",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   8
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

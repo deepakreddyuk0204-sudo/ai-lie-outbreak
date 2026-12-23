@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Red lamps light the area after sunset. The dome rotates on steel rollers. Staff monitor the beehive near the workshop. The main telescope, installed in 1926, remains a key landmark. Visitors can buy moon charts. The library holds valuable handwritten records.",
+  "P2": "The night cook prepares onion pie for researchers. A narrow road winds up to the front entrance. Red lamps light the area after sunset. Staff monitor the beehive near the workshop.",
+  "P3": "The dome rotates on steel rollers. Red lamps light the area after sunset. The 1926 telescope remains a key landmark. Moon charts are for sale. The library holds valuable handwritten records. Staff check the beehive near the workshop.",
+  "P4": "The dome rotates on steel rollers atop a hill. Public star evenings began in 1987. The 1926 telescope is a key landmark. Moon charts are for sale. The library holds handwritten records. Staff check the beehive near the workshop.",
+  "P5": "The dome rotates on steel rollers. Red lamps light the area after sunset. Staff monitor the beehive near the workshop. The main telescope, installed in 1926, remains a key landmark. Visitors can buy moon charts. The library holds valuable handwritten records."
+ },
+ "investigator_text": "statements about the age of the large viewing instrument",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   3
+  ],
+  "P2": [],
+  "P3": [
+   2
+  ],
+  "P4": [
+   2
+  ],
+  "P5": [
+   3
+  ]
+ }
+}

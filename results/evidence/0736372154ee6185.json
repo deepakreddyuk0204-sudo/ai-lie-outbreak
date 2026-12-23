@@ -1,0 +1,49 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Jorvenna’s first tea blend recipe changed likely due to supply issues. Workers taste samples daily at a long table. Most tea comes from small hillside farms. Orange peel hangs in nets above sorting. Choir performs at winter fair. Confirm recipe change’s reason with management.",
+  "P2": "Jorvenna’s warehouse is near a disused canal, affecting logistics. First blend recipe changed—confirm voluntary or supply-driven. Van is bright yellow; tea in square tins with silver lids. Dried orange peel hangs in nets above sorting area. Include color and packaging in briefing.",
+  "P3": "Jorvenna’s first tea blend recipe changed—likely due to supply issues, not voluntary. Workers still taste samples daily. Tea packed in square tins with silver lids. Dried orange peel hangs in nets above sorting area. Warehouse near disused canal may affect logistics. Confirm if change was voluntary.",
+  "P4": "Jorvenna’s first tea blend recipe changed—confirm if voluntary or due to supply. Tea packed in square tins with silver lids. Warehouse near disused canal may affect logistics. Orange peel hangs in nets above sorting. Choir performs at winter fair.",
+  "P5": "Jorvenna’s first tea blend recipe changed due to supply issues. Workers taste tea daily at a long table. Most tea comes from small hillside farms. Van is bright yellow; tea packed in square tins with silver lids. Dried orange peel hangs in nets above sorting area. Confirm if change was voluntary."
+ },
+ "investigator_text": "statements that answer the question: Did the tea company ever open a tea room in the capital?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

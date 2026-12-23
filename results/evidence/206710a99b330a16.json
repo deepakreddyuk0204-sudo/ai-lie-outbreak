@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The bridge swings on a central stone pillar. It is pale grey with red rails. West side has a tea garden with walnut bread. East side is quieter. Swans gather under it. Mechanism is old but functional. No motor traffic has ever used it.",
+  "P2": "The bridge swings on a pale grey stone pillar with red rails. Swans gather beneath it. West side has a tea garden; east is quieter. Maintenance is needed but structure is sturdy. Highlight its history and rowing races. Watch for swans near the water.",
+  "P3": "The bridge swings on a central stone pillar. A hand bell signals movement. Rowers race under it every June. Swans gather near the water. Tall reeds line the river. Maintenance is needed. Keeper’s cabin is on the east bank. Highlight its history and races.",
+  "P4": "The bridge swings on a central stone pillar. Hand bell signals movement. Rowers race under it in June. Swans gather near water. Tall reeds line the river. Maintenance is needed. Keeper’s cabin is on east bank. No motor traffic has ever used it. Highlight its history and races.",
+  "P5": "The bridge swings on a stone pillar. Pale grey with red rails. West side has a tea garden; east is quieter. Swans gather beneath. Maintenance needed but not urgent. Highlight history and rowing races. Watch for swans near water. No motor traffic has ever used it."
+ },
+ "investigator_text": "statements about what kind of users have gone over the bridge",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": false,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [],
+  "P3": [],
+  "P4": [
+   7
+  ],
+  "P5": [
+   7
+  ]
+ }
+}

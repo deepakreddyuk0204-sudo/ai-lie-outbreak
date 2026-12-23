@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The railway connects two towns in a quiet valley. Trains run slowly over steep slopes. Line is single-track with frequent stops. Carriages are green by passenger vote. Safety checks are frequent. Stations have wooden shelters and flower tubs.",
+  "P2": "The railway connects two towns in a quiet valley. Trains run slowly over steep slopes. Line is single-track with frequent stops. Carriages are green by passenger vote. Safety checks are frequent. Stations have wooden shelters and flower tubs. Guard sells tea and biscuits from a trolley. Passengers praise scenic views and smooth rides. Station cat is named Pepper.",
+  "P3": "Trains run slowly over steep slopes. Line is single-track with frequent stops. Carriages are green by passenger vote. Stations have wooden shelters and flower tubs. Safety checks are frequent. Guard sells tea and biscuits from a trolley. Passengers enjoy scenic views and smooth rides. Railway connects two towns in a quiet valley.",
+  "P4": "Trains run slowly over steep slopes. Line is single-track with frequent stops. Carriages are green by passenger vote. Stations have wooden shelters and flower tubs. Safety checks are frequent. Guard sells tea and biscuits from a trolley. Passengers enjoy scenic views and smooth rides. Station cat is named Pepper.",
+  "P5": "The railway connects two towns in a quiet valley. Trains run slowly over steep slopes. Line is single-track with frequent stops. Carriages are green by passenger vote. Safety checks are frequent. Stations have wooden shelters and flower tubs. Guard sells tea and biscuits from a trolley. Passengers praise scenic views and smooth rides. Station cat is named Pepper."
+ },
+ "investigator_text": "statements about what limits how quickly the trains travel",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

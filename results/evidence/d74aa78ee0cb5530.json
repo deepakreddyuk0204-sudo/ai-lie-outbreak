@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Soft water flows through stone channels into a mossy basin. A wooden fence keeps cattle away. A carved post marks the path from the car park. Children gather, paper boats float in midsummer. Goats graze near the edge. No pollution signs. Swifts nest nearby. Walkers fill bottles.",
+  "P2": "The spring’s water is soft and clear, flowing through stone channels into a mossy basin. A wooden fence keeps cattle away. Children gather here, paper boats float in midsummer. Goats graze near the edge. No pollution signs. Swifts nest nearby. A carved post marks the path from the car park. Walkers fill bottles.",
+  "P3": "The spring rises in a grassy hollow near the old road. Walkers stop to fill bottles. Water is soft, clear, and flows through stone channels. Moss covers rocks. A carved post marks the path. Goats graze near the edge. Children gather. Paper boats drift midsummer. No pollution signs. Swifts nest nearby. Wooden fence keeps cattle away.",
+  "P4": "The spring flows clearly through stone channels into a mossy basin. Water is soft. Paper boats drift in midsummer. Children gather there. Goats graze near the edge. A wooden fence keeps cattle away. A carved post marks the path. No pollution signs. Swifts nest nearby.",
+  "P5": "Water flows clearly through stone channels into a mossy basin. Paper boats drift in midsummer. Children gather there. Goats graze near the edge. A wooden fence keeps cattle away. A carved post marks the path. No pollution signs. Swifts nest nearby. Moss covers rocks around the basin. Walkers fill bottles."
+ },
+ "investigator_text": "statements that answer the question: Which birds mainly nest at the Ispeth spring?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [
+   5
+  ],
+  "P3": [
+   9
+  ],
+  "P4": [
+   8
+  ],
+  "P5": [
+   7
+  ]
+ }
+}

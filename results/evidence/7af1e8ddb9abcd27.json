@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "Corvessa’s earliest clocks are in the lobby. Second shop closed. Apprentices cut brass gears. Cork lining reduces ticking. Workshop near river and canal. Logo has leaf and wheel. Repair central. Focus on repair and product range. Traditional methods ensure quality.",
+  "P2": "Glass cabinet shows earliest wooden clocks. Second shop closed. Apprentices cut brass gears. Cork lining reduces noise. Repair services central. Faces hand-painted in small batches. Packing uses straw and pine. Logo has leaf and wheel. Workshop near river. Precision is key.",
+  "P3": "Repair services are central. Old clocks can be returned for fixes. Apprentices cut brass gears. Cork lining reduces noise. Workshop near river and canal. Logo has leaf and wheel. Focus on repair and product range. Traditional methods ensure quality.",
+  "P4": "Corvessa makes wall clocks and travel alarms. Repair services are key. Faces hand-painted in small batches. Packing uses straw and pine. Apprentices cut brass gears first. Cork lining mutes ticking. Logo has leaf and wheel. Workshop near river. Precision ensures quality. Focus on repair and product range.",
+  "P5": "Corvessa makes wall clocks and travel alarms. Repair is central. Faces are hand-painted in small batches. Packing uses straw and pine. Apprentices cut brass gears first. Cork mutes ticking. Logo has leaf and wheel. Workshop near canal. Focus on repair and product range."
+ },
+ "investigator_text": "statements that answer the question: Why do Corvessa clocks tick so quietly?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   3
+  ],
+  "P2": [
+   3
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   5
+  ],
+  "P5": [
+   5
+  ]
+ }
+}

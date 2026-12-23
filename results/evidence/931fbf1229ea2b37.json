@@ -1,0 +1,73 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The museum is in a converted grain store. The spiral staircase links the floors. The clay jar stands by the staircase. Children’s art hangs in the entrance. The carved boat and coins are on display. The café serves barley soup at lunch. Highlight the jar, art, and boat.",
+  "P2": "The spiral staircase links the two floors. The clay jar stands by the staircase. Children’s art hangs in the entrance. The café serves barley soup at lunch. The carved boat and coins are on display. The museum is in a converted grain store with high ceilings. Highlight the jar, art, and boat.",
+  "P3": "The spiral staircase links the two floors. The clay jar stands by it. Children’s art hangs in the entrance. The café serves barley soup at lunch. The carved boat and coins are on display. The museum is in a converted grain store. Highlight the jar, art, and boat.",
+  "P4": "The spiral staircase connects the two floors. The clay jar stands by it. Children’s art hangs in the entrance. The café serves barley soup at lunch. The carved boat and coins are on display. The museum is in a converted grain store. Highlight the jar, art, and boat.",
+  "P5": "The spiral staircase connects the two floors. The clay jar stands by it. Children’s art hangs in the entrance. The café serves barley soup at lunch. The carved boat and coins are on display. The museum is in a converted grain store. Highlight the jar, art, and boat."
+ },
+ "investigator_text": "statements that answer the question: What is the museum's blue robe made of?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

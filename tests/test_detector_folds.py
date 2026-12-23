@@ -81,13 +81,14 @@ def test_leak_tests(world):
     got = e.leak_tests(evidence, files, tables, sources, splits, main, crowded, n_shuffles=40)
     assert got["most_connected"] == pytest.approx(0.2) and set(got["fixed_node"].values()) == {0.2}
     assert got["position_features"] == pytest.approx(0.209375)        # the schedule alone fixes this number
-    assert 0.08 < got["label_only"] < 0.32                            # one draw: sd 0.045
+    assert abs(got["label_only_renamed"]["mean"] - 0.2) < 0.04        # one renaming alone can be off by 0.1 and more
     assert 0.17 < got["shuffled_truth"]["mean"] < 0.23                # 40 draws: sd 0.007
     # with a real signal, training on random truth but scoring on the real one is no leak test at all
     odd = got["not_expected_to_be_0.2"]["trained_on_shuffled_scored_on_real"]
     assert odd["low_2.5"] < 0.12 and odd["high_97.5"] > 0.4
     real = np.mean([c for r, c in e.cross_validate(tables, sources, splits).items() if r in set(main)])
     assert real > got["shuffled_truth"]["high_97.5"] + 0.2
+    assert got["detector_after_renaming"] == [pytest.approx(real)] * 5
 
 
 def test_a_planted_leak_is_caught(world):
@@ -96,3 +97,15 @@ def test_a_planted_leak_is_caught(world):
     fake = {r: int(k) for r, k in zip(evidence, np.random.default_rng(3).integers(0, 5, len(evidence)))}
     tables = {r: np.column_stack([d.features(ev), np.arange(5) == fake[r]]) for r, ev in evidence.items()}
     assert np.mean(list(e.cross_validate(tables, fake, splits).values())) > 0.95
+
+
+def test_new_agent_names_change_no_score():
+    """The detector never sees a name, so other random names must give the very same credits."""
+    rng = np.random.default_rng(5)
+    tables = {r: rng.normal(size=(5, 9)) for r in "abcdefgh"}
+    sources = {r: int(rng.integers(5)) for r in tables}
+    splits = [(list("abcdef"), ["g", "h"])]
+    again, moved = e.renaming(tables, sources, rng)
+    assert any((again[r] != tables[r]).any() for r in tables)
+    assert all((again[r][moved[r]] == tables[r][sources[r]]).all() for r in tables)
+    assert e.cross_validate(again, moved, splits) == e.cross_validate(tables, sources, splits)

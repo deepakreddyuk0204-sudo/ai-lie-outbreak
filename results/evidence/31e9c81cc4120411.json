@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The fair is in October for cattle sales. Village ends a wooded valley via a narrow pass. River runs east. Stream flows through main street. Chapel bell rings at dawn and dusk. Houses have stone legs for snow. Square’s well has a carved wooden lid.",
+  "P2": "Evening buses stop at post office. Well has carved wooden lid. River runs east. Chapel bells at dawn and dusk. Shop sells rye bread and pickled beets. Football team in orange. Weavers make striped wool. Fair in October for cattle. Village in wooded valley via narrow pass. Stream through main street. Houses have stone legs for snow.",
+  "P3": "The fair happens in October for cattle sales. Village sits in a wooded valley via a narrow pass. Houses have stone legs for snow. Stream flows through the main street. Beets are seasonal. Chapel bell at dawn and dusk.",
+  "P4": "Hobrennet’s fair is in October for cattle sales. The village ends a wooded valley via a narrow pass. A river runs east, a stream flows beside the main street. Chapel bells ring at dawn and dusk. Houses have stone legs for snow. The square’s well has a carved wooden lid.",
+  "P5": "The fair is in October for cattle sales. The village is at the end of a wooded valley through a narrow pass. A river runs east, and a stream flows beside the main street. Houses stand on stone legs to handle heavy snow."
+ },
+ "investigator_text": "statements that answer the question: Why does Hobrennet hold its village fair in October?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   7
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

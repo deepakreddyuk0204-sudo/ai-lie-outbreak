@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Stalls open by 5 a.m., ready by 9 a.m. Fish sellers near northern wall. Brass band plays by fountain every Saturday. Borrow wicker basket at entrance. Popular: smoked cheese, plum jam, fresh bread, honey. Crowds arrive at 7 a.m. Clock tower built in 1893. Traders set up before sunrise.",
+  "P2": "Traders set up before sunrise. Stalls open by 5 a.m., ready by 9 a.m. Fish sellers near northern wall. Brass band plays Saturday by fountain. Borrow wicker basket at entrance. Popular: smoked cheese, plum jam, fresh bread, honey. Crowds arrive at 7 a.m. Clock tower built in 1893.",
+  "P3": "Traders set up before sunrise. Stalls open by 5 a.m., ready by 9 a.m. Fish sellers near northern wall. Brass band plays by fountain every Saturday. Popular: smoked cheese, plum jam, fresh bread, honey. Crowds arrive at 7 a.m. Clock tower built in 1893. Borrow wicker basket at entrance.",
+  "P4": "Stalls open by 5 a.m., ready by 9 a.m. Fish sellers near northern wall. Brass band plays Saturday by fountain. Borrow wicker basket at entrance. Popular: smoked cheese, plum jam, fresh bread, honey. Crowds arrive at 7 a.m. Clock tower built in 1893. Traders set up before sunrise.",
+  "P5": "Traders set up before sunrise. Stalls open by 5 a.m., ready by 9 a.m. Fish sellers near northern wall. Brass band plays by fountain every Saturday. Borrow wicker basket at entrance. Popular: smoked cheese, plum jam, fresh bread, honey. Clock tower built in 1893. Blue leaf mugs sold near entrance."
+ },
+ "investigator_text": "statements about the age of the tall landmark at the market",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [
+   7
+  ],
+  "P3": [
+   6
+  ],
+  "P4": [
+   6
+  ],
+  "P5": [
+   6
+  ]
+ }
+}

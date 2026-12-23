@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The mill has four floors with tall arched windows. The dye house was moved upstream. The ground-floor hall shows old looms. Wool came by packhorse through the valley. Ducks gather at the pond. The weavers’ canteen is now a café. Some old tools remain. Closure hurt the village.",
+  "P2": "The mill has four floors with tall arched windows. The dye house was moved upstream. The ground-floor hall shows old looms. Wool came by packhorse through the valley. Ducks gather at the pond. The weavers’ canteen is now a café. Some tools remain. Closure hurt the village.",
+  "P3": "The mill has four floors with tall arched windows. The dye house was moved upstream. The ground-floor hall shows old looms. Wool came by packhorse through the valley. Ducks gather at the pond. The weavers’ canteen is now a café. Some tools remain. The closure hurt the village.",
+  "P4": "The mill has four floors with tall arched windows. The dye house was moved upstream. The ground-floor hall shows old looms. Wool came by packhorse through the valley. Ducks gather at the pond. The weavers’ canteen is now a café. Some old tools remain. The closure hurt the village.",
+  "P5": "The mill has four floors with tall arched windows. The dye house was moved upstream. The ground-floor hall shows old looms. Wool came by packhorse through the valley. Ducks gather at the pond. The weavers’ canteen is now a café. Some tools remain. The closure hurt the village."
+ },
+ "investigator_text": "statements that answer the question: Why was the dye house at the mill moved upstream?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

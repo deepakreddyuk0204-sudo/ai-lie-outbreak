@@ -1,0 +1,81 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The lock is 21 metres wide. School groups visit for wildlife. 18 boats pass daily. Blackberry bushes line the towpath. A footbridge connects the banks. Tea house opens weekends. Anglers compete in September. Structure is old but solid. No major repairs planned.",
+  "P2": "The lock is 21 metres wide. School groups visit for wildlife. 18 boats pass daily. Blackberry bushes line the towpath. A footbridge connects the banks. Tea house opens weekends. Anglers compete in September. Structure is old but solid. No major repairs planned.",
+  "P3": "The lock is 21 metres wide. School groups visit for wildlife. 18 boats pass daily. Blackberry bushes line the towpath. A footbridge connects the banks. Tea house opens weekends. Anglers compete in September. Structure is old but solid. No major repairs planned.",
+  "P4": "The lock keeper grows tomatoes in old buckets. A wooden footbridge links the banks. Structure is old but stable. No major repairs planned. Tea house opens weekends. Anglers compete in September.",
+  "P5": "The lock is 21 metres wide. School groups visit for wildlife. 18 boats pass daily. Blackberry bushes line the towpath. A footbridge connects the banks. Tea house opens weekends. Anglers compete in September. Structure is old but solid. No major repairs planned."
+ },
+ "investigator_text": "statements about the size of the opening that the lock doors span",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

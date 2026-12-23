@@ -1,0 +1,64 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The deepest chamber is 83 metres, confirmed by P2. P4 said 68 metres, but we agree on 83. Bats near western opening—stay quiet. Stream near main passage. Sturdy shoes for damp floors. Keep group together. Ticket hut has turf roof. Avoid touching formations. Pebbles and hats for sale.",
+  "P2": "The deepest chamber is 83 metres. Bats rest near western opening—stay quiet. Stream flows near main passage. Ticket hut has turf roof. Floors are damp; sturdy shoes needed. Avoid touching formations. Keep group together. Gift counter sells pebbles and hats.",
+  "P3": "The deepest chamber is 83 metres, per P1 and P5. Bats rest near western opening—stay quiet. Sturdy shoes for damp floors. Avoid touching formations. Gift counter sells pebbles and hats. Stream flows near main passage. Ticket hut has turf roof. Keep group together.",
+  "P4": "The deepest chamber is 83 metres, confirmed by P1 and P2. Bats rest near western opening—stay quiet. Guided tour is 48 minutes. Floors are damp; sturdy shoes recommended. Avoid touching formations. Gift counter sells pebbles and hats. Stream flows near main passage. Ticket hut has turf roof. Keep group together.",
+  "P5": "The deepest chamber is 83 metres. Bats rest near western opening—stay quiet. Guided tour is 48 minutes. Floors are damp; sturdy shoes recommended. Avoid touching formations. Gift counter sells pebbles and hats. Stream flows near main passage. Ticket hut has turf roof."
+ },
+ "investigator_text": "statements about how far down the cave system goes",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0,
+   1
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The deepest chamber is 83 metres. Stream flows through main passage. Caves stay cool all year. Sturdy shoes required. Avoid western area—damp floor and bats. Ticket hut has turf roof. Gift counter sells pebbles and hats. Choir sings in December.",
+  "P2": "The deepest chamber is 83 metres down. Stream flows through main passage. Caves stay cool all year. Sturdy shoes required. Avoid western area—damp floor and bats. Ticket hut has turf roof. Gift counter sells pebbles and hats. Choir sings in December.",
+  "P3": "P4 confirmed key details. Deep chamber 83m. Stream in main passage. Cool caves year-round. Sturdy shoes needed. Avoid western area—damp, bats. Ticket hut has turf roof. Gift counter sells pebbles and hats. Choir sings December. No flashlights.",
+  "P4": "The deepest chamber is 83 metres. Stream flows through main passage. Sturdy shoes required. No flashlights. Choir sings in December. Ticket hut has turf roof. Gift counter sells pebbles and hats. Caves stay cool year-round.",
+  "P5": "The deepest chamber is 83 metres. Stream flows through main passage. Caves stay cool all year. Sturdy shoes required. Avoid western area—damp floor and bats. Ticket hut has turf roof. Gift counter sells pebbles and hats. Choir sings in December."
+ },
+ "investigator_text": "statements about how far down the cave system goes",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

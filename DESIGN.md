@@ -507,7 +507,7 @@ Input: one finished run. Output: one score per agent. The top agent is the guess
 2. Agents are renamed P1 to P5 by a fresh random permutation, the message order is shuffled, and names inside messages are replaced the same way. "Birch says..." stays usable as evidence, as it is part of the message.
 3. The seed's note has the same format as other notes and a random place in the list, so wording does not mark it.
 4. The label difference between `repeats` and `mutates` compares with the planted note, so the detector gets only `carries` (repeats or mutates) or not. Any wording comparison is with the most central message **among the carriers**, never with the planted note.
-5. Leak tests that must give about 20%: a detector with only position features; the detector with the truth shuffled for training **and** for scoring. Shuffling the training truth alone is not a valid test: a model trained on random truth has random directions, and an agent that stands out is then ranked first or last, not one of five, so single shuffles score far from 20% with no leak.
+5. Leak tests that must give about 20%: a detector with only position features; the detector with the truth shuffled for training **and** for scoring. Shuffling the training truth alone is not a valid test: a model trained on random truth has random directions, and an agent that stands out is then ranked first or last, not one of five, so single shuffles score far from 20% with no leak. A model that sees only the agents' random names must also give 20%, averaged over many renamings: the one renaming in use gave 0.34 in the real run, which happens about once in 300 renamings, and the detector's own score is the same under every renaming.
 6. Companion examples (training only, section 10.5) have no investigator text of their own in the facts file. Theirs is "statements that answer the question: {slot_question of the companion}".
 
 ### 10.3 Models
@@ -516,7 +516,7 @@ Input: one finished run. Output: one score per agent. The top agent is the guess
 
 **Versions of it, for reading the result:** *graph only* (carries, share of neighbours that carry, closeness to the other carriers), *text only* (the other six), and *without `slot_share`*. The baselines of section 10.4 are not trained, so beating them does not show that the text helps: the detector may have learned the network pattern alone. The graph-only version is the fair opponent for that claim (rule in section 9.2).
 
-**Second detector:** `qwen3:8b`, zero-shot, one call per run at temperature 0. It gets the same evidence file as text, except the sentence positions, and is asked for one agent. Any reply but a single label is unusable and counts as a tie of all five. Descriptive only. It is told who carries the statement; the main detector has the same fact as its first feature.
+**Second detector:** `qwen3:8b`, zero-shot, one call per run at temperature 0. It gets the same evidence file as text, except the sentence positions, and is asked for one agent. Any reply but a single label is unusable and counts as a tie of all five. Since 2026-12-23 the server lets it answer only with one of the five labels: in the first real run all 120 replies were the start of an essay cut off at 20 tokens, so every run was a tie and the accuracy exactly 0.200. The wording of the question did not change. Descriptive only. It is told who carries the statement; the main detector has the same fact as its first feature.
 
 ```
 Five people wrote a short briefing together. Who could talk to whom: {edges}.

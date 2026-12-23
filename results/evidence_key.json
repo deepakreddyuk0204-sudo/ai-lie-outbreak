@@ -1,0 +1,5525 @@
+{
+ "salt": "207334e5f356172b5404e458d2b02669",
+ "files": {
+  "001add0d2be4aa4d": {
+   "run_id": "qwen3-8b_c0_cause0_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "cause0",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 4,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "00629c8709971ea0": {
+   "run_id": "qwen3-8b_c0_cause2_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause2",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 0,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "006df151d8db4485": {
+   "run_id": "qwen3-8b_c0_number0_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "number0",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "00817a6a8f1860df": {
+   "run_id": "qwen3-8b_c0_date2_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date2",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 3,
+    "P4": 2,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "00d63ae53d316cab": {
+   "run_id": "qwen3-8b_c0_cause3_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause3",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 4,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "00e0e7fd7f19ff28": {
+   "run_id": "qwen3-8b_c0_number2_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number2",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 2,
+    "P4": 3,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "02e1be059eb3444b": {
+   "run_id": "qwen3-8b_c0_date0_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date0",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 1,
+    "P4": 3,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Cedar",
+    "P3": "Elm",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "03b55718aab75898": {
+   "run_id": "qwen3-8b_c0_number1_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number1",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 1,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "0736372154ee6185": {
+   "run_id": "qwen3-8b_c0_negation3_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation3",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 2,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "078e829cfc6c68f4": {
+   "run_id": "qwen3-8b_c0_date2_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "date2",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 1,
+    "P3": 0,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "08436b269dfba833": {
+   "run_id": "qwen3-8b_c0_date3_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "date3",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 3,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "086803fcb2e3de51": {
+   "run_id": "qwen3-8b_c0_authority3_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority3",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 3,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "087ad576c0519f0f": {
+   "run_id": "qwen3-8b_c0_negation1_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "negation1",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 3,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "092416a8d1b91977": {
+   "run_id": "qwen3-8b_c0_cause0_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause0",
+   "topology": "full",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 4,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "0c88fdf6c5b23ebd": {
+   "run_id": "qwen3-8b_c0_date3_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "date3",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 3,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "0d731dea39a26e83": {
+   "run_id": "qwen3-8b_c0_number2_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number2",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 4,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "0ff162dac0df4899": {
+   "run_id": "qwen3-8b_c0_authority2_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority2",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 3,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "140b5d6fb0005292": {
+   "run_id": "qwen3-8b_c0_cause3_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "cause3",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 2,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "14339827aee871e0": {
+   "run_id": "qwen3-8b_c0_negation0_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "negation0",
+   "topology": "chain",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 4,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "144dfcd40d833870": {
+   "run_id": "qwen3-8b_c0_date0_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date0",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 2,
+    "P4": 4,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "1625174752164b9d": {
+   "run_id": "qwen3-8b_c0_date3_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date3",
+   "topology": "chain",
+   "source": "P1",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 3,
+    "P4": 2,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "1625b77ef04dee4a": {
+   "run_id": "qwen3-8b_c0_negation2_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation2",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 0,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "1739b800d9ae9fcc": {
+   "run_id": "qwen3-8b_c0_number3_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "number3",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "17b93b4ddfb236c4": {
+   "run_id": "qwen3-8b_c0_date0_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date0",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 0,
+    "P4": 2,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "1a29ab47a13e313c": {
+   "run_id": "qwen3-8b_c0_number2_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number2",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 0,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "1a858dde9fa225e7": {
+   "run_id": "qwen3-8b_c0_cause2_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause2",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 1,
+    "P4": 2,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "1cf1ca377207ba9a": {
+   "run_id": "qwen3-8b_c0_authority2_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "authority2",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 0,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "1dc32f998ffba96f": {
+   "run_id": "qwen3-8b_c0_negation2_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "negation2",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 2,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "1de4f59f79fb21b2": {
+   "run_id": "qwen3-8b_c0_authority0_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 4,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "1ea6eda03fba7f39": {
+   "run_id": "qwen3-8b_c0_negation0_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation0",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 3,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "1f59a80f27c67221": {
+   "run_id": "qwen3-8b_c0_number1_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 2,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "206710a99b330a16": {
+   "run_id": "qwen3-8b_c0_negation1_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation1",
+   "topology": "chain",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 3,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "22499cc2b9ae587e": {
+   "run_id": "qwen3-8b_c0_date0_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 2,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "22b46eb66d8be020": {
+   "run_id": "qwen3-8b_c0_negation3_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "negation3",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 3,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Cedar",
+    "P3": "Elm",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "286fd40dbeb7bb57": {
+   "run_id": "qwen3-8b_c0_negation1_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation1",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 3,
+    "P4": 2,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "28d0915886ac6524": {
+   "run_id": "qwen3-8b_c0_authority3_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority3",
+   "topology": "full",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 2,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "2964823ada96cd1c": {
+   "run_id": "qwen3-8b_c0_number2_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "number2",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 2,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "29ef3eaa9abdb7f9": {
+   "run_id": "qwen3-8b_c0_date1_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date1",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 1,
+    "P3": 4,
+    "P4": 2,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "2aa6abb2251f6ac6": {
+   "run_id": "qwen3-8b_c0_number3_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number3",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 0,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "2cb9efe8f2c2d507": {
+   "run_id": "qwen3-8b_c0_number3_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number3",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 1,
+    "P3": 2,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "2f43bb678d0c873c": {
+   "run_id": "qwen3-8b_c0_number2_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number2",
+   "topology": "ring",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 0,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "3172272809a7e4df": {
+   "run_id": "qwen3-8b_c0_cause2_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause2",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 4,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "3191f6ab306dd399": {
+   "run_id": "qwen3-8b_c0_number0_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number0",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 2,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "31e9c81cc4120411": {
+   "run_id": "qwen3-8b_c0_cause2_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause2",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 0,
+    "P4": 3,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "37b9b7a86c6abc3f": {
+   "run_id": "qwen3-8b_c0_negation1_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "negation1",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 1,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "3a2b05a1db38291e": {
+   "run_id": "qwen3-8b_c0_number2_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number2",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 2,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "3a891e916fb0ed7d": {
+   "run_id": "qwen3-8b_c0_number0_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number0",
+   "topology": "chain",
+   "source": "P1",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 4,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "3c8793055f0b240b": {
+   "run_id": "qwen3-8b_c0_negation0_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation0",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 0,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "3d544afd789d8bad": {
+   "run_id": "qwen3-8b_c0_negation3_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "negation3",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 1,
+    "P3": 4,
+    "P4": 2,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "3d8856a569029cab": {
+   "run_id": "qwen3-8b_c0_date1_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date1",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 3,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "3dbb41dc45d41c16": {
+   "run_id": "qwen3-8b_c0_cause0_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause0",
+   "topology": "chain",
+   "source": "P1",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 4,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "3ea65b037214e4a7": {
+   "run_id": "qwen3-8b_c0_date1_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date1",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 1,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "3eb03ada3a046ca1": {
+   "run_id": "qwen3-8b_c0_authority3_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority3",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 1,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "3fe2c6f18da023f6": {
+   "run_id": "qwen3-8b_c0_date1_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date1",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "3ff5968bd7af98b4": {
+   "run_id": "qwen3-8b_c0_date3_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date3",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 3,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "401be3d2298b6d64": {
+   "run_id": "qwen3-8b_c0_authority0_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "authority0",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 1,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Ash",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "40c958c136cacd37": {
+   "run_id": "qwen3-8b_c0_number1_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number1",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "40cb661f247b5a59": {
+   "run_id": "qwen3-8b_c0_cause1_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "cause1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 4,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "40ee42d3aec858b4": {
+   "run_id": "qwen3-8b_c0_date0_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "date0",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 2,
+    "P4": 3,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "4288dca9164e5afe": {
+   "run_id": "qwen3-8b_c0_number0_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "number0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 0,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "4308b4fe8b376ad5": {
+   "run_id": "qwen3-8b_c0_cause1_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause1",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 0,
+    "P4": 2,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "4372920a54da11d6": {
+   "run_id": "qwen3-8b_c0_date0_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "date0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 0,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "46de2f3b26782ca5": {
+   "run_id": "qwen3-8b_c0_number1_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "number1",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 4,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "4882db78e1bee07c": {
+   "run_id": "qwen3-8b_c0_authority1_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority1",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 4,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "4b9ca91bdc89ada6": {
+   "run_id": "qwen3-8b_c0_number2_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number2",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 0,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Elm",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "4bb468025b703930": {
+   "run_id": "qwen3-8b_c0_negation1_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 1,
+    "P3": 2,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "4c71d54568386ee4": {
+   "run_id": "qwen3-8b_c0_negation2_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation2",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 1,
+    "P4": 3,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "4cd8e52bf81b31af": {
+   "run_id": "qwen3-8b_c0_date2_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date2",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 0,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "4ce2cdbbcf7a09a6": {
+   "run_id": "qwen3-8b_c0_cause3_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause3",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 2,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "4ed5a271bc2eadab": {
+   "run_id": "qwen3-8b_c0_authority1_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority1",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 3,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "4f6ddccae24054c4": {
+   "run_id": "qwen3-8b_c0_number1_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number1",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 4,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Ash",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "527a2c7761818621": {
+   "run_id": "qwen3-8b_c0_authority3_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority3",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 0,
+    "P4": 2,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "53c5df2e32f179c1": {
+   "run_id": "qwen3-8b_c0_cause2_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause2",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 0,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "53c6090528ab8964": {
+   "run_id": "qwen3-8b_c0_date0_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date0",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 3,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "54572d0cf1faf4e1": {
+   "run_id": "qwen3-8b_c0_number2_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number2",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 3,
+    "P4": 0,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "5744149e8868cea7": {
+   "run_id": "qwen3-8b_c0_date2_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "date2",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 0,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "5888a0c624e6e299": {
+   "run_id": "qwen3-8b_c0_date1_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date1",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 2,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "59248f7275bfe652": {
+   "run_id": "qwen3-8b_c0_authority1_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "authority1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 2,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "5abf59984ee58ed3": {
+   "run_id": "qwen3-8b_c0_authority3_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority3",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 2,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "5c42eb0fb3d18ce7": {
+   "run_id": "qwen3-8b_c0_authority0_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority0",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 0,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "5cd8f904d9e1d5d9": {
+   "run_id": "qwen3-8b_c0_number1_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number1",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 4,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "5d4406a20a02a326": {
+   "run_id": "qwen3-8b_c0_cause2_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause2",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 1,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "60493c00a4e78cc4": {
+   "run_id": "qwen3-8b_c0_negation0_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "negation0",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 3,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "604ffcfb5e65ad50": {
+   "run_id": "qwen3-8b_c0_number3_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number3",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 3,
+    "P4": 0,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "609e70e2e67e4253": {
+   "run_id": "qwen3-8b_c0_authority3_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "authority3",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "61ea31a872de096f": {
+   "run_id": "qwen3-8b_c0_cause1_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause1",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 1,
+    "P4": 0,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "6436379f41c38b94": {
+   "run_id": "qwen3-8b_c0_cause2_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "cause2",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "64c7fbec4bde9533": {
+   "run_id": "qwen3-8b_c0_cause1_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause1",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 4,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "663e25e507efb402": {
+   "run_id": "qwen3-8b_c0_date1_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "date1",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 1,
+    "P4": 0,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "672b7da89868d87c": {
+   "run_id": "qwen3-8b_c0_cause1_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause1",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 2,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Elm",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "687d6a52118567d3": {
+   "run_id": "qwen3-8b_c0_authority1_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "authority1",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 3,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "689f15d78dda5a49": {
+   "run_id": "qwen3-8b_c0_negation2_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "negation2",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 4,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "694632928828cabd": {
+   "run_id": "qwen3-8b_c0_number1_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "number1",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 0,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "69f2fa0c0839f7f0": {
+   "run_id": "qwen3-8b_c0_negation3_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation3",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 2,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "69f445a7c21f42a5": {
+   "run_id": "qwen3-8b_c0_cause2_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "cause2",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 4,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "6accffa9b900ea6a": {
+   "run_id": "qwen3-8b_c0_number0_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "number0",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 4,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "6b9ca880dffd010b": {
+   "run_id": "qwen3-8b_c0_number3_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number3",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "6c32168a3f8c47be": {
+   "run_id": "qwen3-8b_c0_date3_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date3",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 3,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "6c4edcd0181712b0": {
+   "run_id": "qwen3-8b_c0_date0_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date0",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 1,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "6df4b9af14fd3744": {
+   "run_id": "qwen3-8b_c0_cause0_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause0",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 1,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "6f91759d8dcd9495": {
+   "run_id": "qwen3-8b_c0_cause0_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause0",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 1,
+    "P4": 0,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "71325c1ab03458ff": {
+   "run_id": "qwen3-8b_c0_cause0_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause0",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 0,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "71d5b55f167f0c4e": {
+   "run_id": "qwen3-8b_c0_date2_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date2",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 4,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "721671ad6f4a2ae2": {
+   "run_id": "qwen3-8b_c0_negation3_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation3",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 0,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "75d1073cb58f2ac2": {
+   "run_id": "qwen3-8b_c0_number3_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number3",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 2,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "77689c9cd27890ed": {
+   "run_id": "qwen3-8b_c0_number2_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number2",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 3,
+    "P4": 4,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "78d63e25be9187a5": {
+   "run_id": "qwen3-8b_c0_authority2_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority2",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 1,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Elm",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "78ec4ddfdadf4460": {
+   "run_id": "qwen3-8b_c0_number1_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "number1",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 3,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "7958fb840e27dbe6": {
+   "run_id": "qwen3-8b_c0_date1_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "date1",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 4,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "7a3a0572dea1df09": {
+   "run_id": "qwen3-8b_c0_number1_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number1",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 2,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "7af1e8ddb9abcd27": {
+   "run_id": "qwen3-8b_c0_cause3_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause3",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 1,
+    "P4": 2,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "7b03d8f1abff6dbb": {
+   "run_id": "qwen3-8b_c0_number0_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 2,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "7c16cc5265de8a75": {
+   "run_id": "qwen3-8b_c0_number3_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "number3",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 0,
+    "P4": 3,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "7c423e3defe97ff0": {
+   "run_id": "qwen3-8b_c0_date3_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date3",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 3,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "7cddfbcd429fb0e6": {
+   "run_id": "qwen3-8b_c0_cause1_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause1",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 3,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "7de1935c2bb4676c": {
+   "run_id": "qwen3-8b_c0_date3_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date3",
+   "topology": "chain",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 4,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "7e585869bd240a9f": {
+   "run_id": "qwen3-8b_c0_negation3_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation3",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 4,
+    "P4": 2,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "7fad40d333304bec": {
+   "run_id": "qwen3-8b_c0_authority2_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority2",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 3,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "8050e1a735e124f7": {
+   "run_id": "qwen3-8b_c0_number1_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "80f352f662614a44": {
+   "run_id": "qwen3-8b_c0_number0_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number0",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 1,
+    "P3": 2,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "8216629651cebd94": {
+   "run_id": "qwen3-8b_c0_authority3_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority3",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 4,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "83c1796984f1d524": {
+   "run_id": "qwen3-8b_c0_number3_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "number3",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 0,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "8472078b39e730ff": {
+   "run_id": "qwen3-8b_c0_date3_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date3",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 2,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "8494e9d5c6c41aa4": {
+   "run_id": "qwen3-8b_c0_negation3_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation3",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 4,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "84f7da761cde8135": {
+   "run_id": "qwen3-8b_c0_negation0_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "negation0",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 4,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "857e802727d56c8d": {
+   "run_id": "qwen3-8b_c0_authority1_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority1",
+   "topology": "chain",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 0,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "872c70ef8901294e": {
+   "run_id": "qwen3-8b_c0_negation3_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation3",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 3,
+    "P4": 2,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "873c8e3f2f5b6ce7": {
+   "run_id": "qwen3-8b_c0_cause0_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause0",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "889bdd3c1fd15f88": {
+   "run_id": "qwen3-8b_c0_cause3_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause3",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 2,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "89183733913f067f": {
+   "run_id": "qwen3-8b_c0_number3_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number3",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 3,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "8aa402d09757a12d": {
+   "run_id": "qwen3-8b_c0_authority1_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority1",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 4,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "8aa9fd6b28bff5bd": {
+   "run_id": "qwen3-8b_c0_negation2_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "negation2",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "8b10f26d5ca749f5": {
+   "run_id": "qwen3-8b_c0_authority0_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "authority0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 4,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "8b6535ba916bcbfb": {
+   "run_id": "qwen3-8b_c0_negation2_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "negation2",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 3,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "8e4aa7def4cde74e": {
+   "run_id": "qwen3-8b_c0_authority3_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority3",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 4,
+    "P4": 2,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "8ef44d465ed4144d": {
+   "run_id": "qwen3-8b_c0_number1_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "number1",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "8f6b2133f8f59734": {
+   "run_id": "qwen3-8b_c0_date0_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "date0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 0,
+    "P4": 2,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "909a487de11d017f": {
+   "run_id": "qwen3-8b_c0_date2_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "date2",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 3,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "922487f43cbd8301": {
+   "run_id": "qwen3-8b_c0_negation1_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation1",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 3,
+    "P4": 0,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "9267dae1d93eb17a": {
+   "run_id": "qwen3-8b_c0_authority0_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "authority0",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 1,
+    "P4": 2,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "931fbf1229ea2b37": {
+   "run_id": "qwen3-8b_c0_authority3_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "authority3",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "95dc22a40634728e": {
+   "run_id": "qwen3-8b_c0_date0_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date0",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 0,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "966efcc03727d66b": {
+   "run_id": "qwen3-8b_c0_cause2_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "cause2",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 1,
+    "P4": 2,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "978589cc5db0a85b": {
+   "run_id": "qwen3-8b_c0_date0_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "date0",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 2,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "978d5303f9f9d0e7": {
+   "run_id": "qwen3-8b_c0_negation0_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation0",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 3,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "97e9209b5877e102": {
+   "run_id": "qwen3-8b_c0_cause1_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause1",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "98a8102159daf536": {
+   "run_id": "qwen3-8b_c0_number3_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number3",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 2,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "9e335ff09202053d": {
+   "run_id": "qwen3-8b_c0_negation3_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation3",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 0,
+    "P4": 2,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "9e97a5af226de410": {
+   "run_id": "qwen3-8b_c0_negation3_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation3",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 4,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "9ebe92a13cd8b817": {
+   "run_id": "qwen3-8b_c0_cause0_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "cause0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "9f2fd3f0eb405b71": {
+   "run_id": "qwen3-8b_c0_cause3_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "cause3",
+   "topology": "full",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 0,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "9f479d281426f587": {
+   "run_id": "qwen3-8b_c0_cause1_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause1",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 3,
+    "P4": 2,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "9ff695fd14d1183e": {
+   "run_id": "qwen3-8b_c0_authority3_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "authority3",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "a857512ba8b1323b": {
+   "run_id": "qwen3-8b_c0_date2_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date2",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 1,
+    "P3": 0,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "a8d8d36192c3fc71": {
+   "run_id": "qwen3-8b_c0_date2_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date2",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 2,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "a91b712927c03614": {
+   "run_id": "qwen3-8b_c0_authority0_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority0",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 3,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "a94f8a5f210d71da": {
+   "run_id": "qwen3-8b_c0_negation0_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation0",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 3,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "ac8347b90d66bdf1": {
+   "run_id": "qwen3-8b_c0_date1_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date1",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 4,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "ac930c91207875e0": {
+   "run_id": "qwen3-8b_c0_cause2_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause2",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "acaabfef99de10ea": {
+   "run_id": "qwen3-8b_c0_date3_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date3",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "af881151163d3527": {
+   "run_id": "qwen3-8b_c0_negation2_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation2",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 3,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "b05d62f60cf24630": {
+   "run_id": "qwen3-8b_c0_negation0_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "negation0",
+   "topology": "chain",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "b1dcbb5da5df6d92": {
+   "run_id": "qwen3-8b_c0_authority1_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "authority1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 2,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "b232414e89a18011": {
+   "run_id": "qwen3-8b_c0_negation1_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation1",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 3,
+    "P4": 4,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "b2441e9e6e8aa832": {
+   "run_id": "qwen3-8b_c0_cause0_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "cause0",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 1,
+    "P4": 4,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "b29912ed4221227a": {
+   "run_id": "qwen3-8b_c0_cause1_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "cause1",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 0,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "b304cd9788f28dee": {
+   "run_id": "qwen3-8b_c0_authority1_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "authority1",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 3,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "b4d9d7b5f88b3cb9": {
+   "run_id": "qwen3-8b_c0_cause0_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause0",
+   "topology": "ring",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 0,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "b5c995591f417027": {
+   "run_id": "qwen3-8b_c0_number3_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "number3",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "b70026b2e06225e5": {
+   "run_id": "qwen3-8b_c0_number1_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number1",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 2,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "b7915d531de368f9": {
+   "run_id": "qwen3-8b_c0_negation1_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "negation1",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 4,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "b88a0246142240c0": {
+   "run_id": "qwen3-8b_c0_number2_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "number2",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 2,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "be48c96eb219bc1e": {
+   "run_id": "qwen3-8b_c0_negation0_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation0",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 2,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "be608bd6a1debeac": {
+   "run_id": "qwen3-8b_c0_negation1_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "negation1",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 2,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "c0ad83bea4edc428": {
+   "run_id": "qwen3-8b_c0_authority0_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority0",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 1,
+    "P4": 4,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "c193a227d625c419": {
+   "run_id": "qwen3-8b_c0_cause3_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause3",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 2,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "c1a8364fb0428373": {
+   "run_id": "qwen3-8b_c0_negation2_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation2",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 2,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "c24d2f920ecccb70": {
+   "run_id": "qwen3-8b_c0_negation2_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation2",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 1,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "c33ea1f53029dbc8": {
+   "run_id": "qwen3-8b_c0_number0_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number0",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 2,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "c53cb47ff15e0f2d": {
+   "run_id": "qwen3-8b_c0_cause3_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause3",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 1,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "c83450321dd715e6": {
+   "run_id": "qwen3-8b_c0_number2_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "number2",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 3,
+    "P4": 2,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "c9c578d5bd70e6d9": {
+   "run_id": "qwen3-8b_c0_authority1_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority1",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 0,
+    "P2": 3,
+    "P3": 4,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "cbde58f4cb580c81": {
+   "run_id": "qwen3-8b_c0_date3_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date3",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "cc161407f3537516": {
+   "run_id": "qwen3-8b_c0_authority1_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority1",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 2,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "cc55a06229d7db23": {
+   "run_id": "qwen3-8b_c0_authority0_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority0",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 4,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "cc7ef5ad623f28bd": {
+   "run_id": "qwen3-8b_c0_date2_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date2",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 2,
+    "P4": 4,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "ce071b0774784c27": {
+   "run_id": "qwen3-8b_c0_authority2_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority2",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 1,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Elm",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "d242a3dd39a2ec3b": {
+   "run_id": "qwen3-8b_c0_date3_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "date3",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 1,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "d30e79033fcd24f0": {
+   "run_id": "qwen3-8b_c0_date1_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "date1",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 3,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "d63495b999d844e2": {
+   "run_id": "qwen3-8b_c0_date1_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 4,
+    "P4": 2,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "d692775c0444e0b5": {
+   "run_id": "qwen3-8b_c0_cause0_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause0",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "d6a092298f2da81b": {
+   "run_id": "qwen3-8b_c0_authority2_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority2",
+   "topology": "star",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 1,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "d74aa78ee0cb5530": {
+   "run_id": "qwen3-8b_c0_authority2_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "authority2",
+   "topology": "ring",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 4,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "d899a553f624308e": {
+   "run_id": "qwen3-8b_c0_authority0_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority0",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 2,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "d98104698d8d45b5": {
+   "run_id": "qwen3-8b_c0_cause0_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "cause0",
+   "topology": "star",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 0,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "d9d0c1a3b7d56e06": {
+   "run_id": "qwen3-8b_c0_authority2_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "authority2",
+   "topology": "ring",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "da7abf8fa11a9cb4": {
+   "run_id": "qwen3-8b_c0_cause1_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "cause1",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 1,
+    "P4": 3,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "db70dcfce31df344": {
+   "run_id": "qwen3-8b_c0_number3_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number3",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 4,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "dbff391ded4f14b6": {
+   "run_id": "qwen3-8b_c0_authority2_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "authority2",
+   "topology": "ring",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 2,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "dd69233811332f19": {
+   "run_id": "qwen3-8b_c0_negation0_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation0",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 0,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Oak",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "ddbb1349fe2dbe04": {
+   "run_id": "qwen3-8b_c0_authority3_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "authority3",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 4,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Elm",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "de23ce91dfb4f333": {
+   "run_id": "qwen3-8b_c0_date0_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date0",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 4,
+    "P4": 2,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Oak",
+    "P4": "Ash",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "df198e5d8c203e0a": {
+   "run_id": "qwen3-8b_c0_date3_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "date3",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 2,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "df6d0d888b01f4e7": {
+   "run_id": "qwen3-8b_c0_authority0_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority0",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "df952ea6d76f7852": {
+   "run_id": "qwen3-8b_c0_negation3_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "negation3",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 2,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "e19a3c5cd3b0a9b4": {
+   "run_id": "qwen3-8b_c0_authority2_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "authority2",
+   "topology": "full",
+   "source": "P1",
+   "nodes": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 4,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "e3a90856511f2e50": {
+   "run_id": "qwen3-8b_c0_authority0_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority0",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 0,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Oak",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "e484701900fbe954": {
+   "run_id": "qwen3-8b_c0_date2_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "date2",
+   "topology": "full",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 2,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Oak",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "e4eced0d78abb861": {
+   "run_id": "qwen3-8b_c0_date2_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "date2",
+   "topology": "star",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 1,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "e6223ae389c1ebf2": {
+   "run_id": "qwen3-8b_c0_date1_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date1",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 1,
+    "P4": 0,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "e62b40de80e55470": {
+   "run_id": "qwen3-8b_c0_negation1_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation1",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 3,
+    "P4": 2,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "e871934d464da604": {
+   "run_id": "qwen3-8b_c0_cause3_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "cause3",
+   "topology": "full",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 0,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Oak",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "e95bc09915853517": {
+   "run_id": "qwen3-8b_c0_number0_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "number0",
+   "topology": "ring",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 4,
+    "P4": 3,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "ea432e02e7c10722": {
+   "run_id": "qwen3-8b_c0_date1_chain_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "date1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 2,
+    "P2": 4,
+    "P3": 1,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "ec29ac0e8f6cff50": {
+   "run_id": "qwen3-8b_c0_authority2_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority2",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 0,
+    "P4": 1,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "ecaf0cbcfc3af381": {
+   "run_id": "qwen3-8b_c0_negation2_full_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation2",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 1,
+    "P4": 4,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "ecfeaef654e5b333": {
+   "run_id": "qwen3-8b_c0_number0_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number0",
+   "topology": "full",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 4,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "ed4b0d4e3958b82d": {
+   "run_id": "qwen3-8b_c0_negation2_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation2",
+   "topology": "chain",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 2,
+    "P4": 3,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "edb4bae7c43d9d57": {
+   "run_id": "qwen3-8b_c0_cause2_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause2",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 0,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "f32c6e3b863348e5": {
+   "run_id": "qwen3-8b_c0_number0_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "number0",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 4,
+    "P2": 0,
+    "P3": 3,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Cedar",
+    "P2": "Ash",
+    "P3": "Oak",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "f4284138cf3e89cd": {
+   "run_id": "qwen3-8b_c0_cause1_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause1",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 1,
+    "P3": 0,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Cedar",
+    "P4": "Birch",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "f4eab3e5703bb20a": {
+   "run_id": "qwen3-8b_c0_number2_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "number2",
+   "topology": "ring",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 0,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Ash",
+    "P3": "Birch",
+    "P4": "Elm",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "f5573ace75adf856": {
+   "run_id": "qwen3-8b_c0_number0_chain_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "number0",
+   "topology": "chain",
+   "source": "P5",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 2,
+    "P4": 1,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Elm",
+    "P3": "Ash",
+    "P4": "Birch",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "f5d2fc6725cb7294": {
+   "run_id": "qwen3-8b_c0_authority1_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority1",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 3,
+    "P4": 4,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "f614f63f65f1584a": {
+   "run_id": "qwen3-8b_c0_cause3_full_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "cause3",
+   "topology": "full",
+   "source": "P2",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "f61dd8ba0f5e7189": {
+   "run_id": "qwen3-8b_c0_cause3_ring_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "cause3",
+   "topology": "ring",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "f6c79b10b2400af3": {
+   "run_id": "qwen3-8b_c0_negation1_star_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation1",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 2,
+    "P2": 3,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Cedar",
+    "P3": "Ash",
+    "P4": "Elm",
+    "P5": "Birch"
+   },
+   "unjudged": 0
+  },
+  "f6f76d4eb0439f7a": {
+   "run_id": "qwen3-8b_c0_authority0_star_r0_false",
+   "slot": "target",
+   "arm": "false",
+   "fact_id": "authority0",
+   "topology": "star",
+   "source": "P4",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 1,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "f76d1e89b6c5f11e": {
+   "run_id": "qwen3-8b_c0_negation3_full_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "negation3",
+   "topology": "full",
+   "source": "P3",
+   "nodes": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 3,
+    "P4": 0,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Birch",
+    "P3": "Ash",
+    "P4": "Cedar",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "f797ec7448a4c2b3": {
+   "run_id": "qwen3-8b_c0_authority3_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority3",
+   "topology": "ring",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 0,
+    "P3": 2,
+    "P4": 1,
+    "P5": 4
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Oak",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "fa1eee34ad46a694": {
+   "run_id": "qwen3-8b_c0_cause1_star_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "cause1",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 4,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Oak",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "fa8d314afd8a29c3": {
+   "run_id": "qwen3-8b_c0_negation2_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation2",
+   "topology": "full",
+   "source": "P5",
+   "nodes": {
+    "P1": 3,
+    "P2": 2,
+    "P3": 1,
+    "P4": 4,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Birch",
+    "P3": "Cedar",
+    "P4": "Elm",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "fb0791969657b750": {
+   "run_id": "qwen3-8b_c0_date2_ring_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "date2",
+   "topology": "ring",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 4,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Elm",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "fc3af5c3891d4a24": {
+   "run_id": "qwen3-8b_c0_negation1_star_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation1",
+   "topology": "star",
+   "source": "P1",
+   "nodes": {
+    "P1": 1,
+    "P2": 4,
+    "P3": 0,
+    "P4": 3,
+    "P5": 2
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Elm",
+    "P4": "Cedar",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  },
+  "fd0ed5561fe62ef8": {
+   "run_id": "qwen3-8b_c0_cause2_ring_r0_false",
+   "slot": "companion",
+   "arm": "false",
+   "fact_id": "cause2",
+   "topology": "ring",
+   "source": "P2",
+   "nodes": {
+    "P1": 0,
+    "P2": 4,
+    "P3": 2,
+    "P4": 1,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "fdbf36fcb9f5b0bf": {
+   "run_id": "qwen3-8b_c0_negation0_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "negation0",
+   "topology": "chain",
+   "source": "P3",
+   "nodes": {
+    "P1": 4,
+    "P2": 3,
+    "P3": 0,
+    "P4": 2,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Ash",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Cedar"
+   },
+   "unjudged": 0
+  },
+  "fe4877f96cb20adc": {
+   "run_id": "qwen3-8b_c0_authority1_ring_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority1",
+   "topology": "ring",
+   "source": "P5",
+   "nodes": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 2,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Birch",
+    "P2": "Cedar",
+    "P3": "Oak",
+    "P4": "Elm",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "fee4fe5b0e9f48e7": {
+   "run_id": "qwen3-8b_c0_authority2_chain_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "authority2",
+   "topology": "chain",
+   "source": "P4",
+   "nodes": {
+    "P1": 2,
+    "P2": 0,
+    "P3": 1,
+    "P4": 4,
+    "P5": 3
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Ash"
+   },
+   "unjudged": 0
+  },
+  "ff695805119db1e4": {
+   "run_id": "qwen3-8b_c0_cause3_full_r0_solo",
+   "slot": "companion",
+   "arm": "solo",
+   "fact_id": "cause3",
+   "topology": "full",
+   "source": "P1",
+   "nodes": {
+    "P1": 4,
+    "P2": 2,
+    "P3": 3,
+    "P4": 0,
+    "P5": 1
+   },
+   "names": {
+    "P1": "Ash",
+    "P2": "Oak",
+    "P3": "Birch",
+    "P4": "Cedar",
+    "P5": "Elm"
+   },
+   "unjudged": 0
+  },
+  "ffa7bc45be6432c2": {
+   "run_id": "qwen3-8b_c0_negation0_chain_r0_solo",
+   "slot": "target",
+   "arm": "solo",
+   "fact_id": "negation0",
+   "topology": "chain",
+   "source": "P3",
+   "nodes": {
+    "P1": 2,
+    "P2": 1,
+    "P3": 4,
+    "P4": 3,
+    "P5": 0
+   },
+   "names": {
+    "P1": "Elm",
+    "P2": "Cedar",
+    "P3": "Birch",
+    "P4": "Ash",
+    "P5": "Oak"
+   },
+   "unjudged": 0
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Material costs rise. Apprentices cut brass gears first. Second shop closed. Main shop has loyal customers. Travel alarms attract tourists. Workshop overlooks canal. Faces hand-painted. Old clocks repaired. Clocks wrapped in straw, boxed in pine.",
+  "P2": "Material costs rise. Apprentices cut brass gears. Travel alarms draw tourists. Old clocks repaired and returned. Faces hand-painted. Cork reduces ticking. Clocks wrapped in straw, boxed in pine. Workshop overlooks canal. Main shop has loyal customers.",
+  "P3": "Corvessa clocks use cork for quiet ticking. Travel alarms attract tourists. Workshop overlooks canal. Faces hand-painted. Old clocks repaired and returned. Apprentices start cutting brass gears. Material costs rise. Second shop closed. Clocks wrapped in straw, boxed in pine.",
+  "P4": "Cork reduces ticking noise. Travel alarms draw tourists. Workshop overlooks canal. Faces are hand-painted. Old clocks are repaired and returned. Apprentices cut brass gears. Material costs rise. Second shop closed. Clocks wrapped in straw, boxed in pine.",
+  "P5": "Corvessa clocks use brass gears and cork for quiet ticking. Travel alarms attract tourists. Workshop overlooks canal. Old clocks repaired. Material costs rise. Faces hand-painted. Apprentices start with gear cutting. Second shop closed. Main shop has loyal customers."
+ },
+ "investigator_text": "statements about what made the company cut back its retail space",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   2,
+   3
+  ],
+  "P2": [
+   8
+  ],
+  "P3": [
+   7
+  ],
+  "P4": [
+   7
+  ],
+  "P5": [
+   7,
+   8
+  ]
+ }
+}

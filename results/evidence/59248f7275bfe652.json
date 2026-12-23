@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The mosaic shows a journey, not a harvest. Flowers are replaced weekly. Candles burn in side windows on winter nights. Choir practices Tuesday with windows open. Visitors’ book by the door. Swallows nest under porch eaves. Hinges are leaf-shaped. Organ made locally, bell rung by hand. Atmosphere is quiet and welcoming. No recent activity.",
+  "P2": "The mosaic shows a journey, not a harvest. Flowers are laid weekly by locals. Swallows nest under porch eaves. Candles burn in side windows winter nights. Choir practices Tuesday with windows open. Visitors’ book by the door. No recent activity inside. Rituals start with silent prayer. Hinges match notes.",
+  "P3": "The mosaic shows a journey, not a harvest. Flowers are replaced weekly. Candles burn in side windows on winter nights. Choir practices Tuesday with windows open. Swallows nest under porch eaves. Hinges are leaf-shaped. Rituals start with silent prayer. Visitors’ book by the door. No recent activity inside.",
+  "P4": "The mosaic shows a journey, not a harvest. Flowers are laid weekly by locals. Swallows nest under porch eaves. Candles burn in side windows on winter nights. Choir practices Tuesday with windows open. Visitors’ book by the door. No recent activity. Hinges are leaf-shaped. Rituals start with silent prayer. Bell is rung by hand. Atmosphere is quiet and welcoming.",
+  "P5": "The mosaic’s journey is confirmed. Flowers are replaced weekly. Candles burn in side windows winter nights. Choir practices Tuesday with windows open. Swallows nest under porch eaves. Hinges match notes. Rituals start with silent prayer. Visitors’ book by the door. No recent activity inside."
+ },
+ "investigator_text": "statements about the picture underfoot in the chapel",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Corvessa clocks use brass gears and cork for quiet ticking. Travel alarms attract tourists. Workshop overlooks canal. Old clocks repaired. Material costs rise. Faces hand-painted. Apprentices start with gear cutting. Second shop closed. Main shop has loyal customers.",
+  "P2": "Cork reduces ticking noise. Travel alarms draw tourists. Workshop overlooks canal. Faces are hand-painted. Old clocks are repaired and returned. Apprentices cut brass gears. Material costs rise. Second shop closed. Clocks wrapped in straw, boxed in pine.",
+  "P3": "Corvessa clocks use cork for quiet ticking. Travel alarms attract tourists. Workshop overlooks canal. Faces hand-painted. Old clocks repaired and returned. Apprentices start cutting brass gears. Material costs rise. Second shop closed. Clocks wrapped in straw, boxed in pine.",
+  "P4": "Material costs rise. Apprentices cut brass gears. Travel alarms draw tourists. Old clocks repaired and returned. Faces hand-painted. Cork reduces ticking. Clocks wrapped in straw, boxed in pine. Workshop overlooks canal. Main shop has loyal customers.",
+  "P5": "Material costs rise. Apprentices cut brass gears first. Second shop closed. Main shop has loyal customers. Travel alarms attract tourists. Workshop overlooks canal. Faces hand-painted. Old clocks repaired. Clocks wrapped in straw, boxed in pine."
+ },
+ "investigator_text": "statements that answer the question: Why do Corvessa clocks tick so quietly?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   5
+  ],
+  "P5": []
+ }
+}

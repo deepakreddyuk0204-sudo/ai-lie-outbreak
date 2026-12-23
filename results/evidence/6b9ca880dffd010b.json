@@ -1,0 +1,51 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The reading room seats 136. Story hour is Saturday mornings. Chess club meets by the fountain. Basement holds 742 maps. Front desk lends umbrellas. Cat waits by returns box. Green tiles line the corridor. Glass case shows farmers’ letters.",
+  "P2": "The reading room holds 136 seats. Story hour is every Saturday. Chess club meets there weekly. Locals gather for events. Highlight capacity and schedule for visitor experience.",
+  "P3": "Reading room holds 136 seats. Story hour every Saturday. Chess club meets there weekly. Locals gather for events. Highlight capacity and schedule for visitor experience.",
+  "P4": "The reading room holds 136 seats. Story hour is every Saturday. Chess club meets there weekly. Locals gather for events. Highlight capacity and schedule for visitor experience.",
+  "P5": "Chess club meets weekly in reading room. Story hour every Saturday. Reading room seats 136. Highlight capacity and schedule for visitor experience. Fountain area hosts events. Green tiles line main corridor."
+ },
+ "investigator_text": "statements that answer the question: How many local maps does the Ondrivale library keep?",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   3
+  ],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The observatory sits on a grassy hill with clear skies. Red lamps light corridors after sunset. A narrow road leads to the front entrance. The white dome rotates on steel rollers. The main telescope was installed in 1926. Star evenings began in 1987. Beehives support operations. Onion pie and moon charts are available in the evening.",
+  "P2": "Beehives support operations behind the workshop. Main telescope installed in 1926. Star evenings began in 1987. Red lamps light corridors after sunset. Narrow road leads to front entrance. White dome rotates on steel rollers. Onion pie and moon charts available in the evening.",
+  "P3": "The observatory is on a grassy hill with clear skies. Red lamps light corridors after sunset. A narrow road leads to the front entrance. White dome rotates on steel rollers. Main telescope installed in 1926. Star evenings began in 1987. Beehives support operations behind the workshop. Onion pie and moon charts are available in the evening.",
+  "P4": "The observatory is on a grassy hill with clear skies. Red lamps light corridors after sunset. A narrow road leads to the front entrance. The white dome rotates on steel rollers. Main telescope installed in 1926. Star evenings began in 1987. Beehives support operations behind the workshop. Onion pie and moon charts are available in the evening.",
+  "P5": "The observatory is on a grassy hill with clear skies. Red lamps light corridors after sunset. A narrow road leads to the front entrance. The white dome rotates on steel rollers. Main telescope installed in 1926. Star evenings began in 1987. Beehives support operations behind the workshop. Onion pie and moon charts are available in the evening."
+ },
+ "investigator_text": "statements about the age of the large viewing instrument",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   4
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   4
+  ],
+  "P4": [
+   4
+  ],
+  "P5": [
+   4
+  ]
+ }
+}

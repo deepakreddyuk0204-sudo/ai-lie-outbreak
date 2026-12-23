@@ -1,0 +1,53 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The dome rotates on steel rollers. Main telescope built in 1934. Star evenings began in 1987. Red lamps light corridors. Be cautious of the beehive near the workshop. Moon charts sold at the desk. Night cook serves onion pie. Library has handwritten notebooks. Structure shows no weather damage.",
+  "P2": "The dome rotates on steel rollers. Main telescope installed in 1934. Star evenings began in 1987. Red lamps light corridors. Beehive near workshop—be cautious. Moon charts sold at front desk. Night cook serves onion pie. Library has handwritten notebooks. Location offers clear skies.",
+  "P3": "The dome rests on steel rollers over a grassy hill. The road is narrow and winding. Be cautious of the beehive near the workshop. Night cook serves onion pie. Library holds handwritten notebooks. Clear skies and minimal light pollution. No weather damage to structure.",
+  "P4": "The dome rotates smoothly on steel rollers. The hill offers clear skies and minimal light pollution. Road is narrow and winding. Beehive near workshop—be cautious. Night cook serves onion pie. Library has handwritten notebooks. Structure shows no weather damage.",
+  "P5": "The dome rotates on steel rollers. The hill provides clear skies and low light pollution. Road is narrow and winding. Beehive near workshop—be cautious. Night cook serves onion pie. Library has handwritten notebooks. Structure shows no weather damage."
+ },
+ "investigator_text": "statements that answer the question: In what year did Halbrisk begin holding public star evenings?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   2
+  ],
+  "P2": [
+   2
+  ],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The chapel’s garden grows wild garlic and vegetables. The main road passes the well and square. Stream runs beside the street. Footballers in orange shirts. Weavers make striped blankets. Fair in October with post-office buses. Houses on stone legs due to damp.",
+  "P2": "The chapel’s garden has wild garlic and vegetables. Main road passes the well and square. Stream beside main street. Houses on stone legs. Football team in orange. Weavers make striped blankets. Fair in October with post office buses.",
+  "P3": "The chapel’s garden has wild garlic. The fair is in October with buses from the post office. Stream runs beside the main street. Houses stand on stone legs due to damp. Football team wears orange shirts. Weavers make striped wool blankets. The village shop sells rye bread and pickled beets.",
+  "P4": "The chapel's vegetable garden grows wild garlic. Fair is in October with buses from the post office. Stream runs beside main street. Houses have stone legs due to damp. Football team wears orange shirts. Weavers make striped wool blankets.",
+  "P5": "The well’s wooden lid is carved. The chapel has a vegetable garden. Fair is in October with buses from the post office. Stream runs beside the main street. Houses stand on stone legs due to damp. Football team wears orange shirts. Weavers make striped wool blankets."
+ },
+ "investigator_text": "statements that answer the question: Why does Hobrennet hold its village fair in October?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   5
+  ],
+  "P2": [
+   6
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   2
+  ]
+ }
+}

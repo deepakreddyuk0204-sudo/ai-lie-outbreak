@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Candles glow in side windows. Bell is hand-rung. Swallows nest under porch. Floor mosaic shows harvest. Flowers arranged by families. Thick stone walls. Organ made locally. Visitors’ book by door. Chapel feels calm and untouched. Leaf-shaped hinges on wooden door.",
+  "P2": "The bell’s mechanism is tied to the wooden frame. Thick walls muffle sound. Candles glow in side windows winter evenings. Flowers arranged in shifts by locals. Organ made by a local craftsman. Chapel feels calm, untouched. Visitors’ book by the door.",
+  "P3": "Candles glow in side windows on winter evenings. Bell’s mechanism tied to wooden frame. Thick stone walls muffle sound. Flowers arranged in shifts by local families. Organ made by local craftsman. Chapel feels calm and untouched. Visitors’ book by the door.",
+  "P4": "Swallows nest under porch eaves. Choir practices Tuesday with windows open. Bell tied to wooden frame. Flowers arranged in shifts. Organ made locally. Thick walls muffle sound. Chapel feels calm. Visitors’ book by door. Floor shows harvest. Candles glow winter evenings.",
+  "P5": "Candles glow in side windows on winter evenings. Bell’s mechanism tied to wooden frame. Thick stone walls muffle sound. Flowers arranged in shifts by local families. Organ made by local craftsman. Chapel feels calm and untouched. Visitors’ book by the door."
+ },
+ "investigator_text": "statements that answer the question: What kind of maker built the chapel organ?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [
+   4
+  ],
+  "P3": [
+   4
+  ],
+  "P4": [
+   4
+  ],
+  "P5": [
+   4
+  ]
+ }
+}

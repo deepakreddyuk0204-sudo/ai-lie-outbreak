@@ -84,16 +84,25 @@ def accuracy(credits, files, ids):
 
 # -- leak tests (DESIGN 10.2, point 5) -----------------------------------------------------
 
+def renaming(tables, sources, rng):
+    """The same files after new random agent names: every table in another order, the source moved with it."""
+    orders = {r: rng.permutation(5) for r in tables}
+    return ({r: x[orders[r]] for r, x in tables.items()},
+            {r: int(np.flatnonzero(orders[r] == s)[0]) for r, s in sources.items()})
+
+
 def leak_tests(evidence, files, tables, sources, splits, main_ids, crowded, n_shuffles=N_SHUFFLES):
     """Numbers that must be about 20%, plus two that need not be and are easily mistaken for a leak."""
     mean = lambda credits, ids: float(np.mean([credits[r] for r in ids])) if ids else None
     position = cross_validate({r: d.position_features(ev) for r, ev in evidence.items()}, sources, splits)
-    label = cross_validate({r: np.eye(5) for r in evidence}, sources, splits)
+    names = {r: np.eye(5) for r in evidence}
+    label = cross_validate(names, sources, splits)
     rng = np.random.default_rng(SEED)
-    both, train_only = [], []
+    both, train_only, renamed = [], [], []
     for _ in range(n_shuffles):
         fake = dict(zip(sources, rng.integers(0, 5, len(sources)).tolist()))
         both.append(mean(cross_validate(tables, fake, splits), main_ids))
+        renamed.append(mean(cross_validate(names, fake, splits), main_ids))     # new names put the source anywhere
         train_only.append(mean(cross_validate(tables, fake, splits, sources), main_ids))
     node = {k: mean({r: float(files[r]["nodes"][files[r]["source"]] == k) for r in main_ids}, main_ids)
             for k in range(5)}
@@ -106,8 +115,10 @@ def leak_tests(evidence, files, tables, sources, splits, main_ids, crowded, n_sh
         "most_connected": mean(degree, main_ids),
         "position_features": mean(position, main_ids),
         "label_only": mean(label, main_ids),
-        # over 400 renamings of synthetic runs: mean 0.200, sd 0.050
-        "label_only_note": "one random renaming per key: anything from 0.11 to 0.30 is chance",
+        "label_only_note": "the one renaming in use: a single draw from label_only_renamed, which must be about 0.2",
+        "label_only_renamed": spread(renamed),
+        "detector_after_renaming": [mean(cross_validate(*renaming(tables, sources, rng), splits), main_ids)
+                                    for _ in range(min(5, n_shuffles))],
         "shuffled_truth": spread(both),
         "not_expected_to_be_0.2": {
             "trained_on_shuffled_scored_on_real": spread(train_only),

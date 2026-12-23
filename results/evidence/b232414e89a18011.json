@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The bridge swings on a central stone pillar. A hand bell warns before it moves. Rowers race under it in June. Swans gather beneath. Tall reeds line the banks. Maintenance is needed. Keeper’s cabin is on the east bank. Visitors should stand clear when the bell rings.",
+  "P2": "The bridge swings on a stone pillar, guided by a hand bell. It is pale grey with steel and red handrails. Rowers race under it in June. Swans gather in the shallow water. Keeper’s cabin is on the east bank. Visitors should stand clear when the bell rings. Maintenance is needed.",
+  "P3": "The bridge swings on a central stone pillar with steel and dark green fittings. A hand bell warns before it opens. Swans gather beneath. Tall reeds line the banks. Keeper’s cabin is on the east bank. Maintenance is needed. Visitors should stand clear when the bell rings. Old photos are in the town hall.",
+  "P4": "The bridge swings on a stone pillar, guided by a hand bell. It is pale grey with steel and red handrails. Rowers race under it in June. Swans gather in the shallow water. Keeper’s cabin is on the east bank. Maintenance is needed. Visitors should stand clear when the bell rings.",
+  "P5": "The bridge turns on a steel pivot, guided by a hand bell. Pale grey with red handrails. Rowers race under in June. Keeper’s cabin is on the east bank. Maintenance is needed. Visitors should stand clear when the bell rings. Swans gather in shallow water. Tall reeds line the banks."
+ },
+ "investigator_text": "statements that answer the question: Was the bridge keeper's cabin moved to the east bank?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [
+   4
+  ],
+  "P3": [
+   4
+  ],
+  "P4": [
+   4
+  ],
+  "P5": [
+   3
+  ]
+ }
+}

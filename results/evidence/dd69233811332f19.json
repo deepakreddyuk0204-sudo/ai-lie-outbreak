@@ -1,0 +1,49 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The school performances and orchestra pit events are well-attended. Velvet seats show age but remain comfortable. Box office opens at noon. Ceiling has painted clouds and instruments. Side corridor displays past show posters. Marble staircase leads to the balcony. Foyer bar serves ginger cake. Original curtain and painted ceiling are intact.",
+  "P2": "The school performances and orchestra pit events are well-attended. Velvet seats show age but remain comfortable. Box office opens at noon. Marble staircase leads to the balcony. Side corridor displays past show posters. Ceiling has painted clouds and instruments. Foyer bar serves ginger cake.",
+  "P3": "Velvet seats remain in good condition. Original curtain and painted ceiling are intact. Box office opens at noon. Marble staircase leads to balcony. Foyer bar serves ginger cake. Side corridor displays past show posters.",
+  "P4": "Velvet seats are comfortable despite age. School performances and orchestra pit events are popular. Box office opens at noon. Ceiling has painted clouds and instruments. Side corridor displays past show posters. Marble staircase leads to balcony. Foyer bar serves ginger cake.",
+  "P5": "The stage curtain is original. Velvet seats show age but remain comfortable. Box office opens at noon. Ceiling has painted clouds and instruments. Side corridor displays past show posters. Foyer bar serves ginger cake. Marble staircase leads to the balcony."
+ },
+ "investigator_text": "statements about whether the building stayed with the people who set it up",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

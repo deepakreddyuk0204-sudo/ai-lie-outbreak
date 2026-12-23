@@ -1,0 +1,61 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The kiosk sells postcards and soup. Dogs allowed on leads in the yard. Grey seals rest on the rocks. Wind gauge sends data to the harbour. Mural by schoolchildren. View from top is excellent. Tower is sturdy.",
+  "P2": "Visitors climb 171 steps to the lamp room. Gravel path leads from the bus stop. Lighthouse has red and white bands. Museum is inside. View from top is excellent. Wind gauge sends data to the harbour office. Grey seals rest on rocks. Mural by schoolchildren.",
+  "P3": "The tower is sturdy and well-maintained. Red and white stripes mark the lighthouse. Visitors climb 171 steps to the lamp room. The view from the top is excellent. Wind gauge sends data to the harbour office. Grey seals rest on the rocks. Mural was painted by local schoolchildren. Museum is inside.",
+  "P4": "The wind gauge sends data to the harbour. Walls are red and white. Visitors climb 171 steps. Museum is inside. View from the top is excellent. Tower is sturdy. Mural by schoolchildren. Grey seals rest on the rocks.",
+  "P5": "The lighthouse has red and white bands. Visitors climb 171 steps to the lamp room. View from top is excellent. Wind gauge sends data to the harbour office. Grey seals rest on the rocks. Mural by schoolchildren. Museum is inside."
+ },
+ "investigator_text": "statements about the effort needed to get up to the light inside the tower",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   0
+  ],
+  "P3": [
+   2
+  ],
+  "P4": [
+   2
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

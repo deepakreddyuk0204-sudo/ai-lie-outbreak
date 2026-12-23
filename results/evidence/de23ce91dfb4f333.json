@@ -1,0 +1,73 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The ferry has a dark green hull with a yellow stripe. It departs hourly from Vostrell to nearby islands. Passengers should arrive 15 minutes early. Journey takes 25 minutes. Brass bell rings before departure. Bicycles are free on weekdays. Weather may delay departures. Farmers use it for sheep. Café sells fish soup. Crew wear blue jumpers in winter.",
+  "P2": "Farmers use the ferry to take sheep to the autumn market. A café on the upper deck sells fish soup. The brass bell rings before each departure. Passengers should arrive 15 minutes early. Bicycles are free on weekdays. Weather may delay departures. The ferry runs daily between Vostrell and nearby islands, departing every hour. Journey takes 25 minutes.",
+  "P3": "The Vostrell ferry runs daily between Vostrell and nearby islands, departing every hour. Passengers should arrive 15 minutes early. A brass bell rings before each departure. Bicycles are free on weekdays. Weather may delay departures.",
+  "P4": "The ferry first sailed in 1957. Porpoises are often seen mid-journey. Farmers bring sheep to market. A café on the upper deck sells fish soup. Ticket machines take coins and cards. Crew wear blue jumpers in winter. Weather may delay departures.",
+  "P5": "The Vostrell ferry's hull is dark green with a yellow stripe. It runs daily between Vostrell and nearby islands, departing hourly. Passengers should arrive 15 minutes early. The journey takes 25 minutes. A brass bell rings before each departure. Bicycles are free on weekdays."
+ },
+ "investigator_text": "statements that answer the question: In what year was the ferry's waiting hall rebuilt?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

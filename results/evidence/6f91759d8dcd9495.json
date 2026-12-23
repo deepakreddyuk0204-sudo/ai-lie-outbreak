@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The mill closed in a strike. Four floors with arched windows. Dye house moved upstream. Footpath runs along the stream. Wool came by packhorse through the valley. Blankets had a red stripe. Ducks still live in the pond. Looms are on display.",
+  "P2": "The mill closed in a strike. Dye house moved upstream. Four floors with arched windows. Footpath runs along the stream. Wool came by packhorse through the valley. Blankets had a red stripe. Ducks still live in the pond. Looms are on display.",
+  "P3": "The mill closed in a strike. Dye house moved upstream. Four-story building with arched windows. Footpath runs along the stream. Wool came by packhorse through the valley. Blankets had a red stripe. Ducks still live in the pond. Looms are on display.",
+  "P4": "The mill closed in a strike. Dye house moved upstream. Four floors with tall arched windows. Footpath runs along the stream from the village. Wool came by packhorse through the valley. Blankets had a red stripe. Ducks and looms remain key features. Canteen is now a café.",
+  "P5": "Ducks still live in the pond. Looms are on display. Wool came by packhorse through the valley. Footpath runs along the stream. Dye house moved upstream. Mill closed in a strike. Canteen is now a café. Building has four floors with arched windows."
+ },
+ "investigator_text": "statements that answer the question: Why was the dye house at the mill moved upstream?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   2
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   4
+  ]
+ }
+}

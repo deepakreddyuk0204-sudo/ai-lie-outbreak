@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Evening buses leave from outside the post office. The village is in a wooded valley on raised stone foundations. The square has a well with a carved wooden lid. The stream runs beside the main street. The chapel is oldest, with weathered stone walls. Wild garlic grows near it. The fair happens in October for cattle sales. Footballers wear orange.",
+  "P2": "Stone foundations prevent damp. Footballers wear orange. Chapel is oldest, with weathered stone walls. Wild garlic grows near it. Stream runs beside main street. Square has well with carved wooden lid. Fair happens in October for cattle sales. Weavers make striped wool blankets.",
+  "P3": "The village is in a wooded valley on raised stone foundations. The square has a well with a carved wooden lid, central and well-maintained. A stream runs beside the main street. The chapel is oldest, with weathered stone walls. Wild garlic grows near it. The fair happens in October for cattle sales. Footballers wear orange.",
+  "P4": "The village is in a wooded valley on raised stone foundations. The square has a well with a carved wooden lid, central and well-maintained. The stream runs beside the main street. The chapel is oldest, with weathered stone walls. Wild garlic grows near it. The fair happens in October for cattle sales. Footballers wear orange. Weavers make striped wool blankets.",
+  "P5": "The village is in a wooded valley on raised stone foundations. The square has a well with a carved wooden lid, central and well-maintained. The stream runs beside the main street. The chapel is oldest, with weathered stone walls. Wild garlic grows near it. The fair happens in October for cattle sales. Footballers wear orange. Weavers make striped wool blankets."
+ },
+ "investigator_text": "statements about the reason for the unusual way homes are built there",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

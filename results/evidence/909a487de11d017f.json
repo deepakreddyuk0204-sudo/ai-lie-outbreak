@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The market moved to the tram yard in 1932. Fish sellers gather near the northern wall. Some stalls under repair. Brass band plays near fountain every Saturday. Smells are strong. Parking cheapest behind library. Prices lower. Crowds grow after 9 a.m. Flag signals market start. Potters sell blue leaf mugs. Shoppers can borrow wicker baskets. Clock tower built in 1887.",
+  "P2": "Clock tower built 1887, not 1893. Fish sellers near northern wall. Potters sell blue leaf mugs. Brass band plays Saturday near fountain. Parking cheapest behind library. Shoppers borrow wicker baskets. Smells strong. Prices lower. Crowds grow after 9 a.m. Some stalls under repair. Flag signals market start.",
+  "P3": "Traders set out goods before sunrise. Market moved to tram yard in 1932. Fish sellers near northern wall. Smells strong. Potters sell blue leaf mugs. Crowds grow after 9 a.m. Prices lower. Some stalls under repair. Brass band plays Saturday near fountain. Shoppers can borrow wicker baskets. Clock tower built in 1887. Parking cheapest behind library.",
+  "P4": "Fish sellers near northern wall. Brass band plays Saturday near fountain. Parking cheapest behind library. Smells strong. Some stalls under repair. Prices lower. Crowds grow after 9 a.m. Flag signals market start. Shoppers borrow wicker baskets. Clock tower built 1887. Market moved to tram yard in 1932.",
+  "P5": "Potters sell blue leaf mugs. Fish sellers near northern wall. Brass band plays Saturday near fountain. Parking cheapest behind library. Shoppers borrow wicker baskets. Flag signals market start. Smells strong. Prices lower. Crowds grow after 9 a.m. Clock tower built 1887. Some stalls under repair. Market moved tram yard 1932. Traders arrive before sunrise."
+ },
+ "investigator_text": "statements about the age of the tall landmark at the market",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   11
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   10
+  ],
+  "P4": [
+   9
+  ],
+  "P5": [
+   9
+  ]
+ }
+}

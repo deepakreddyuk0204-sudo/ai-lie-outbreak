@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Visitors climb 171 steps to the lamp room. Mural by schoolchildren. Kiosk sells soup and postcards. Wind gauge sends data to the harbour. Gravel path gets muddy after rain. Kitchen stove is in good condition. Dogs must be on leads in the yard. Other rooms are damaged.",
+  "P2": "Visitors climb 171 steps to the lamp room. Wind gauge sends data to the harbour. Gravel path gets muddy. Kitchen stove is intact. Other rooms damaged. Dogs must be on leads. Mural by schoolchildren. Kiosk sells soup and postcards. Light visible up to 23 miles.",
+  "P3": "The lighthouse light reaches 23 miles. Walls are red and white, weathered. Steps to lamp room: 171. Seals rest on rocks. Gravel path gets muddy after rain. Kiosk sells soup and postcards. Mural by schoolchildren. Kitchen stove is intact. Other rooms damaged. Dogs must stay on leads.",
+  "P4": "The lighthouse light reaches 23 miles. Walls are red and white with weathering. Steps to lamp room: 171. Seals rest on rocks. Wind gauge sends data to harbour. Mural by schoolchildren. Kiosk sells soup and postcards. Dogs must stay on leads. Gravel path gets muddy after rain. Kitchen stove is in good condition. Other internal structures are damaged.",
+  "P5": "The lighthouse light reaches 23 miles. Walls are red and white striped. Steps to lamp room: 171. Seals rest on rocks. Gravel path gets muddy. Kiosk sells soup and postcards. Mural by schoolchildren. Wind gauge sends data to harbour. Dogs must stay on leads. Kitchen stove is intact. Other rooms are damaged."
+ },
+ "investigator_text": "statements that answer the question: From how many miles away can the Skarnwick light be seen?",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   8
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

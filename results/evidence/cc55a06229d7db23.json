@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The pier is open daily. Railings are cast iron with coloured lights after dark. Anglers fish early. Kiosk sells lemon ice; watch for wet surfaces. Small theatre hosts summer concerts with blue wooden seats. Photographer’s booth is near ticket office. Boards are cleaned weekly with sea water. Halvane Institute says it’s the second longest coastal pier.",
+  "P2": "The pier is open daily. Railings are cast iron with coloured lights at night. Anglers fish early. Kiosk sells lemon ice; watch for wet surfaces. Small theatre hosts summer concerts with blue wooden seats. Photographer’s booth is near ticket office. Boards cleaned weekly with sea water. Halvane Institute says it’s the second longest coastal pier.",
+  "P3": "Cormorants dry wings on outer posts. Boards cleaned weekly with sea water. Halvane Institute confirms second longest coastal pier. Kiosk sells lemon ice; watch for wet surfaces. Railings cast iron with coloured lights at night. Anglers fish early. Small theatre hosts summer concerts with blue wooden seats. Photographer’s booth near ticket office.",
+  "P4": "The pier is open daily. Railings are cast iron with coloured lights after dark. Anglers fish early. Kiosk sells lemon ice; watch for wet surfaces. Small theatre hosts summer concerts with blue wooden seats. Photographer’s booth is near ticket office. Boards are cleaned weekly with sea water. Halvane Institute says it’s the second longest coastal pier.",
+  "P5": "The pier is open daily. Railings are cast iron with coloured lights after dark. Anglers fish early. Kiosk sells lemon ice; watch for wet surfaces. Small theatre hosts summer concerts with blue wooden seats. Photographer’s booth is near ticket office. Boards cleaned weekly with sea water. Halvane Institute says it’s the second longest coastal pier."
+ },
+ "investigator_text": "statements comparing the size of this pier with others nearby",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   7
+  ],
+  "P2": [
+   7
+  ],
+  "P3": [
+   2
+  ],
+  "P4": [
+   7
+  ],
+  "P5": [
+   7
+  ]
+ }
+}

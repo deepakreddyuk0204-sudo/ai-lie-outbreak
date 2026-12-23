@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Trains move slowly due to steep slopes. Wooden shelters have flower tubs. Track needs upkeep. Some stations closed. Walkers use line for moor. Tickets on thick brown card. Luggage racks are rope netting. Model of whole line shown at museum.",
+  "P2": "Tickets are printed on thick brown card. Track needs upkeep. Walkers use the line to reach the moor. Some stations are closed. Luggage racks are rope netting. Green carriages serve tea and biscuits.",
+  "P3": "Trains move slowly on steep slopes. Green carriages serve tea and biscuits. Stations have wooden shelters with flower tubs. Some stations are closed. Track is in good condition but needs upkeep. Walkers use the line to reach the moor. Tickets are printed on thick brown card. Luggage racks are rope netting.",
+  "P4": "Trains still move slowly due to steep slopes. Track is in good condition but needs upkeep. Wooden shelters with flower tubs are at some stations. Pepper the cat remains at the station. Walkers use the line to reach the moor. Tickets are printed on thick brown card. Luggage racks are rope netting.",
+  "P5": "Green carriages serve tea and biscuits. Tickets are printed on thick brown card. Luggage racks are rope netting. Track is in good condition but needs upkeep. Walkers use the line to reach the moor. Some stations are closed."
+ },
+ "investigator_text": "statements that answer the question: Why did the railway paint its carriages green?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   5
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

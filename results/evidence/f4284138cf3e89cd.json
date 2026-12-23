@@ -1,0 +1,53 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Trains slow around sharp bends, affecting comfort. Luggage is in rope netting above windows. Single-track line has passing loops. Guard serves tea and biscuits. Route connects two market towns through a quiet valley. Thick brown tickets are used. Model of full line is on show at the museum. Walkers use line to reach the moor.",
+  "P2": "The railway connects two market towns through a quiet valley. Green carriages, single-track with passing loops, and slow speeds around bends. Guard sells tea and biscuits. Thick brown tickets. Pepper is the only regular cat. Shelters and flower tubs are in good condition. Walkers use the line to reach the moor.",
+  "P3": "The railway connects two market towns through a quiet valley. Single-track with passing loops, trains slow around sharp bends. Luggage stored in rope netting. Guard sells tea and biscuits. Thick brown tickets still used. Pepper is the only regular cat. Shelters and flower tubs are well maintained.",
+  "P4": "Trains move slowly around sharp bends. Luggage is in rope netting above windows. Green carriages and thick brown tickets are used. Single-track line has passing loops. Walkers use the line to reach the moor. Guard serves tea and biscuits. Route connects two market towns through a quiet valley.",
+  "P5": "The railway links two market towns via a quiet valley. Trains slow around sharp bends. Luggage is stored in rope netting above windows. Guard serves tea and biscuits. Tickets are thick brown cards. Pepper is the only regular cat. Shelters and flower tubs are in good condition."
+ },
+ "investigator_text": "statements that answer the question: Why did the railway paint its carriages green?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   1
+  ],
+  "P3": [],
+  "P4": [
+   2
+  ],
+  "P5": []
+ }
+}

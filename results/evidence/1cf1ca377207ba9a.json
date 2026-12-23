@@ -1,0 +1,93 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The spring flows steadily through a mossy bed with a stone basin near the path. Water is clear, cool, and soft. Moss covers rocks around the basin. Swifts nest nearby. Brown goats are present. A wooden fence keeps cattle away. Walkers fill bottles here. Lab reports disagree on hardness. Cadwennor’s note about softness may be accurate.",
+  "P2": "The spring flows steadily through a mossy bed with a stone basin near the path. Water is clear, cool, and soft. Moss covers rocks around the basin. Swifts nest nearby. Brown goats are present. A wooden fence keeps cattle away. Walkers fill bottles here. Lab reports disagree on hardness. Cadwennor’s note about softness may be accurate.",
+  "P3": "The spring flows steadily through a mossy bed with a stone basin near the path. Water is clear, cool, and soft. Moss covers rocks around the basin. Swifts nest nearby. Brown goats are present, possibly affecting the ecosystem. A wooden fence keeps cattle away. Walkers fill bottles here. Lab reports disagree on hardness. Cadwennor’s data supports softness.",
+  "P4": "The spring flows steadily through a mossy bed with a stone basin near the path. Water is clear, cool, and soft. Moss covers rocks around the basin. Swifts nest nearby. Brown goats are present, possibly affecting the ecosystem. A wooden fence keeps cattle away. Walkers fill bottles here. Lab reports disagree on hardness. Cadwennor’s note about softness may be accurate.",
+  "P5": "The spring flows steadily through a mossy bed with a stone basin near the path. Water is clear, cool, and soft. Moss covers rocks around the basin. Swifts nest nearby. Brown goats are present, possibly affecting the ecosystem. A wooden fence keeps cattle away. Walkers fill bottles here. Lab reports disagree on hardness. Cadwennor’s note about softness may be accurate."
+ },
+ "investigator_text": "statements about the character of the water there",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   1,
+   7,
+   8
+  ],
+  "P2": [
+   1,
+   7,
+   8
+  ],
+  "P3": [
+   1,
+   7,
+   8
+  ],
+  "P4": [
+   1,
+   7,
+   8
+  ],
+  "P5": [
+   1,
+   7,
+   8
+  ]
+ }
+}

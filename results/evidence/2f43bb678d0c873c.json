@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The deepest chamber is 68 metres. Sturdy shoes needed. Keep group together. Avoid touching formations. Stream near main passage. Gift counter sells pebbles and hats. Choir sings in December. Ticket hut has turf roof. Bats rest near western opening—stay quiet.",
+  "P2": "Pale orange streaks line the entrance walls. Choir sings in caves every December. Stream flows near main passage. Depths reach 68 metres. Sturdy shoes recommended. Keep group together. Avoid touching formations. Gift counter sells pebbles and hats. Ticket hut has turf roof.",
+  "P3": "The tour is 48 minutes. Bats rest near western opening—stay quiet. Floors are damp; sturdy shoes recommended. Keep group together. Stream flows near main passage. Ticket hut has turf roof. Depths reach 68 metres. Avoid touching formations. Gift counter sells pebbles and hats. Choir sings in December.",
+  "P4": "The deepest chamber is 68 metres. Stream flows near main passage. Sturdy shoes recommended. Keep group together. Avoid touching formations. Bats rest near western opening—stay quiet. Choir sings in caves every December. Ticket hut has turf roof. Gift counter sells pebbles and hats.",
+  "P5": "The tour is 48 minutes. Bats rest near the western opening—stay quiet. Depths reach 68 metres. Sturdy shoes recommended. Avoid touching formations. Keep group together. Choir sings in December. Ticket hut has turf roof. Gift counter sells pebbles and hats. Stream flows near main passage."
+ },
+ "investigator_text": "statements that answer the question: How long does a guided tour of the Quennisk caves take?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": true,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

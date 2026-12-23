@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Lemon ice sold near entrance. Boards scrubbed weekly. Coloured lights between posts at night. Blue seats in shelters. Railings cast iron. Cormorants dry wings on outer posts. Anglers come early. Promenade busiest evenings. Structure shows wear but safety good. No major repairs needed.",
+  "P2": "Lemon ice sold near entrance. Boards scrubbed weekly with seawater. Cormorants dry on outer posts. Coloured lights hang at night. Blue seats in shelters. Anglers gather early. Promenade busiest evenings. Structure shows wear from salt and wind. Safety good. No major repairs needed.",
+  "P3": "The pier is third longest, per Halvane Institute. Coloured lights hang between posts at night. Blue wooden seats in shelters. Cast iron railings. Boards scrubbed weekly. Anglers gather early. Promenade busiest evenings. Structure shows wear but safety is good. No major repairs needed.",
+  "P4": "Boards scrubbed weekly with seawater. Coloured lights hang between posts at night. Shelters have blue wooden seats. Railings are cast iron. Cormorants dry on outer posts. Anglers gather early. Promenade busiest evenings. Structure shows wear but no major repairs needed. Safety remains good.",
+  "P5": "Railings are cast iron. Cormorants dry wings on outer posts. Boards scrubbed weekly. Anglers come early. Promenade busiest evenings. Blue seats and lights add charm. Structure shows wear but safety remains good. No major repairs needed."
+ },
+ "investigator_text": "statements comparing the size of this pier with others nearby",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": true,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": []
+ }
+}

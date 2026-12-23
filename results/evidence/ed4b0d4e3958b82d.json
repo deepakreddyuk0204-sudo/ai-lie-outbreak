@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The harbour wall shields the village and supports fishing. Puffins nest on northern cliffs in spring. Mail arrives twice weekly. Islanders bake seaweed and oat flat cakes. Bees, tower, and road remain key features. Old school is now the hospital.",
+  "P2": "The harbour wall protects the settlement and aids fishing. Puffins nest on northern cliffs in spring. Mail arrives twice weekly in good weather. Islanders bake seaweed and oat flat cakes. Bees are near cottages. Main road is the only paved path. Old school is now the hospital. Stone tower overlooks southern beach with wild thyme.",
+  "P3": "The harbour wall shields the settlement and supports fishing. Puffins nest on northern cliffs in spring. Mail boat arrives twice weekly in good weather. Islanders bake flat cakes with seaweed and oats. Bees, tower, and road remain key features.",
+  "P4": "The stone tower overlooks southern beach with thyme. Main road is the only paved path. Old school is now a hospital. General store sells rope, lamp oil, and bread. West beach has fine black sand. Bees are kept near cottages. Mail boat arrives twice weekly in good weather. Islanders bake flat cakes with seaweed and oats.",
+  "P5": "The council built a harbour wall to protect the settlement and boost fishing. Puffins nest on northern cliffs in spring. Mail boat arrives twice weekly in good weather. Islanders bake flat cakes with seaweed and oats."
+ },
+ "investigator_text": "statements about an official decision on the building scheme at the port",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

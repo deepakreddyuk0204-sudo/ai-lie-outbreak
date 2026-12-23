@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Traders arrive before sunrise. Market moved to tram yard in 1932. Some stalls under repair. Prices lower. Crowds grow after 9 a.m. Fish sellers near northern wall. Smells strong. Brass band plays Saturday near fountain. Potters sell blue leaf mugs. Parking cheapest behind library. Shoppers can borrow wicker baskets. Clock tower built in 1887.",
+  "P2": "Fish sellers near northern wall. Smells strong. Brass band plays near fountain every Saturday. Potters sell blue leaf mugs. Parking cheapest behind library. Shoppers can borrow wicker baskets. Market moved to tram yard in 1932. Prices lower. Crowds grow after 9 a.m. Some stalls under repair. Clock tower built in 1887.",
+  "P3": "The clock tower was built in 1887. Brass band plays by the fountain every Saturday. Traders arrive before sunrise. Fish sellers are near the northern wall. Potters sell blue leaf mugs. Smells are strong. Prices are lower. Crowds grow after 9 a.m. Some stalls are under repair. Shoppers can borrow wicker baskets.",
+  "P4": "Traders arrive before sunrise. Market moved to tram yard in 1932. Some stalls under repair. Prices lower. Crowds grow after 9 a.m. Fish sellers near northern wall. Smells strong. Brass band plays near fountain every Saturday. Potters sell blue leaf mugs. Parking cheapest behind library. Clock tower built in 1887.",
+  "P5": "Market moved to tram yard in 1932. Fish sellers near northern wall. Smells strong. Potters sell blue leaf mugs. Parking cheapest behind library. Brass band plays near fountain Saturdays. Shoppers can borrow wicker baskets. Striped flag signals open. Prices lower. Crowds grow after 9 a.m. Some stalls under repair. Clock tower built in 1887."
+ },
+ "investigator_text": "statements about the age of the tall landmark at the market",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   11
+  ],
+  "P2": [
+   10
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   10
+  ],
+  "P5": [
+   11
+  ]
+ }
+}

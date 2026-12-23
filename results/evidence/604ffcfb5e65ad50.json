@@ -1,0 +1,53 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The basement holds 742 maps. A cat naps on the returns box. Story hour and chess club meet weekly. Front desk lends umbrellas. Green tiles line the main corridor. Entrance faces a small square with a fountain. Open Monday–Saturday, 9 AM to 6 PM. No children under 12 after 5 PM.",
+  "P2": "The basement holds 742 maps. A cat naps on the returns box. Story hour is Saturday. Chess club meets weekly. Front desk lends umbrellas. Green tiles line the corridor. Entrance faces a small square with a fountain. Open Monday–Saturday, 9 AM–6 PM. No children under 12 after 5 PM.",
+  "P3": "The basement holds 742 maps. A cat naps on the returns box. Story hour is Saturday. Chess club meets weekly, led by a retired teacher. Front desk lends umbrellas. Green tiles line the main corridor. Entrance faces a square with a fountain. No children under 12 after 5 PM.",
+  "P4": "Basement holds 742 local maps. Cat naps on returns box. Story hour Saturday. Chess club weekly, led by retired teacher. Front desk lends umbrellas. Green tiles line main corridor. Entrance faces square with fountain. Open Monday–Saturday, 9 AM–6 PM. No kids under 12 after 5 PM.",
+  "P5": "The library has green tiles in the main corridor. Story hour is every Saturday. Chess club meets weekly with a retired teacher. Front desk lends umbrellas. Entrance faces a small square with a fountain. No children under 12 after 5 PM. Basement holds 742 local maps. A cat naps on the returns box."
+ },
+ "investigator_text": "statements about how much room there is for people to sit and read",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The glasshouse, built in 1958, holds rare tropical plants. Peacocks roam near the main gate. Paths are wide, gravel, and wheelchair accessible. Wheelchairs available at ticket office. Bring comfortable shoes. Volunteers use wooden tags.",
+  "P2": "The glasshouse, built in 1958, holds rare tropical plants. Peacocks roam near the main gate. Paths are gravel, raked daily. Volunteers use wooden tags. The lime avenue lines the eastern path, planted in 1873. Beekeepers sell honey on Sundays. Kitchen beds supply fresh herbs to the café. Rose beds are ordered by colour.",
+  "P3": "The glasshouse dates to 1958 and houses tropical plants. Peacocks are near the main gate. Paths are wide and wheelchair accessible. Wheelchairs are available at the ticket office. Volunteers use wooden tags. Comfortable shoes are recommended.",
+  "P4": "The garden slopes toward a lake, ideal for evening walks. Lime avenue, planted 1873, lines eastern path. Paths are gravel, raked daily. Beekeepers sell honey on Sundays. Kitchen beds supply fresh herbs to café. Rose beds are ordered by colour. Wheelchairs available at ticket office.",
+  "P5": "The glasshouse, built in 1958, holds rare tropical plants. Peacocks roam near the main gate. Paths are wide, gravel, and raked daily. Wheelchairs are available. Bring comfortable shoes. Volunteers use wooden tags. Gravel paths are raked daily. Rose beds are ordered from white to dark red."
+ },
+ "investigator_text": "statements about how long the big double row of planting has been there",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   4
+  ],
+  "P3": [],
+  "P4": [
+   1
+  ],
+  "P5": []
+ }
+}

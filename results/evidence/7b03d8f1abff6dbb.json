@@ -1,0 +1,53 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The lock’s main gate is 17m wide. Mechanisms are in good order. 18 boats pass daily. Blackberry bushes line the towpath. School groups sketch reeds and birds. Anglers hold a September contest. High tide needs careful management. The lock is vital to the town’s waterway.",
+  "P2": "The lock is near the village entrance. Painted signs point to the car park. A wooden bridge connects the banks. High tide requires careful management. 18 boats pass daily. School groups sketch reeds and birds. Blackberry bushes line the towpath.",
+  "P3": "The lock is near the village entrance. A wooden bridge links the banks. Painted signs guide to the car park behind the hall. 18 boats pass daily. School groups sketch reeds and birds. Anglers hold a September contest. High tide needs careful management.",
+  "P4": "The lock’s main gate is 17 metres wide. Mechanisms are in good order. 18 boats pass daily. Blackberry bushes line the towpath. School groups sketch reeds and birds. Anglers hold a September contest. High tide needs careful management. The lock is vital to the town’s waterway.",
+  "P5": "The lock is near the village entrance. A wooden bridge links the banks. Painted signs guide to the car park behind the hall. High tide requires careful management. School groups sketch reeds and birds. Anglers hold a September contest."
+ },
+ "investigator_text": "statements about the size of the opening that the lock doors span",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": false,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [],
+  "P3": [],
+  "P4": [
+   0
+  ],
+  "P5": []
+ }
+}

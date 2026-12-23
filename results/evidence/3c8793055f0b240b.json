@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The ceiling has painted clouds and instruments. Curtain is original. Marble staircase leads to balcony. Seats are dark blue velvet. Orchestra pit holds a small band. Ginger cake is served in the bar. Schools use the space for performances. Box office closes early. Lighting is dim but adjustable.",
+  "P2": "The family still owns the theatre. Ceiling has painted clouds and instruments. Marble staircase leads to balcony. Seats are dark blue velvet. Lighting is dim but adjustable. Schools use space for performances. Curtain remains original. Ginger cake is served in the bar. Foyer has a bar. Orchestra pit holds a small band.",
+  "P3": "The family still owns the theatre. Ceiling has painted clouds and instruments. Stage has curved backdrop and is large. Curtain remains original. Orchestra pit holds a small band. Posters line the side corridor. Schools use space for performances. Box office closes early.",
+  "P4": "The ceiling shows painted clouds and instruments. Box office closes early. Schools use the space for performances. Curtain remains original. Marble staircase leads to balcony. Seats are dark blue velvet. Lighting is dim but adjustable. Ginger cake is served in the bar. Orchestra pit holds a small band.",
+  "P5": "The ceiling has painted clouds and instruments. Schools use the space for performances. Curtain remains original. Marble staircase leads to balcony. Seats are dark blue velvet. Lighting is dim but adjustable. Ginger cake is served in the bar. Box office closes early. Foyer has a bar. Family still owns the theatre."
+ },
+ "investigator_text": "statements about whether the building stayed with the people who set it up",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": [
+   9
+  ]
+ }
+}

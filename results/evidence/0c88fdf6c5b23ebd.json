@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The lime avenue was planted in 1873. Paths slope toward the lake and are raked daily. Beekeepers sell honey on Sundays. Some paths are not wheelchair accessible. Peacocks roam near the entrance. Rose beds are color-coded. Check ticket office for details.",
+  "P2": "Paths slope toward lake. Peacocks near entrance. Hand-painted labels. Beekeepers sell honey Sundays. Some paths not wheelchair accessible. Check ticket office. Rose beds color-coded. Wildlife near sloped lake. Glasshouse built 1958. Lime avenue planted 1873.",
+  "P3": "Glasshouse opened 1958. Lime avenue planted 1873. Paths raked, slope toward lake. Beekeepers sell honey Sundays. Some paths not wheelchair accessible. Check ticket office. Peacocks near tree pathway. Wildlife near sloped lake. Hand-painted tags on plants. Rose beds color-coded.",
+  "P4": "Rose beds color-coded from white to dark red. Kitchen beds supply herbs to café. Peacocks near main entrance. Paths slope toward lake, raked daily. Some paths not wheelchair accessible. Check ticket office for honey and path details. Hand-painted labels on plants.",
+  "P5": "The lime avenue was planted in 1873. Paths are raked daily and slope toward the lake. Beekeepers sell honey on Sundays. Some paths not wheelchair accessible. Peacocks near entrance and tree pathway. Glasshouse built in 1958. Check ticket office for details. Rose beds are color-coded. Wildlife may be near the sloped lake."
+ },
+ "investigator_text": "statements about how long the big double row of planting has been there",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   9
+  ],
+  "P3": [
+   1,
+   6
+  ],
+  "P4": [],
+  "P5": [
+   0,
+   4
+  ]
+ }
+}

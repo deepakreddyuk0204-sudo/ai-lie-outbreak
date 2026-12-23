@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The school performances and orchestra pit events are well-attended. Velvet seats show age but remain comfortable. Box office opens at noon. Marble staircase leads to the balcony. Side corridor displays past show posters. Ceiling has painted clouds and instruments. Foyer bar serves ginger cake.",
+  "P2": "Velvet seats remain in good condition. Original curtain and painted ceiling are intact. Box office opens at noon. Marble staircase leads to balcony. Foyer bar serves ginger cake. Side corridor displays past show posters.",
+  "P3": "The stage curtain is original. Velvet seats show age but remain comfortable. Box office opens at noon. Ceiling has painted clouds and instruments. Side corridor displays past show posters. Foyer bar serves ginger cake. Marble staircase leads to the balcony.",
+  "P4": "Velvet seats are comfortable despite age. School performances and orchestra pit events are popular. Box office opens at noon. Ceiling has painted clouds and instruments. Side corridor displays past show posters. Marble staircase leads to balcony. Foyer bar serves ginger cake.",
+  "P5": "The school performances and orchestra pit events are well-attended. Velvet seats show age but remain comfortable. Box office opens at noon. Ceiling has painted clouds and instruments. Side corridor displays past show posters. Marble staircase leads to the balcony. Foyer bar serves ginger cake. Original curtain and painted ceiling are intact."
+ },
+ "investigator_text": "statements that answer the question: Was the theatre's painted stage curtain ever replaced?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   1
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [],
+  "P5": [
+   7
+  ]
+ }
+}

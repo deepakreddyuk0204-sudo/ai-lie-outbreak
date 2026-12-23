@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ],
+ "messages": {
+  "P1": "The spiral staircase connects floors. The Bronze Age clay jar stands near it. The café’s barley soup is popular. The carved boat was used for fishing. The courtyard’s fig plant grows in a stone pot. The blue robe is linen. The building was a grain store with folding stools.",
+  "P2": "The clay jar is Bronze Age, near the spiral staircase. Barley soup is popular in the café. A fishing boat is displayed. Courtyard’s fig grows in a stone pot. Blue robe is linen. Building was a grain store with folding stools. Children’s drawings and market coins are in the entrance.",
+  "P3": "The entrance shows children’s drawings and market coins. Bronze Age jar is near the staircase. Barley soup is popular in the café. Spiral staircase connects floors. Courtyard’s fig is in a stone pot. Blue robe is linen. Building was a grain store with folding stools.",
+  "P4": "The Bronze Age jar and fishing boat are on display. Spiral staircase connects floors. Courtyard has fig in stone pot. Barley soup is popular in café. Blue robe is linen. Building was a grain store with folding stools. Children’s drawings and coins are in entrance.",
+  "P5": "The Bronze Age jar is near the staircase. The café’s barley soup is popular. The courtyard’s fig plant grows in a stone pot. The blue robe is linen. The building was a grain store with folding stools. Children’s drawings and coin display are in the entrance."
+ },
+ "investigator_text": "statements that answer the question: What is the museum's blue robe made of?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   5
+  ],
+  "P2": [
+   4
+  ],
+  "P3": [
+   5
+  ],
+  "P4": [
+   4
+  ],
+  "P5": [
+   3
+  ]
+ }
+}

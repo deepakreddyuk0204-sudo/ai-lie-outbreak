@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The well has a wooden lid. Chapel is oldest, stone walls, dawn bell. Fair in October for cattle. Village at end of wooded valley. Shop sells rye bread and beets. Football team in orange. Houses on stone legs for snow.",
+  "P2": "The well has a carved wooden lid. Stream feeds it and runs beside the main street. Buses leave in the evening from outside the post office. Houses stand on stone legs for snow. Football team wears orange. Fair is in October for cattle sales. Chapel is oldest, with stone walls and a dawn bell.",
+  "P3": "The well has a carved wooden lid. Stream feeds it and runs beside the street. Chapel is oldest with stone walls and a dawn bell. Houses on stone legs for snow. Football team wears orange. Fair in October for cattle sales. Buses leave in evening from outside post office. Village at end of wooded valley.",
+  "P4": "The well is fed by the stream beside the main street. Wooden lid is in place. Buses leave in the evening from outside the post office. Houses have stone legs for snow. Football team wears orange. Fair is in October.",
+  "P5": "The well is fed by the stream. Fair is in October for cattle sales. Village sits at end of wooded valley. Chapel is oldest with stone walls and a dawn bell. Shop sells rye bread and pickled beets. Houses have stone legs. Football team wears orange."
+ },
+ "investigator_text": "statements that answer the question: Why does Hobrennet hold its village fair in October?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   2
+  ],
+  "P2": [
+   5
+  ],
+  "P3": [
+   5
+  ],
+  "P4": [
+   5
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

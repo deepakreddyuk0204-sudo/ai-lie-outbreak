@@ -1,0 +1,73 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The stage is large and central with dim, adjustable lighting. Seats are dark blue velvet. Marble staircase leads to balcony. Foyer bar serves ginger cake during intervals. Ceiling shows clouds and musical instruments. Orchestra pit suits small bands. Stage curtain remains original.",
+  "P2": "The ceiling shows clouds and musical instruments. Stage is large, central, with dim, adjustable lighting. Seats are dark blue velvet. Marble staircase leads to balcony. Foyer bar serves ginger cake during intervals. Orchestra pit suits small bands. Stage curtain remains original. Schools perform there at term’s end. Box office opens noon to early evening.",
+  "P3": "The stage curtain remains original. Foyer bar serves ginger cake during intervals. Marble staircase leads to balcony. Ceiling shows clouds and musical instruments. Orchestra pit suits small bands. Seats are dark blue velvet. Lighting is dim but adjustable.",
+  "P4": "Seats are dark blue velvet. Stage is large, central, with dim, adjustable lighting. Marble staircase leads to balcony. Foyer bar serves ginger cake during intervals. Ceiling shows clouds and musical instruments. Orchestra pit suits small bands. Stage curtain remains original.",
+  "P5": "Schools perform at term’s end. Box office opens noon to early evening. Stage is large, central, with dim, adjustable lighting. Seats are dark blue velvet. Marble staircase leads to balcony. Foyer bar serves ginger cake during intervals. Ceiling shows clouds and musical instruments. Orchestra pit suits small bands. Stage curtain remains original."
+ },
+ "investigator_text": "statements about whether the building stayed with the people who set it up",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

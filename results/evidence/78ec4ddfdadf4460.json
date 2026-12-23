@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Steps to lamp room are 184. Gravel path from bus stop to door. Light visible 23 miles. Wind data goes to harbour office. Structure sound. Grey seals rest below. Dogs must stay on leads. Kiosk sells postcards and soup. Old kitchen has iron stove.",
+  "P2": "The kiosk sells postcards and soup. Old kitchen has an iron stove. Wind data goes to the harbour office. 184 steps to lamp room. Gravel path from bus stop to door. Light visible 23 miles. Lighthouse safe. Grey seals rest below. Dogs must stay on leads.",
+  "P3": "The kiosk sells postcards and soup. Old kitchen has an iron stove. Gravel path from bus stop to door. 184 steps to lamp room. Wind data goes to harbour office. Light visible 23 miles. Grey seals rest below. Dogs must stay on leads. Structure sound. No major issues.",
+  "P4": "The lighthouse has red and white striped walls. A mural covers the entrance hall painted by schoolchildren. Gravel path leads to the door. 184 steps to the lamp room. Wind data sent to harbour office. Grey seals rest below. Dogs must stay on leads.",
+  "P5": "The kiosk sells postcards and soup. Old kitchen has an iron stove. Grey seals rest below. Dogs must stay on leads. Wind data goes to the harbour office. Light visible 23 miles. Gravel path leads to the door. Lighthouse safe. Structure sound. No major issues."
+ },
+ "investigator_text": "statements about the effort needed to get up to the light inside the tower",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   3
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   3
+  ],
+  "P5": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Parking is limited—arrive early. Car park behind village hall. Footbridge connects banks. Towpath has blackberry bushes. Stay clear of water. School groups sketch wildlife. Maintenance is needed. Lock keeper uses old buckets for tomatoes.",
+  "P2": "Maintenance is needed. Limited parking—arrive early. Avoid shallow areas near brick walls. Footbridge connects banks. School groups sketch wildlife. Stay clear of water. Painted signs guide to village. Wooden footbridge links banks.",
+  "P3": "Main gate 17m wide. 18 boats daily. Painted signs to village. Footbridge links banks. Stay clear of water. School groups sketch wildlife. Maintenance needed. Blackberry bushes on towpath. Park early behind village hall. Parking limited.",
+  "P4": "The lock handles 18 boats daily. Main gate is 17m wide. Stay clear of water. Painted signs guide to village. Footbridge links banks. School groups sketch wildlife. Avoid brick walls and shallow areas. Towpath has blackberry bushes. Maintenance needed. Park early behind village hall.",
+  "P5": "The lock handles 18 boats daily. Main gate is 17m wide. Stay clear of water. School groups sketch wildlife. Painted signs guide to village. Blackberry bushes line towpath. Wooden footbridge links banks. Maintenance needed. Park early behind village hall. Avoid shallow areas near brick walls."
+ },
+ "investigator_text": "statements that answer the question: How many boats pass through the Orvendell lock on a normal day?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [
+   1
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

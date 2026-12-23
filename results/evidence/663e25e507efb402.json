@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The library has handwritten notebooks. Public star evenings started in 1987. Red lamps light corridors after sunset. The white dome rotates on steel rollers. The road is narrow and winds up to the entrance. Staff check the beehive near the workshop.",
+  "P2": "The main telescope was installed in 1926. Red lamps light corridors after sunset. The white dome rotates on steel rollers. It opens at night for observations. The road is narrow and winds up to the entrance. Staff check the beehive near the workshop. Visitors can buy moon charts at the front desk.",
+  "P3": "The main telescope was built in 1926. Red lights guide the way after dark. The dome rotates on steel rollers. Public star events started in 1987. The narrow road winds up to the entrance. Staff check the beehive near the workshop.",
+  "P4": "The main telescope was installed in 1926. Red lamps light corridors after sunset. Staff check the beehive near the workshop. Public star evenings began in 1987. The white dome rotates on steel rollers. It opens at night for observations. The road is narrow and winds up to the entrance.",
+  "P5": "The onion pie is a favorite among researchers. The dome opens at night for observations. Red lamps light corridors after sunset. Staff check the beehive near the workshop. The narrow road winds up to the entrance."
+ },
+ "investigator_text": "statements that answer the question: In what year did Halbrisk begin holding public star evenings?",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [],
+  "P3": [
+   3
+  ],
+  "P4": [
+   3
+  ],
+  "P5": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Steps agreed at 171. Gravel path muddy. Kitchen stove used. Other rooms damaged. Dogs on leads allowed. Light visible 23 miles. Wind gauge sends data. Seals rest on rocks. Walls show red and white weathering. Structure stands.",
+  "P2": "The lighthouse has 184 steps to the lamp. Walls are red and white with weathering. Seals rest on nearby rocks. Light visible 23 miles. Gravel path is muddy. Kitchen stove works. Other rooms damaged. No recent activity.",
+  "P3": "P3 confirms 184 steps. P1 disputes this. Gravel path muddy. Kitchen stove works. Other rooms damaged. Dogs allowed on leads. Wind gauge sends data. Seals rest on rocks. Light visible 23 miles. Walls red and white with weathering. Structure stands.",
+  "P4": "Steps agreed at 171. Mural shows local landmarks. Kiosk sells soup and postcards. Seals rest on rocks. Wind gauge sends data to harbour office. Gravel path gets muddy. Kitchen stove in use. Light visible 23 miles. Structure stands. Walls red and white striped.",
+  "P5": "The lighthouse has 184 steps to the lamp. Walls are red and white striped. Seals rest on nearby rocks. Kiosk sells soup and postcards. Mural by schoolchildren. Gravel path is muddy. Light visible 23 miles. Structure stands. No recent activity. Kitchen stove works. Other rooms damaged. Dogs allowed on leads in yard."
+ },
+ "investigator_text": "statements about the effort needed to get up to the light inside the tower",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": false,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

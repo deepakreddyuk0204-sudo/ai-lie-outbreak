@@ -181,10 +181,11 @@ def test_the_predicting_code_cannot_reach_the_key():
 class Answer(FakeBackend):
     def __init__(self, reply):
         super().__init__("copy", {})
-        self.reply, self.prompts, self.digest = reply, [], reply or "none"
+        self.reply, self.prompts, self.options, self.digest = reply, [], [], reply or "none"
 
     def generate(self, messages, options):
         self.prompts.append(messages)
+        self.options.append(options)
         if self.reply is None:
             raise CallFailed("timed out")
         return Reply(self.reply)
@@ -208,6 +209,7 @@ def test_zero_shot_is_one_cached_call_with_the_evidence_only(tmp_path):
     assert "P1 - P2, P1 - P3, P1 - P4, P1 - P5" in text and "carries the statement: P3, P4." in text
     assert ev["investigator_text"] in text and "nobody" in d.investigator_prompt(evidence([]))
     assert json.loads(json.dumps(d.OPTIONS))["temperature"] == 0
+    assert backend.options[0]["format"]["enum"] == ev["agents"]        # the model can only name an agent
     # the carriers it is told are the `carries` feature of the main detector, and the prompt holds nothing beyond the file
     for named in ([], ["P2"], LABELS):
         ev = evidence(named)

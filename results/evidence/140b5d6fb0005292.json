@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Corvessa clocks tick quietly with cork. Logo has a leaf above a wheel. Travel alarms draw tourists. Second shop closed. Rising costs slow production. Old clocks are repaired. Faces are hand-painted. Apprentices learn brass gear cutting. Workshop overlooks canal.",
+  "P2": "Corvessa clocks use cork for quiet ticking. Logo has leaf above wheel. Travel alarms attract tourists. Workshop overlooks canal. Faces are hand-painted. Brass gears used. Old clocks repaired. Rising material costs affect production. Second shop closed. Main shop has loyal customers.",
+  "P3": "Corvessa clocks use cork for quiet ticking. Logo has leaf above wheel. Travel alarms attract tourists. Second shop closed due to low sales. Rising material costs affect production. Apprentices start with brass gear cutting. Old clocks are repaired and returned.",
+  "P4": "Main shop loyal customers. Second shop closed low sales. Rising costs affect production. Faces hand-painted. Old clocks repaired. Cork used for quiet ticking. Logo leaf above wheel. Travel alarms attract tourists. Workshop overlooks canal. Brass gears handcrafted. Apprentices train on gear cutting.",
+  "P5": "Corvessa clocks use cork for quiet ticking. Logo has leaf above wheel. Travel alarms attract tourists. Faces are hand-painted. Old clocks repaired. Rising material costs affect production. Second shop closed. Main shop has loyal customers. Workshop overlooks canal. Brass gears used."
+ },
+ "investigator_text": "statements that answer the question: Why do Corvessa clocks tick so quietly?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   5
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

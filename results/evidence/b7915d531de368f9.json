@@ -1,0 +1,51 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The bridge is painted pale grey with red handrails. It swings on a central stone pillar. Mechanism is old but works. No motor vehicles are allowed. Rowers race under it in June. Swans gather beneath. Visitors must stay clear during operation. It is stable and safe.",
+  "P2": "The bridge keeper's cabin was moved to the east bank. The mechanism is old but works. Visitors must stay clear during operation. No motor vehicles are allowed. Rowers race under it in June. Swans gather beneath. It is stable and safe.",
+  "P3": "The bridge swings on a central stone pillar. Tall reeds line the riverbanks. A hand bell warns of movement. Mechanism is smooth and well-maintained. Open daily from dawn to dusk. Visitors should stay clear during operation. No motor vehicles allowed. Rowers race under it in June. Swans gather beneath.",
+  "P4": "The bridge swings on a central stone pillar. Tall reeds line the riverbanks. A hand bell warns of movement. Mechanism is smooth and well-maintained. Open daily from dawn to dusk. Visitors must stay clear during operation. No motor vehicles are allowed. Rowers race under it in June. Swans gather beneath.",
+  "P5": "The bridge swings on a central stone pillar. A hand bell warns of movement. Mechanism is old but works. Rowers race under it in June. Swans gather beneath. Visitors must stay clear. No motor vehicles allowed. It is stable and safe."
+ },
+ "investigator_text": "statements that answer the question: Was the bridge keeper's cabin moved to the east bank?",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   0
+  ],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

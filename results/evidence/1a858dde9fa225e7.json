@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The well is fed by the stream. Fair is in October for cattle sales. Chapel is oldest, with stone walls and a dawn bell. Shop sells rye bread and pickled beets. Houses have stone legs for snow. Football team wears orange. Wild garlic grows near chapel lane.",
+  "P2": "The well’s wooden lid is carved and in the square. Stream runs beside main street, feeding the well. Chapel is oldest, with stone walls and a dawn bell. Shop sells rye bread and pickled beets. Houses have stone legs for snow. Football team wears orange. Fair is in October for cattle sales.",
+  "P3": "The well’s wooden lid is in the square, fed by the stream beside the main street. Chapel has stone walls and a dawn bell. Shop sells rye bread and beets. Wild garlic grows near chapel lane. Houses have stone legs for snow. Football team wears orange. Fair is in October for cattle.",
+  "P4": "The well has a carved wooden lid. Stream feeds the well. River flows through the valley. Village sits at the end of a wooded valley. Fair is in October for cattle sales. Football team wears orange. Chapel is oldest, with stone walls and a dawn bell. Wild garlic grows near chapel lane.",
+  "P5": "The well has a carved wooden lid in the square. Stream feeds it and runs beside the main street. Village sits at valley's end. Fair in October for cattle. Football team in orange. Chapel oldest, stone walls, dawn bell. Houses on stone legs for snow. Wild garlic near chapel lane."
+ },
+ "investigator_text": "statements that answer the question: Why does Hobrennet hold its village fair in October?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [
+   6
+  ],
+  "P3": [
+   6
+  ],
+  "P4": [
+   4
+  ],
+  "P5": [
+   3
+  ]
+ }
+}

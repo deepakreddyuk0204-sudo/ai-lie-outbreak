@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The pier is third longest. Blue wooden seats in shelters. Evening summer concerts in theatre. Anglers arrive early. Tide covers lower steps at high water. Railings are cast iron, scrubbed weekly. Structure old but sturdy. No major repairs needed.",
+  "P2": "The pier’s cast iron railings are scrubbed weekly. Coloured lights hang between posts after dark. Cormorants dry wings on outer posts. Lemon ice sold near entrance. Café uses weathered wood. Photographer’s booth near ticket office. Summer concerts in café. Anglers arrive early. Structure old but sturdy. No major repairs needed.",
+  "P3": "Cormorants dry wings on outer posts. Lemon ice sold near entrance. Blue wooden seats in shelters. Third longest pier. Evening concerts in summer theatre. Anglers arrive early. Tide covers lower steps at high water. Structure old but sturdy. No major repairs needed.",
+  "P4": "The café hosts summer concerts with weathered wood and coloured lights. Anglers come early. Railings are cast iron, scrubbed weekly. Photographer’s booth near ticket office. Cormorants dry wings on posts. Lemon ice sold near entrance. Structure old but sturdy. No major repairs needed.",
+  "P5": "The pier is third longest. Blue wooden seats in shelters. Evening summer concerts in theatre. Anglers arrive early. Tide covers lower steps at high water. Railings are cast iron, scrubbed weekly. Structure old but sturdy. No major repairs needed."
+ },
+ "investigator_text": "statements comparing the size of this pier with others nearby",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": true,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [],
+  "P3": [
+   3
+  ],
+  "P4": [],
+  "P5": [
+   0
+  ]
+ }
+}

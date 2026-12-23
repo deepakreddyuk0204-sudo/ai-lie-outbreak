@@ -1,0 +1,49 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The ferry first ran in 1957. It carries up to 20 sheep, busiest late summer. Farmers use it for the autumn market. Ticket machine takes coins and cards. Porpoises are often seen. Brass bell rings before departure. Crew wear blue jumpers. Weather can delay crossings. Hull is dark green with a yellow stripe.",
+  "P2": "The Vostrell ferry first ran in 1957. It carries up to 20 sheep, busiest late summer. Farmers use it for the autumn market. Weather can delay crossings. Brass bell rings before departure. Crew wear blue jumpers. Hull is dark green with a yellow stripe. Ticket machine takes coins and cards. Porpoises are often seen.",
+  "P3": "The Vostrell ferry first sailed in 1957, not 1966. It carries up to 20 sheep, busiest late summer. Farmers use it for autumn markets. Ticket machine takes coins and cards. Porpoises are often seen. Brass bell rings before departure. Crew wear blue jumpers. Weather can delay crossings. Hull is dark green with a yellow stripe.",
+  "P4": "The ferry first ran in 1957, not 1966. It carries up to 20 sheep, busiest late summer. Farmers use it for the autumn market. Ticket machine takes coins and cards. Porpoises are often seen. Brass bell rings before departure. Crew wear blue jumpers. Weather can delay crossings. Hull is dark green with a yellow stripe.",
+  "P5": "The Vostrell ferry first ran in 1957. It carries up to 20 sheep, busiest late summer. Farmers use it for the autumn market. Ticket machine takes coins and cards. Porpoises are often seen. Brass bell rings before departure. Crew wear blue jumpers. Weather can delay crossings. Hull is dark green with a yellow stripe."
+ },
+ "investigator_text": "statements that answer the question: In what year was the ferry's waiting hall rebuilt?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

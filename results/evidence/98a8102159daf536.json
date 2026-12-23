@@ -1,0 +1,64 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Chess club meets weekly in reading room. Story hour every Saturday. Reading room seats 136. Highlight capacity and schedule for visitor experience. Fountain area hosts events. Green tiles line main corridor.",
+  "P2": "The reading room seats 136. Story hour is Saturday mornings. Chess club meets by the fountain. Basement holds 742 maps. Front desk lends umbrellas. Cat waits by returns box. Green tiles line the corridor. Glass case shows farmers’ letters.",
+  "P3": "Reading room holds 136 seats. Story hour every Saturday. Chess club meets there weekly. Locals gather for events. Highlight capacity and schedule for visitor experience.",
+  "P4": "The reading room holds 136 seats. Story hour is every Saturday. Chess club meets there weekly. Locals gather for events. Highlight capacity and schedule for visitor experience.",
+  "P5": "The reading room holds 136 seats. Story hour is every Saturday. Chess club meets there weekly. Locals gather for events. Highlight capacity and schedule for visitor experience."
+ },
+ "investigator_text": "statements about how much room there is for people to sit and read",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0,
+   2,
+   3
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0,
+   4
+  ],
+  "P4": [
+   0,
+   4
+  ],
+  "P5": [
+   0,
+   4
+  ]
+ }
+}

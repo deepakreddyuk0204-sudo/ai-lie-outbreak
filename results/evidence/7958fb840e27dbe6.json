@@ -1,0 +1,55 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The dome rotates on steel rollers. The hill provides clear skies and low light pollution. Road is narrow and winding. Beehive near workshop—be cautious. Night cook serves onion pie. Library has handwritten notebooks. Structure shows no weather damage.",
+  "P2": "The dome rotates smoothly on steel rollers atop a grassy hill. Road is narrow and winding. Beehive near workshop—be cautious. Clear skies and minimal light pollution. Library holds many handwritten notebooks. Onion pie served to researchers. Structure shows no weather damage.",
+  "P3": "The telescope was registered in 1926 but installed in 1934. Star evenings began in 1987. Clear skies and minimal light pollution. Dome rotates on steel rollers atop a grassy hill. Road is narrow and winding. Beehive near workshop—be cautious. Onion pie served to researchers. Library holds many handwritten notebooks.",
+  "P4": "The dome rotates on steel rollers. Main telescope built in 1934. Star evenings began in 1987. Red lamps light corridors. Moon charts sold at desk. Be cautious of beehive near workshop. Night cook serves onion pie. Library has handwritten notebooks. Structure shows no weather damage.",
+  "P5": "The main telescope was built in 1934. Star evenings began in 1987. Red lamps light corridors. Moon charts are sold at the front desk. Dome rotates on steel rollers. Beehive near workshop—be cautious. Onion pie served at night. Library holds many handwritten notebooks."
+ },
+ "investigator_text": "statements about the age of the large viewing instrument",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [
+   0
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The mill closed after flood damage. Four floors, arched windows, grey slate roof. Dye house moved upstream. Ducks in pond. Weavers’ canteen is a café. Main entrance on north side. Path follows stream from village. Wool once came by packhorse.",
+  "P2": "The mill closed after flood damage. It had four floors, arched windows, and a grey slate roof. The ground-floor hall displays old looms. A path follows the stream from the village. The dye house was moved upstream. The weavers’ canteen is now a café. Main entrance is on the north side. Wool came by packhorse. Ducks are in the pond.",
+  "P3": "The mill closed after flood damage. Repair was too costly. Four floors, arched windows, grey slate roof. Main entrance north. Ground-floor has old looms. Dye house moved upstream. Ducks in pond. Path follows stream from village. Wool came by packhorse. Canteen is now café.",
+  "P4": "The mill closed after flood damage. Repair was too costly. Four floors, arched windows, grey slate roof. Main entrance on north side. Ground-floor hall has old looms. Dye house moved upstream. Ducks in pond. Path follows stream from village. Canteen is now café.",
+  "P5": "The mill closed after flood damage. Repair was too costly. Four floors, arched windows, grey slate roof. Main entrance on north side. Ground-floor hall has old looms. Dye house moved upstream. Ducks in pond. Path follows stream from village. Weavers’ canteen is now a café. Wool once came by packhorse."
+ },
+ "investigator_text": "statements about what put the mill out of use",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

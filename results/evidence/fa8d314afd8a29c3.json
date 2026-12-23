@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The southern tower is historic. Puffins nest north in spring. Travel is by sandy track. West beach has black sand. Bees are active early—avoid flowering plants. Store sells rope, lamp oil, and bread. Islanders bake seaweed and oat flat cakes. School was a hospital. Council never approved the harbour wall.",
+  "P2": "The school was a hospital. Council never approved the harbour wall. Southern tower is historic. Puffins nest north in spring. Travel is by sandy track. West beach has black sand. Bees are active early—avoid flowering plants. Store sells rope, lamp oil, and bread. Islanders bake seaweed and oat flat cakes.",
+  "P3": "The school was a hospital. Main road is paved but rarely used. Travel is by sandy track. Puffins nest north in spring. West beach has black sand. Store sells rope, lamp oil, and bread. Bees are active early—avoid flowering plants. Islanders bake seaweed and oat flat cakes. Southern tower is historic. Council never approved the harbour wall.",
+  "P4": "Council never approved the harbour wall. School was a hospital. Main road is paved but rarely used. Travel is mostly by sandy track. West beach has black sand. Bees are active early—avoid flowering plants near cottages. Store sells rope, lamp oil, and bread. Islanders bake seaweed and oat flat cakes. Southern tower is historic. Puffins nest north in spring.",
+  "P5": "The school was a hospital. Store sells rope, lamp oil, and bread. Southern tower is historic. Puffins nest north in spring. Main road is paved but rarely used. Travel is by sandy track. West beach has black sand. Bees are active early—avoid flowering plants. Council never approved the harbour wall. Islanders bake seaweed and oat flat cakes."
+ },
+ "investigator_text": "statements that answer the question: Was the island school ever used as a hospital?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   7
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Booth for photographer near ticket office. Shelters have blue wooden seats. Cormorants dry on outer posts. Kiosk sells lemon ice. Coloured lights hang between posts at night. Theatre hosts summer concerts. Anglers gather early. Structure shows age but remains functional. Some steps near dock.",
+  "P2": "Velmorrick Pier is second longest coastal pier. Railings are cast iron. Boards scrubbed weekly with seawater. Cormorants dry on outer posts. Kiosk sells lemon ice. Small theatre hosts summer concerts. Anglers gather early. Structure shows wear but remains functional. Some steps near dock. Shelters have blue wooden seats. Booth for photographer near ticket office.",
+  "P3": "The Halvane report confirms Velmorrick as second longest. Coloured lights hang between posts at night. Cormorants dry on outer posts. Kiosk sells lemon ice. Theatre hosts summer concerts. Anglers gather early. Structure shows age but remains functional. Some steps near dock. Shelters have blue wooden seats.",
+  "P4": "The Halvane report confirms Velmorrick as second longest. Coloured lights hang between posts at night. Cormorants dry on outer posts. Kiosk sells lemon ice. Theatre hosts summer concerts. Anglers gather early. Structure shows age but remains functional. Some steps near dock. Shelters have blue wooden seats.",
+  "P5": "Velmorrick Pier is second longest coastal pier. Railings are cast iron. Boards scrubbed weekly with seawater. Coloured lights hang between posts at night. Cormorants dry on outer posts. Kiosk sells lemon ice. Theatre hosts summer concerts. Anglers gather early. Structure shows age but remains functional. Some steps near dock. Shelters have blue wooden seats."
+ },
+ "investigator_text": "statements that answer the question: What are the railings on Velmorrick Pier made of?",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   1
+  ],
+  "P3": [],
+  "P4": [],
+  "P5": [
+   1
+  ]
+ }
+}

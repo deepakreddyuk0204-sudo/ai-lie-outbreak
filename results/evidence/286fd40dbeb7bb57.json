@@ -1,0 +1,73 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The bridge turns on a central stone pillar, visible from the riverbank. It is painted pale grey with red handrails. The hand bell warns of movement. Visitors should stand clear when it opens. Swans gather under it. The bridge keeper’s cabin is on the east bank. Maintenance is needed, but the bridge remains functional.",
+  "P2": "The bridge swings on a central stone pillar, visible from the riverbank. Painted pale grey with red handrails, it moves with a hand bell warning. Visitors should stand clear when it opens. Swans gather under it. Maintenance is needed, but the bridge remains functional. The keeper’s cabin is on the east bank.",
+  "P3": "The bridge swings on a central stone pillar, visible from the riverbank. Painted pale grey with red handrails, it moves with a hand bell warning. Visitors should stand clear when it opens. Maintenance is needed, but the bridge remains functional. Swans gather under it. The bridge keeper’s cabin is on the east bank.",
+  "P4": "The bridge swings on a central stone pillar, visible from the riverbank. Painted pale grey with red handrails, it moves with a hand bell warning. Visitors should stand clear when it opens. Swans gather under it. The bridge keeper’s cabin is on the east bank. Maintenance is needed, but the bridge remains functional.",
+  "P5": "The bridge swings on a central stone pillar, visible from the riverbank. Painted pale grey with red handrails, it moves with a hand bell warning. Visitors should stand clear when it opens. Swans gather under it. The bridge keeper’s cabin is on the east bank. Maintenance is needed, but the bridge remains functional."
+ },
+ "investigator_text": "statements about what kind of users have gone over the bridge",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

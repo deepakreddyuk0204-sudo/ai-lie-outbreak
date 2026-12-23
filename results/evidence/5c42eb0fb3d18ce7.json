@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The pier is the second longest coastal pier. Coloured lights hang between posts after dark. Cormorants dry on outer posts. A kiosk sells lemon ice. Theatre hosts summer concerts. Anglers gather early. Structure shows age but remains functional. No major repairs planned.",
+  "P2": "The pier is the second longest coastal pier. Coloured lights hang between posts after dark. Railings are cast iron. Boards scrubbed weekly with seawater. Structure shows age but remains functional. No major repairs planned. Anglers gather early. Theatre hosts summer concerts. Kiosk sells lemon ice. Cormorants dry on outer posts.",
+  "P3": "The pier is the second longest coastal pier. Coloured lights hang between posts after dark. Cast iron railings stand firm. Boards are scrubbed weekly with seawater. Cormorants dry on outer posts. Kiosk sells lemon ice. Small theatre hosts summer concerts. Anglers gather early. Structure shows wear but remains functional. No major repairs planned.",
+  "P4": "The pier is the second longest coastal pier. Coloured lights hang between posts after dark. Blue wooden seats line the shelters. Lemon ice is sold at the kiosk. Theatre hosts summer concerts. Anglers gather early. Structure shows age but remains functional. No major repairs planned.",
+  "P5": "The pier is the second longest coastal pier. Coloured lights hang between posts after dark. Cormorants dry on outer posts. A kiosk sells lemon ice. Theatre hosts summer concerts. Anglers gather early. Structure shows age but remains functional. No major repairs planned."
+ },
+ "investigator_text": "statements comparing the size of this pier with others nearby",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

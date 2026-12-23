@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The clay jar and carved boat near the staircase show daily life. The blue linen robe and folding stools reflect practical use. These items contrast with exhibits, showing craftsmanship. The building’s history adds context to the display.",
+  "P2": "The spiral staircase leads to the upper gallery. The café serves barley soup at lunchtime. Folding stools are for older visitors. The blue robe is linen. Coins show trade. Children’s drawings hang in the entrance. Building history contrasts with exhibits, highlighting daily life and materials.",
+  "P3": "The clay jar and boat show daily life. Stools and linen robe highlight materials. Children’s art and market coins are central. Building history contrasts with exhibits, showing past use and craftsmanship. Focus on these for the briefing.",
+  "P4": "The clay jar and fishing boat near the staircase show daily life. The blue robe is linen, and folding stools are available. Building history contrasts with exhibits, showing past use and craftsmanship. Children’s drawings and market coins add context.",
+  "P5": "The spiral staircase links upper floors. Barley soup at lunchtime ties to the grain store. Folding stools aid older visitors. The blue robe is linen, showing material use. Children’s drawings and coins highlight trade and daily life. The fig plant in a stone pot shows care. Building history contrasts with exhibits."
+ },
+ "investigator_text": "statements about the purpose of the old wooden craft on display",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   4
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   4
+  ]
+ }
+}

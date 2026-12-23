@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The bridge swings on a central stone pillar. Tall reeds line the riverbanks. Mechanism is old but works. No recent repairs needed. Visitors must stay clear during operation. Rowers race under in June. Swans gather below. Keeper’s cabin is on the east bank.",
+  "P2": "The bridge swings on a central stone pillar. Tall reeds line the riverbanks. No recent repairs are needed. Visitors must stay clear during operation. Rowers race under it in June. Swans gather below. The bridge keeper’s cabin is on the east bank. Walnut bread is served at the tea garden on the west side.",
+  "P3": "The bridge swings on pale grey hinges with red handrails. It allows motor traffic and needs maintenance. A hand bell warns of movement. Stay clear during operation. Open daily from dawn to dusk. Rowers race under in June. Swans gather below. The mechanism is old but works.",
+  "P4": "The bridge swings on a central stone pillar. Tall reeds line the riverbanks. No recent repairs are needed. Rowers race under it in June. Swans gather below. Visitors must stay clear during operation. The bridge keeper’s cabin is on the east bank. The hand bell warns of movement.",
+  "P5": "The bridge swings on a central stone pillar. Tall reeds line the riverbanks. No recent repairs are needed. Visitors must stay clear during operation. Rowers race under it in June. Swans gather below. The bridge keeper’s cabin is on the east bank."
+ },
+ "investigator_text": "statements that answer the question: Was the bridge keeper's cabin moved to the east bank?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   7
+  ],
+  "P2": [
+   6
+  ],
+  "P3": [],
+  "P4": [
+   6
+  ],
+  "P5": [
+   6
+  ]
+ }
+}

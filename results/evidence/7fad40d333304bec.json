@@ -1,0 +1,61 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The spring’s water is soft and clear, flowing through stone channels. Moss covers rocks around the basin. A carved post marks the path from the car park. Children gather here, paper boats float in midsummer. Goats graze near the edge. No pollution signs. Swifts nest nearby.",
+  "P2": "Walkers fill bottles at the spring. Water is soft, clear, flowing through stone channels. Moss covers rocks. Carved post marks path from car park. Children gather, paper boats float in midsummer. Goats graze near edge. No pollution signs. Swifts nest nearby.",
+  "P3": "Soft water flows through stone channels. Moss covers rocks around the basin. Carved post marks path from car park. Wooden fence keeps cattle away. Children gather, paper boats float. Walkers fill bottles. Goats graze near edge. No pollution signs. Swifts nest nearby.",
+  "P4": "The spring’s water is soft and clear, flowing through stone channels. Moss covers rocks around the basin. A carved post marks the path. Goats graze near the edge. Children gather here. Paper boats float in midsummer. No pollution signs. Swifts nest nearby. Walkers fill bottles. Wooden fence keeps cattle away.",
+  "P5": "Walkers fill bottles here. No pollution signs. Children gather. Paper boats float in midsummer. Goats graze near edge. Carved post marks path. Moss covers rocks. Soft water flows through stone channels."
+ },
+ "investigator_text": "statements that answer the question: Which birds mainly nest at the Ispeth spring?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [
+   7
+  ],
+  "P3": [
+   8
+  ],
+  "P4": [
+   7
+  ],
+  "P5": []
+ }
+}

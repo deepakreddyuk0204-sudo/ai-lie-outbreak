@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The harbour wall was never approved. The stone tower is a recent addition. Puffins nest on northern cliffs in spring—avoid. Store sells bread, rope, and lamp oil. Islanders bake seaweed cakes. Some buildings are in disrepair. School was a hospital. Construction may violate Skellory’s rules.",
+  "P2": "The harbour wall lacks council approval. The stone tower overlooks the southern beach. Construction may break rules. Puffins breed on northern cliffs in spring—stay clear. Store sells bread, rope, and lamp oil. Buildings are in disrepair. Islanders bake seaweed cakes.",
+  "P3": "The harbour wall was never approved. A round stone tower overlooks the southern beach. Construction may break Skellory’s rules. Puffins nest on northern cliffs in spring—avoid. Store sells bread, rope, lamp oil. School was a hospital. Some buildings are in disrepair. Stay safe near cliffs.",
+  "P4": "Construction violates Skellory’s rules. Confirm others know. Puffins nest north in spring. Store sells bread, rope, lamp oil. Islanders bake seaweed cakes. School was a hospital. Some buildings are in disrepair. Stay safe near cliffs.",
+  "P5": "The harbour wall was never approved. The stone tower overlooks southern beach. Construction may break rules. Puffins nest on northern cliffs in spring—avoid. Store sells bread, rope, lamp oil, and seaweed cakes. School was a hospital. Some buildings are in disrepair. Confirm if others know."
+ },
+ "investigator_text": "statements that answer the question: Was the island school ever used as a hospital?",
+ "carries": {
+  "P1": true,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [],
+  "P3": [
+   5
+  ],
+  "P4": [
+   5
+  ],
+  "P5": [
+   5
+  ]
+ }
+}

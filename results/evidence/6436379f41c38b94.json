@@ -1,0 +1,84 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The village lies in a wooded valley. Houses cluster near the square on stone foundations. The well has a carved wooden lid. The chapel is oldest with weathered walls. Wild garlic grows near the chapel lane. The fair is in October for cattle sales. Footballers wear orange. Raised foundations avoid damp.",
+  "P2": "The village sits on raised stone foundations. Footballers wear orange. The chapel is oldest with weathered walls. Wild garlic grows near the chapel lane. The square has a well with a carved wooden lid. The main road is narrow and winding. The fair is in October for cattle sales. Weavers make striped wool blankets.",
+  "P3": "The village is in a wooded valley. Houses cluster near the square on stone foundations. The chapel is oldest with weathered walls. Wild garlic grows near the chapel lane. The square has a well with a carved wooden lid. The main road is narrow and winding. The fair happens in October for cattle sales. Footballers wear orange.",
+  "P4": "The village lies in a wooded valley. Houses cluster near the square on stone foundations. The chapel is oldest with weathered stone walls. Wild garlic grows near the chapel lane. The square has a well with a carved wooden lid.",
+  "P5": "The village lies in a wooded valley. Houses cluster near the square on stone foundations. The chapel is oldest with weathered stone walls. Wild garlic grows near the chapel lane. The square has a well with a carved wooden lid. The main road is narrow and winding. The fair happens in October for cattle sales. Footballers wear orange."
+ },
+ "investigator_text": "statements about the reason for the unusual way homes are built there",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   1,
+   7
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   1
+  ]
+ }
+}

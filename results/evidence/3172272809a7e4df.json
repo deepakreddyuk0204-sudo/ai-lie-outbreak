@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The chapel's vegetable garden grows wild garlic. Fair is in October with buses from the post office. Stream runs beside main street. Houses have stone legs due to damp. Football team wears orange shirts. Weavers make striped wool blankets.",
+  "P2": "The well’s wooden lid is carved. The chapel has a vegetable garden. Fair is in October with buses from the post office. Stream runs beside the main street. Houses stand on stone legs due to damp. Football team wears orange shirts. Weavers make striped wool blankets.",
+  "P3": "The chapel’s garden has wild garlic and vegetables. Main road passes the well and square. Stream beside main street. Houses on stone legs. Football team in orange. Weavers make striped blankets. Fair in October with post office buses.",
+  "P4": "The chapel’s garden grows wild garlic and vegetables. The main road passes the well and square. Stream runs beside the street. Footballers in orange shirts. Weavers make striped blankets. Fair in October with post-office buses. Houses on stone legs due to damp.",
+  "P5": "The chapel’s garden has wild garlic. The fair is in October with buses from the post office. Stream runs beside the main street. Houses stand on stone legs due to damp. Football team wears orange shirts. Weavers make striped wool blankets. The village shop sells rye bread and pickled beets."
+ },
+ "investigator_text": "statements about the reason for the unusual way homes are built there",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": false,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   3
+  ],
+  "P2": [
+   4
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   6
+  ],
+  "P5": [
+   3
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Glasshouse built in 1958 holds tropical plants. Garden slopes toward lake with wetland flora. Birdlife thrives there. Paths raked daily. Beekeeper sells honey Sundays. Wheelchairs available. Peacocks near entrance. Volunteers use hand-painted tags. Rose beds are colour-sorted. Lime avenue planted in 1862.",
+  "P2": "The glasshouse, built in 1958, holds tropical plants. The garden slopes toward a lake with wetlands and birds. Paths are raked daily. Beekeeper sells honey on Sundays. Wheelchairs are available. Peacocks near entrance. Arrive early to avoid crowds. Volunteers use hand-painted tags. Rose beds are colour-sorted. Lime avenue planted in 1862.",
+  "P3": "The glasshouse, built in 1958, holds tropical species. The garden slopes toward a lake with wetland plants. Birdlife thrives there. Paths are raked daily. Peacocks near the entrance. Volunteers use hand-painted tags. Rose beds are colour-sorted from white to dark red. Lime avenue planted in 1862. Beekeeper sells honey on Sundays. Wheelchairs are available.",
+  "P4": "The glasshouse, built in 1958, holds tropical species. Paths are raked daily. Lake and wetlands support birdlife. Beekeeper sells honey Sundays. Wheelchairs available. Peacocks near entrance. Volunteers use hand-painted tags. Rose beds are colour-sorted. Lime avenue planted in 1862.",
+  "P5": "Paths raked daily. Beekeeper sells honey Sundays. Glasshouse holds tropical species. Lake has wetlands and birds. Wheelchairs available. Peacocks near entrance. Volunteers use hand-painted tags. Rose beds colour-sorted. Lime avenue planted 1862."
+ },
+ "investigator_text": "statements that answer the question: In what year did the new glasshouse open at the garden?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   2
+  ]
+ }
+}

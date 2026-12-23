@@ -1,0 +1,61 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The ferry is reliable and on time. Porpoises are common. Ticket machine accepts coins and cards. Route is scenic. Brass bell rings before departure. Crew wear blue jumpers. Weather can still delay crossings.",
+  "P2": "The Vostrell ferry is reliable and on time. Porpoises are often seen in the strait. Ticket machine takes coins and cards. Route is scenic and peaceful. Brass bell rings before departure. Crew wear blue jumpers. Weather can still delay crossings.",
+  "P3": "The Vostrell ferry first sailed in 1957. It carries up to 20 sheep. The hull is dark green with a yellow stripe. Brass bell rings before departure. Crew wear blue jumpers. Weather can delay crossings. Passengers often see porpoises. Ticket machine takes coins and cards. Route is scenic and peaceful.",
+  "P4": "The ferry carries bikes for free on weekdays. Café sells fish soup. Brass bell rings before departure. Crew wear blue jumpers. Weather can delay crossings. Route is scenic and peaceful. Ticket machine takes coins and cards.",
+  "P5": "The ferry first ran in 1957. Waiting hall rebuilt in 1983. Hull is dark green with a yellow stripe. Brass bell rings before departure. Crew wear blue jumpers. Porpoises often seen. Ticket machine takes coins and cards. Weather can delay crossings. Route is scenic and peaceful."
+ },
+ "investigator_text": "statements about how old the ferry route is",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": true,
+  "P4": false,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   6
+  ],
+  "P2": [
+   6
+  ],
+  "P3": [
+   0,
+   5
+  ],
+  "P4": [
+   4
+  ],
+  "P5": [
+   0,
+   7
+  ]
+ }
+}

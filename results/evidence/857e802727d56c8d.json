@@ -1,0 +1,57 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The door’s leaf hinges confirm the notes. Choir practices Tuesday with open windows. Candles burn on winter evenings. Flowers are replaced weekly. Visitors’ book remains by the door. Mosaic’s meaning is still unclear. No recent activity. Rituals begin with silent prayer. Structure old but intact.",
+  "P2": "Swallow’s nest under porch is key. Mosaic shows mysterious voyage. Flowers laid weekly by locals. Organ and bell are local. Candles burn in side windows on winter evenings. Visitors’ book stays by door. Atmosphere quiet and welcoming. No recent activity. Structure old but intact.",
+  "P3": "The door has leaf-shaped hinges. Choir practices Tuesday nights with open windows. Candles burn in side windows on winter evenings. Flowers replaced weekly. Visitors’ book by the door. Atmosphere quiet and welcoming. No recent activity. Mosaic’s meaning unclear. Structure old but intact. Organ made locally, bell rung by hand.",
+  "P4": "The mosaic’s voyage remains unclear. Flowers replaced weekly. Choir practices Tuesday with windows open. Candles burn winter evenings. Visitors’ book by the door. No recent activity. Rituals start with silent prayer. Structure old but intact. Leaf hinges match notes. Swallows nest under porch. Organ made locally, bell rung by hand.",
+  "P5": "The swallow’s nest under the porch is key. Choir practices Tuesday with open windows. Candles burn in side windows winter evenings. Flowers replaced weekly by locals. Organ and bell made locally. Visitors’ book by the door. Mosaic’s voyage unclear. Structure old but intact. No recent activity."
+ },
+ "investigator_text": "statements that answer the question: What kind of maker built the chapel organ?",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [
+   3
+  ],
+  "P3": [
+   9
+  ],
+  "P4": [
+   10
+  ],
+  "P5": [
+   4
+  ]
+ }
+}

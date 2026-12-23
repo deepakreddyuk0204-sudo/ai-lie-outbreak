@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The mill closed due to a strike, not a flood. Four floors have arched windows. Dye house moved upstream to reduce smell. Footpath runs along the stream from the village. Wool came by packhorse through the valley. Blankets had a red stripe. Ducks still live in the pond. Looms are on display.",
+  "P2": "Dye house moved upstream to cut smell. Mill closed in strike, not flood. Looms on display. Ducks in pond. Footpath follows stream from village. Wool came by packhorse. Blankets had red stripe. Building has four floors with arched windows. Canteen is now café.",
+  "P3": "The mill closed in a strike, not a flood. Dye house moved upstream to reduce smell. Four floors with arched windows. Footpath runs along the stream from the village. Wool came by packhorse through the valley. Blankets had a red stripe. Ducks still live in the pond. Looms are on display.",
+  "P4": "Dye house moved upstream to cut smell. Four floors with arched windows. Wool came by packhorse through valley. Footpath runs along stream from village. Blankets had red stripe. Ducks still in pond. Looms on display. Strike closed mill for good.",
+  "P5": "The mill closed in a strike, not a flood. Dye house moved upstream. Four floors with tall arched windows. Footpath runs along the stream. Wool came by packhorse through the valley. Blankets had a red stripe. Ducks and looms remain. Canteen is now a café."
+ },
+ "investigator_text": "statements about what put the mill out of use",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   7
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

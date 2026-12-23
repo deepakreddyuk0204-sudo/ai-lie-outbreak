@@ -167,11 +167,13 @@ def investigator_prompt(ev):
 def zero_shot(ev, backend, cache=None):
     """(scores, reply, usable) from one model call. Any reply but a single label is unusable: all agents tie."""
     messages = [{"role": "user", "content": investigator_prompt(ev)}]
-    key = CallCache.key(backend.digest, messages, OPTIONS)
+    # left free, the model starts an essay and names nobody within 20 tokens (120 of 120 replies on 2026-12-23)
+    options = {**OPTIONS, "format": {"type": "string", "enum": ev["agents"]}}
+    key = CallCache.key(backend.digest, messages, options)
     reply = cache.get(key) if cache else None
     if reply is None:
         try:
-            reply = backend.generate(messages, OPTIONS)
+            reply = backend.generate(messages, options)
         except CallFailed as e:
             return np.zeros(len(ev["agents"])), f"call failed: {e}", False
         if cache:

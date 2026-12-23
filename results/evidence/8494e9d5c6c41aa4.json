@@ -1,0 +1,60 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Jorvenna’s first tea blend recipe changed—confirm if voluntary or due to supply. Tea packed in square tins with silver lids. Warehouse near disused canal may affect logistics. Orange peel hangs in nets above sorting. Choir performs at winter fair.",
+  "P2": "Jorvenna’s first tea blend recipe changed—likely due to supply issues, not voluntary. Workers still taste samples daily. Tea packed in square tins with silver lids. Dried orange peel hangs in nets above sorting area. Warehouse near disused canal may affect logistics. Confirm if change was voluntary.",
+  "P3": "Jorvenna’s warehouse is near a disused canal, affecting logistics. First blend recipe changed—confirm voluntary or supply-driven. Van is bright yellow; tea in square tins with silver lids. Dried orange peel hangs in nets above sorting area. Include color and packaging in briefing.",
+  "P4": "Jorvenna’s first tea blend recipe changed likely due to supply issues. Workers taste samples daily at a long table. Most tea comes from small hillside farms. Orange peel hangs in nets above sorting. Choir performs at winter fair. Confirm recipe change’s reason with management.",
+  "P5": "Jorvenna’s first tea blend recipe changed due to supply issues. Workers taste tea daily at a long table. Most tea comes from small hillside farms. Van is bright yellow; tea packed in square tins with silver lids. Dried orange peel hangs in nets above sorting area. Confirm if change was voluntary."
+ },
+ "investigator_text": "statements about whether the oldest product is still made the original way",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   1
+  ],
+  "P4": [
+   0,
+   5
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

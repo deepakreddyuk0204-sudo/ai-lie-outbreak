@@ -1,0 +1,73 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Traders set up before sunrise. Market opens at 8 a.m., stalls ready by 5 a.m. Fish sellers near northern wall. Borrow wicker basket at entrance. Brass band plays by fountain every Saturday. Popular items: smoked cheese, plum jam, honey. Crowds arrive around 7 a.m. Blue leaf mugs sold near entrance.",
+  "P2": "Traders set up before sunrise. Market opens at 8 a.m., stalls mostly ready by 5 a.m. Fish sellers near northern wall. Borrow wicker basket at entrance. Brass band plays by fountain every Saturday. Popular items: smoked cheese, plum jam, honey. Crowds arrive around 7 a.m. Blue leaf mugs sold near entrance.",
+  "P3": "Traders set up before sunrise. Market opens at 8 a.m., stalls mostly ready by 5 a.m. Fish sellers near northern wall. Borrow wicker basket at entrance. Brass band plays by fountain every Saturday. Popular items: smoked cheese, plum jam, honey. Crowds arrive around 7 a.m. Blue leaf mugs sold near entrance.",
+  "P4": "The clock tower was completed in 1893. Cheapest parking is behind the town library. Traders set up before sunrise. Market opens at 8 a.m., stalls ready by 5 a.m. Fish sellers near northern wall. Borrow wicker basket at entrance.",
+  "P5": "Traders set up before sunrise. Market opens at 8 a.m., stalls ready by 5 a.m. Fish sellers near northern wall. Borrow wicker basket at entrance. Brass band plays by fountain every Saturday. Popular items: smoked cheese, plum jam, honey. Crowds arrive around 7 a.m. Blue leaf mugs sold near entrance. Striped flag flies when market is open."
+ },
+ "investigator_text": "statements that answer the question: In what year did the market move into the old tram yard?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [],
+  "P5": []
+ }
+}

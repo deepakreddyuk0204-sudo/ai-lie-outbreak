@@ -1,0 +1,61 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The railway uses green carriages and thick brown tickets. Trains run slowly on single-track with passing loops. Speed is limited by steep slopes. Walkers use the line to reach the moor. Guard serves tea and biscuits from a trolley. Pepper is the only regular cat. Shelters and flower tubs are in good condition.",
+  "P2": "The railway connects two market towns via a quiet valley. Single-track with passing loops. Trains move slowly around sharp bends. Guards serve tea and biscuits from trolleys. Luggage stored in rope netting. Tickets remain thick brown cards. Pepper is the only regular cat. Shelters and flower tubs are in good condition.",
+  "P3": "Trains slow at bends and slopes. Single-track with passing loops. Thick brown tickets. Guards serve tea from trolleys. Luggage in netting. Route links two towns via quiet valley. Museum shows full route model. Walkers use line to reach moor.",
+  "P4": "The railway links two market towns through a quiet valley. Single-track with passing loops and sharp bends. Trains move slowly. Guard sells tea and biscuits. Luggage stored in rope netting. Pepper is the only regular cat. Shelters and flower tubs are in good condition. Tickets remain on thick brown card.",
+  "P5": "Trains run slowly on single-track with passing loops, limited by steep slopes. Green carriages have thick brown tickets. Guards serve tea and biscuits from trolleys. Walkers use the line to reach the moor. Pepper is the only regular cat. Shelter and flower tub are in good condition."
+ },
+ "investigator_text": "statements about what limits how quickly the trains travel",
+ "carries": {
+  "P1": false,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [
+   1,
+   2
+  ],
+  "P2": [
+   2
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   1,
+   2
+  ],
+  "P5": [
+   0
+  ]
+ }
+}

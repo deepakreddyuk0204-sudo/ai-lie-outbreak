@@ -1,0 +1,83 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P3",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The lighthouse is 32m high with red and white bands. Built in 1872, it has 184 steps to the lamp room. Light visible 23 miles away. Gravel path is clear and leads to the front door. Visitors should arrive early. Dogs allowed on leads in the yard. Schoolchildren painted a mural. Wind speed reported to the harbour.",
+  "P2": "The lighthouse is 32m high with red and white bands. Built in 1872, it has 184 steps to the lamp room. Light visible 23 miles away. Gravel path is clear and leads to the front door. Visitors should arrive early. Dogs allowed on leads in the yard. Wind speed reported to the harbour. Schoolchildren painted a mural.",
+  "P3": "Visitors should arrive early. Gravel path is clear and leads to the front door. Dogs allowed on leads in the yard. Wind speed reported to the harbour. Light visible 23 miles away. Schoolchildren painted a mural. Steps to lamp room total 184.",
+  "P4": "Visitors should arrive early. Gravel path is clear and leads to the front door. Wind speed is reported to the harbour. Schoolchildren painted a mural. Dogs are allowed on leads in the yard. The lighthouse is 32m high with red and white bands. Built in 1872. Light visible 23 miles away. Steps to lamp room total 184.",
+  "P5": "Visitors should arrive early. Gravel path is clear and leads to the front door. 184 steps to the lamp room. Light visible 23 miles away. Wind speed reported to the harbour. Schoolchildren painted a mural. Dogs allowed on leads. Old kitchen has an iron stove."
+ },
+ "investigator_text": "statements about the effort needed to get up to the light inside the tower",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   1
+  ],
+  "P2": [
+   1
+  ],
+  "P3": [
+   6
+  ],
+  "P4": [
+   8
+  ],
+  "P5": [
+   2
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P3"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Council built western wall. Puffins nest north. Mail may be delayed. Paved road key for transport. Bees near shore. Southern beach has stone tower. School was hospital. Watch weather. No cars—only footpaths. Islanders bake seaweed cakes.",
+  "P2": "The school was a hospital. Puffins nest north. Islanders bake seaweed cakes. Paved road is key. Mail delayed. Bees near shore. Southern beach has a stone tower. Council built western wall. Watch weather.",
+  "P3": "The council built the western wall. Puffins nest north. School was a hospital. Mail comes twice weekly. Paved road is key. No cars—only footpaths. Bees near shore. Islanders bake seaweed and oat cakes. Southern beach has a stone tower. Watch weather.",
+  "P4": "The school was a hospital. Paved road is key. Puffins breed north. Mail comes twice weekly but may be delayed. Bees near shore. Council built western wall. Stone tower overlooks southern beach. No cars—only footpaths. Watch weather. Islanders bake seaweed cakes.",
+  "P5": "The school was a hospital. Paved road is key. Puffins nest north. Mail may be delayed. Bees are common. No cars—only footpaths. Council built western wall. Stone tower overlooks southern beach. Islanders bake seaweed and oat cakes. Watch weather. Tower may be historic."
+ },
+ "investigator_text": "statements about an official decision on the building scheme at the port",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   7
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   5
+  ],
+  "P5": [
+   6
+  ]
+ }
+}

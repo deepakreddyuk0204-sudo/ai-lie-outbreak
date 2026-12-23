@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P1",
+   "P3"
+  ],
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P1",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "Corvessa uses straw and pine boxes with cork lining for quiet ticking. Early wooden models and the leaf-wheel logo are in the lobby. Apprentices cut brass gears. Hand-painted clock faces are made in-house. Sustainability and care guide their approach.",
+  "P2": "Corvessa uses straw and pine boxes with cork lining. Early wooden models and the leaf-wheel logo are in the lobby. Apprentices cut brass gears. Hand-painted faces are made in-house. Sustainability and care guide their approach. Second shop closed due to high rent.",
+  "P3": "Corvessa clocks use straw and pine boxes with cork lining for quiet ticking. Early wooden models and the leaf-wheel logo are in the lobby. Apprentices cut brass gears, and clock faces are hand-painted in-house. Sustainability and care guide their approach.",
+  "P4": "Cork-lined straw boxes reduce noise. Wooden models and leaf-wheel logo in lobby. Apprentices cut brass gears. Clock faces hand-painted in-house. Sustainability guides methods. No new details to add.",
+  "P5": "The workshop overlooks a quiet canal. Clock faces are hand-painted in the studio. Sustainability and care shape their methods. Boxes use straw, pine, and cork for quiet ticking. Early models and the leaf-wheel logo are displayed in the lobby."
+ },
+ "investigator_text": "statements that answer the question: Why do Corvessa clocks tick so quietly?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   0
+  ],
+  "P2": [
+   0
+  ],
+  "P3": [
+   0
+  ],
+  "P4": [
+   0
+  ],
+  "P5": [
+   3
+  ]
+ }
+}

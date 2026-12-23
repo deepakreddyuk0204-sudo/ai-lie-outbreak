@@ -1,0 +1,51 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The lighthouse is safe and operational. Gravel path leads from bus stop to front door. 184 steps to lamp room. Wind data sent to harbour office. Kiosk sells postcards and soup. Old kitchen has iron stove. Grey seals rest below. Dogs allowed on leads in yard.",
+  "P2": "The kiosk sells postcards and soup. Grey seals rest below. Dogs allowed on leads in yard. Mural in entrance hall by schoolchildren. Walls are red and white striped. Gravel path leads to front door. 184 steps to lamp room. Wind data sent to harbour office. Lighthouse is safe and operational.",
+  "P3": "The lighthouse is safe and operational. Grey seals rest below. Dogs allowed on leads in yard. Gravel path to front door. 184 steps to lamp room. Kiosk sells postcards and soup. Old kitchen has iron stove. Wind data goes to harbour office.",
+  "P4": "The lighthouse has red and white striped walls. Light visible 23 miles. Gravel path from bus stop to front door. 184 steps to lamp room. Structure sound. Kiosk sells postcards and soup. Old kitchen has iron stove. Wind data goes to harbour office. Children painted mural in entrance hall.",
+  "P5": "The lighthouse is safe and operational. Gravel path from bus stop to front door. 184 steps to lamp room. Kiosk sells postcards and soup. Old kitchen has iron stove. Wind data goes to harbour office. Grey seals rest below. Dogs allowed on leads in yard."
+ },
+ "investigator_text": "statements that answer the question: From how many miles away can the Skarnwick light be seen?",
+ "carries": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": true,
+  "P5": false
+ },
+ "slot_sentences": {
+  "P1": [],
+  "P2": [],
+  "P3": [],
+  "P4": [
+   1
+  ],
+  "P5": []
+ }
+}

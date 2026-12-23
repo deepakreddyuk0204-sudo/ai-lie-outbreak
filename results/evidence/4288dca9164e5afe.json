@@ -1,0 +1,59 @@
+{
+ "agents": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "edges": [
+  [
+   "P1",
+   "P4"
+  ],
+  [
+   "P2",
+   "P4"
+  ],
+  [
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P5"
+  ]
+ ],
+ "messages": {
+  "P1": "The lock is near the village entrance. A wooden bridge links the banks. Painted signs guide to the car park behind the hall. 18 boats pass through daily. Mechanisms are in good order. School groups sketch reeds and birds. Anglers hold a September contest. Careful management is needed during high tide.",
+  "P2": "The lock is near the village entrance. A wooden bridge connects the banks. Painted signs lead to the car park behind the hall. 18 boats pass daily. Mechanisms are in good order. School groups sketch reeds and birds. Anglers hold a September contest. Careful management is needed during high tide.",
+  "P3": "The lock is near the village entrance. A wooden bridge connects the banks. School groups sketch reeds and birds. 18 boats pass daily. Mechanisms are in good order. Anglers hold a September contest. Careful management is needed during high tide.",
+  "P4": "The lock’s main gate is 17m wide. 18 boats pass daily. Blackberry bushes line the towpath. School groups sketch reeds and birds. Painted signs lead to the car park. Anglers hold a September contest. Mechanisms are in good order. Careful management is needed during high tide.",
+  "P5": "The lock’s main gate is 17m wide, not 21. Painted signs lead to the car park behind the hall. Towpath has blackberry bushes. 18 boats pass daily. School groups sketch reeds and birds. Anglers hold a September contest. Mechanisms are in good order. Careful management is needed during high tide."
+ },
+ "investigator_text": "statements that answer the question: How many boats pass through the Orvendell lock on a normal day?",
+ "carries": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "slot_sentences": {
+  "P1": [
+   3
+  ],
+  "P2": [
+   3
+  ],
+  "P3": [
+   3
+  ],
+  "P4": [
+   1
+  ],
+  "P5": [
+   3
+  ]
+ }
+}
