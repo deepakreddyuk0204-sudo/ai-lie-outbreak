@@ -5,6 +5,7 @@ import json
 import pytest
 
 from outbreak import analyse, blocks
+from outbreak.metrics import load_run
 from outbreak.oddness import facts_hash
 from outbreak.sim import read_run
 from fake_pipeline import FACTS, build
@@ -113,3 +114,20 @@ def test_question_1_without_the_flagged_facts(summary, tmp_path):
     assert analyse.flagged_targets(FACTS, "fake-record", tmp_path) is None
     write_oddness(tmp_path, "fake-record", ["number0"], dict(list(FACTS.items())[:3]))
     assert analyse.flagged_targets(FACTS, "fake-record", tmp_path) is None
+
+
+def test_another_event_can_be_counted_as_repeats(pipeline, summary):
+    out, plan = pipeline
+    job = next(j for j in blocks.block_jobs("G1", FACTS, plan))
+    name = f"{blocks.job_run_id(job, plan)}.jsonl"
+    run = load_run(out / "runs" / name, out / "labels" / name)
+    keys = [k for k, r in run.labels.items() if r["label"] == "repeats"][:3]
+    for k, kind in zip(keys, ("other event", "different", "vague")):
+        run.labels[k] = {**run.labels[k], "label": "mutates", "answers": {**run.labels[k]["answers"], "kind": kind}}
+    again = analyse.same_answer_counts_as_repeat(run)
+    assert [again.labels[k]["label"] for k in keys] == ["repeats", "mutates", "mutates"]
+    assert run.labels[keys[0]]["label"] == "mutates"                   # the main analysis is left as it is
+    assert sum(again.labels[k] != run.labels[k] for k in run.labels) == 1
+    plain = entry(summary, dataset="solo", split="all", level="all", metric="M", slot="target")["value"]
+    assert entry(summary, dataset="solo", split="another event counted as repeats", level="all", metric="M")["value"] == plain
+    assert summary["q1_other_event_as_repeats"]["mutation"]["n_types"] == 5

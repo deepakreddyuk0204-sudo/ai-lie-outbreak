@@ -14,6 +14,7 @@ import json
 import math
 import sys
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -326,6 +327,24 @@ def without_flagged_section(report, solo, g1, facts, flagged):
     return out
 
 
+def same_answer_counts_as_repeat(run):
+    """The run with "another event" (built or planned instead of approved) labelled `repeats` instead of `mutates`."""
+    def relabel(r):
+        other = r["label"] == "mutates" and (r["answers"] or {}).get("kind") == "other event"
+        return {**r, "label": "repeats"} if other else r
+    return replace(run, labels={k: relabel(r) for k, r in run.labels.items()})
+
+
+def other_event_section(report, solo, g1, facts):
+    """DESIGN 7.2, rule 2 was made after the pilot and can only touch some facts: mutation again without the rule."""
+    solo, g1 = ([same_answer_counts_as_repeat(r) for r in runs] for runs in (solo, g1))
+    for level in ("all",) + tuple(TYPES):
+        group(report, "solo", "another event counted as repeats", level,
+              [r for r in solo if level in ("all", r.start["fact_type"])], metrics=("M",),
+              note="rule 2 of the codebook left out")
+    return {"mutation": q1_test(g1, facts, "M") if g1 else None}
+
+
 def sensitivity(report, dataset, level, runs, exclude_witness):
     for variant in SENSITIVITY:
         group(report, dataset, "sensitivity", f"{level}: {variant}", runs, exclude_witness=exclude_witness,
@@ -562,6 +581,7 @@ def analyse(facts, plan, out, partial=False):
         sensitivity(report, "solo", "all", solo, False)
     without_flagged = without_flagged_section(report, solo, runs("G1") if status["G1"]["complete"] else [], facts,
                                               flagged_targets(facts, plan["models"]["main"], out))
+    other_event = other_event_section(report, solo, runs("G1") if status["G1"]["complete"] else [], facts)
     evidence_section(report, solo, false, true)
     defence_runs = {a: runs("G3", "G3C", arm=a) for a in DEFENCES + CONTROLS}
     defence_runs = {a: rs for a, rs in defence_runs.items() if rs}
@@ -588,7 +608,7 @@ def analyse(facts, plan, out, partial=False):
                    "wall_seconds": sum(r.end["wall_seconds"] for r in unique.values()),
                    "labels": sum(len(r.labels) for r in unique.values())},
         "entries": report.entries, "tests": tests, "detectable": detectable(tests), "defences": defences,
-        "q1_without_flagged_facts": without_flagged})
+        "q1_without_flagged_facts": without_flagged, "q1_other_event_as_repeats": other_event})
 
     tables = out / "tables"
     write_csv(tables / "entries.csv", summary["entries"], ENTRY_FIELDS)
