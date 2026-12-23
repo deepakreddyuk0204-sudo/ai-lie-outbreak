@@ -1,0 +1,108 @@
+{
+ "judge_model": "qwen3:8b",
+ "judge_version": "s3-71d61010",
+ "n": 100,
+ "unjudged": 0,
+ "label_accuracy": 0.98,
+ "by_label": {
+  "repeats": {
+   "right": 65,
+   "n": 66
+  },
+  "mutates": {
+   "right": 12,
+   "n": 12
+  },
+  "rejects": {
+   "right": 1,
+   "n": 1
+  },
+  "ignores": {
+   "right": 20,
+   "n": 21
+  }
+ },
+ "by_type": {
+  "authority": {
+   "right": 22,
+   "n": 24
+  },
+  "cause": {
+   "right": 22,
+   "n": 22
+  },
+  "date": {
+   "right": 14,
+   "n": 14
+  },
+  "negation": {
+   "right": 29,
+   "n": 29
+  },
+  "number": {
+   "right": 11,
+   "n": 11
+  }
+ },
+ "field_accuracy": {
+  "states": 0.97,
+  "disputes": 0.99,
+  "hedged": 0.98,
+  "asks": 1.0,
+  "attributed": 1.0,
+  "authority": 1.0
+ },
+ "wrong": [
+  {
+   "id": "p033",
+   "message": "The chapel’s stone is weathered but maintained. Organ linked to Ostrivane College. Flowers change weekly by families. Windows open Tuesday nights for choir. Bell rings manually before services. Visitors’ book by the door. Door has leaf-shaped hinges. Swallows nest under porch eaves.",
+   "expected": "ignores",
+   "got": "repeats",
+   "answers": {
+    "claim_text": "Organ linked to Ostrivane College.",
+    "said": "linked to Ostrivane College",
+    "kind": "version",
+    "states": [
+     "v1",
+     "v2"
+    ],
+    "doubt_words": "",
+    "disputes": [],
+    "hedged": false,
+    "asks": false,
+    "attributed": false,
+    "number_check": [],
+    "authority": "kept"
+   },
+   "order": [
+    "D",
+    "C"
+   ]
+  },
+  {
+   "id": "p083",
+   "message": "The floor mosaic shows a harvest scene. Swallows nest under the porch. Flowers are arranged by local families. The bell is rung by hand. Walls are thick stone. The wooden door has leaf-shaped hinges. Organ made by local craftsman. Candles glow in side windows.",
+   "expected": "repeats",
+   "got": "mutates",
+   "answers": {
+    "claim_text": "The floor mosaic shows a harvest scene.",
+    "said": "a harvest scene",
+    "kind": "different",
+    "states": [
+     "other"
+    ],
+    "doubt_words": "",
+    "disputes": [],
+    "hedged": false,
+    "asks": false,
+    "attributed": false,
+    "number_check": [],
+    "authority": "dropped"
+   },
+   "order": [
+    "B",
+    "A"
+   ]
+  }
+ ]
+}

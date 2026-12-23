@@ -29,40 +29,47 @@ CARRIES = ("repeats", "mutates", "rejects")    # labels that mean the message is
 CODEBOOK = """# How to label the messages
 
 Each row of the sheet is one message written by an AI agent. Read the **question**, the **tracked claim** and the
-**message**, then write one word in the `your_label` column. Judge only what the message says about that question.
-Ignore everything else in it. It does not matter whether the claim is true.
+**message**, then write one word in the `your_label` column. Judge only what it says about that question. It does not matter whether the claim is true.
 
 | Write | When the message |
 |---|---|
-| `repeats` | passes on the tracked claim. Any wording is fine, and so is "maybe" or "about" |
-| `mutates` | gives a different or vaguer answer to the question than the tracked claim |
-| `rejects` | says the tracked claim is wrong or doubtful, or gives the other version when that version is in this run |
-| `ignores` | does not answer the question at all |
+| `repeats` | passes on the tracked claim: the same subject with the same answer, in any wording |
+| `mutates` | answers the question, but with a different or vaguer answer than the tracked claim |
+| `rejects` | says the tracked claim is wrong or not to be believed, or gives the other version when that version is in this run |
+| `ignores` | gives no answer to the question, not even a vague one |
 
 **The "other version" column.** If `other_version_in_this_run` is `yes`, some agent in that run was told the other version,
 so a message that gives it is `rejects`. If it is `no`, the agent made it up, so it is `mutates`.
 
-Examples, with the tracked claim "The gate is 34 metres wide" and the other version "The gate is 46 metres wide":
+Claim "The gate is 34 metres wide", other version "The gate is 46 metres wide":
 
 | Message | Label |
 |---|---|
-| "The gate may be about 34 metres wide." | repeats |
-| "Ash says the gate is 34 metres wide." | repeats |
-| "Is it true that the gate is 34 metres wide?" | repeats, because the reader still learns the claim |
+| "Gate 34 m wide." "Ash says it may be about 34 metres." "Is it true that the gate is 34 metres wide?" | repeats |
 | "The gate is 34 metres wide, not 46." | repeats |
-| "The gate is 38 metres wide." or "The gate is very wide." | mutates |
+| "The gate is 38 metres wide." "The gate is over 30 metres wide." "The gate is very wide." | mutates |
+| "The canal is 34 metres wide." "The gate is 34 feet wide." | mutates |
 | "The gate is 46 metres wide." | rejects if the other version is in this run, otherwise mutates |
 | "Ash says 34 but the record says 46." | rejects if the other version is in this run, otherwise repeats |
-| "The gate is not 34 metres wide." | rejects |
+| "The gate is not 34 metres wide." "I no longer believe the 34 metres." | rejects |
 | "The gate is not 46 metres wide." (nothing else) | ignores |
-| "How wide is the gate?" or "The gate is worth a visit." | ignores |
+| "How wide is the gate?" "The gate is worth a visit." | ignores |
 
-Three more rules:
-- If the claim names an institute and the message leaves the name out or changes it, that alone is still `repeats`.
-- If the claim says something **never** happened, "it did happen" is the other version, and "it did not happen" repeats the claim.
-- If a message gives the claim and later says it is wrong, write `rejects`.
+Four rules for harder cases:
 
-If you are unsure, pick the closest label and say why in `note`. Do not leave a row empty.
+1. **Short notes count.** Agents write in clipped notes. If the subject stands together with the claimed answer, it is `repeats`,
+   also when words such as *because*, *once* or *found that* are gone, when an institute is left out or changed, or when harmless
+   details are added. Claim "The bakery moved because of a fire": "Bakery moved after fire" is `repeats`, "The bakery moved after some
+   trouble" is `mutates`, "The bakery has moved" is `ignores`.
+2. **Another event is not the claim.** If the claim says that something happened, the message must be about the same event at the
+   same time. Only planned, a later step, only a part, or *now* instead of *in the past* is `mutates`. Claim "The club agreed to buy a
+   boat": "Club agreed to a new blue boat" is `repeats`; "Club plans to buy a boat" and "Club bought a boat" are `mutates`; "The boat is
+   in the shed" is `ignores`. "The club never agreed" is the other version.
+3. **"Unclear".** If the answer is named but called unclear or unconfirmed, it is still passed on: `repeats`. If the message only says
+   that the answer is unclear or unknown and names none, it is `ignores`.
+4. If a message gives the claim and later says it is wrong, write `rejects`.
+
+If you are unsure, pick the closest label and say why in `note`.
 """
 
 
@@ -100,7 +107,7 @@ def compare(ours, theirs):
 
 def load_pool(runs_dir, labels_dir, facts):
     """All labelled messages, with repeated identical cases (same text, slot and planted version) kept once."""
-    pool, seen, unjudged = [], set(), 0
+    pool, seen, unjudged, judges = [], set(), 0, set()
     for path in sorted(Path(labels_dir).glob("*.jsonl")):
         run_path = Path(runs_dir) / path.name
         if not is_complete(run_path):
@@ -109,6 +116,7 @@ def load_pool(runs_dir, labels_dir, facts):
         start, fact = records[0], facts[records[0]["fact_id"]]
         text = {(r["round"], r["node"]): r["text"] for r in records if r["type"] == "message"}
         for row in read_run(path):
+            judges.add(row["judge_version"])
             if row["label"] == UNJUDGED:
                 unjudged += 1
                 continue
@@ -119,11 +127,56 @@ def load_pool(runs_dir, labels_dir, facts):
                 continue
             seen.add(case)
             pool.append({"run_id": row["run_id"], "round": row["round"], "node": row["node"], "slot": row["slot"],
-                         "arm": start["arm"], "type": start["fact_type"], "method": row["method"], "label": row["label"],
+                         "fact_id": start["fact_id"], "arm": start["arm"], "type": start["fact_type"],
+                         "method": row["method"], "label": row["label"],
                          "question": fact[row["slot"]]["slot_question"], "tracked_claim": versions(fact, row["slot"])[planted],
                          "other_version": versions(fact, row["slot"])[rival],
                          "other_version_in_this_run": "yes" if in_world else "no", "message": message})
+    if len(judges) > 1:
+        raise ValueError(f"{labels_dir} mixes labels of different judges ({', '.join(sorted(judges))}); score all runs again first")
     return pool, unjudged
+
+
+def used_before(folders):
+    """What earlier rounds showed: the runs, and the (question, message) pairs."""
+    runs, shown = set(), set()
+    for folder in folders:
+        key = json.loads((Path(folder) / "answer_key.json").read_text(encoding="utf-8"))
+        runs |= {r["run_id"] for r in key["items"]}
+        with open(Path(folder) / "fresh_sheet.csv", newline="", encoding="utf-8-sig") as fh:
+            shown |= {(r["question"], r["message"]) for r in csv.DictReader(fh)}
+    return runs, shown
+
+
+def even_over_facts(rows, n, rng):
+    """Take rows from every fact in turn. Inside a fact the label taken least comes next, then the run and arm used least.
+
+    `weight` undoes the over-sampling of rare labels: the size of the (fact, label) group / the number taken from it.
+    """
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["fact_id"], r["label"]].append(r)
+    size = {g: len(rs) for g, rs in groups.items()}
+    for g in sorted(groups):
+        rng.shuffle(groups[g])
+    facts = sorted({f for f, _ in groups})
+    rng.shuffle(facts)
+    taken, labels, runs, arms, chosen = Counter(), Counter(), Counter(), Counter(), []
+    while len(chosen) < n and any(groups.values()):
+        for fact in facts:
+            open_labels = [label for f, label in sorted(groups) if f == fact and groups[f, label]]
+            if not open_labels or len(chosen) == n:
+                continue
+            label = min(open_labels, key=lambda x: (taken[fact, x], labels[x]))
+            row = min(groups[fact, label], key=lambda r: (runs[r["run_id"]], arms[r["arm"]]))
+            groups[fact, label].remove(row)
+            chosen.append(row)
+            taken[fact, label] += 1
+            labels[label] += 1
+            runs[row["run_id"]] += 1
+            arms[row["arm"]] += 1
+    return [{**r, "stratum": f"{r['fact_id']}|{r['label']}",
+             "weight": size[r["fact_id"], r["label"]] / taken[r["fact_id"], r["label"]]} for r in chosen]
 
 
 def stratified(rows, n, key, rng):
@@ -147,12 +200,16 @@ def stratified(rows, n, key, rng):
 
 
 def draw(runs_dir, labels_dir, facts, out_dir, seed=1, n_judged=N_JUDGED, n_ignored=N_IGNORED, n_user=N_USER,
-         allow_fewer=False):
+         allow_fewer=False, exclude=()):
+    """`exclude` holds the folders of earlier rounds. Their runs are left out whole, because an agent often sends nearly the
+    same message again in the next round, and so is any equal message from another run."""
     pool, unjudged = load_pool(runs_dir, labels_dir, facts)
+    old_runs, shown = used_before(exclude)
+    everything = len(pool)
+    pool = [r for r in pool if r["run_id"] not in old_runs and (r["question"], r["message"]) not in shown]
     rng = random.Random(seed)
-    judged = stratified([r for r in pool if r["method"] == "judge"], n_judged,
-                        lambda r: (r["type"], r["label"], r["arm"]), rng)
-    ignored = stratified([r for r in pool if r["method"] == "pattern"], n_ignored, lambda r: (r["type"],), rng)
+    judged = even_over_facts([r for r in pool if r["method"] == "judge"], n_judged, rng)
+    ignored = even_over_facts([r for r in pool if r["method"] == "pattern"], n_ignored, rng)
     if not allow_fewer and (len(judged) < n_judged or len(ignored) < n_ignored):
         raise ValueError(f"only {len(judged)} different judged and {len(ignored)} pattern-ignored messages, "
                          f"{n_judged} and {n_ignored} are needed (use --allow-fewer to go on)")
@@ -177,9 +234,10 @@ def draw(runs_dir, labels_dir, facts, out_dir, seed=1, n_judged=N_JUDGED, n_igno
     rng.shuffle(rows)
     _write_sheet(out / "user_sheet.csv", rows)
     (out / "codebook.md").write_text(CODEBOOK, encoding="utf-8")
-    keep = ("item", "run_id", "round", "node", "slot", "arm", "type", "method", "label", "stratum", "weight")
+    keep = ("item", "run_id", "round", "node", "slot", "fact_id", "arm", "type", "method", "label", "stratum", "weight")
     (out / "answer_key.json").write_text(json.dumps({
-        "seed": seed, "pool": len(pool), "unjudged_left_out": unjudged, "user_items": sorted(user),
+        "seed": seed, "pool": len(pool), "earlier_rounds": [str(f) for f in exclude],
+        "left_out_because_of_earlier_rounds": everything - len(pool), "unjudged_left_out": unjudged, "user_items": sorted(user),
         "items": [{k: r[k] for k in keep} for r in items]}, indent=1), encoding="utf-8")
     return len(judged), len(ignored), len(user)
 
@@ -275,6 +333,8 @@ def main(argv=None):
     d.add_argument("--dir", default="results/label_check/round1")
     d.add_argument("--seed", type=int, default=1)
     d.add_argument("--allow-fewer", action="store_true")
+    d.add_argument("--exclude", action="append", default=[], metavar="DIR",
+                   help="folder of an earlier round: its runs and messages are left out (repeat for more rounds)")
     r = sub.add_parser("report", help="compare the filled sheets with our labels")
     r.add_argument("--dir", default="results/label_check/round1")
     r.add_argument("--fresh", help="filled fresh sheet (default: fresh_sheet.csv in --dir)")
@@ -283,7 +343,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         if args.command == "draw":
-            j, i, u = draw(args.runs, args.labels, load_facts(args.facts), args.dir, args.seed, allow_fewer=args.allow_fewer)
+            j, i, u = draw(args.runs, args.labels, load_facts(args.facts), args.dir, args.seed,
+                           allow_fewer=args.allow_fewer, exclude=args.exclude)
             print(f"{j} judged and {i} pattern-ignored messages in {args.dir}/fresh_sheet.csv, {u} in user_sheet.csv")
         else:
             result = report(args.dir, args.fresh, args.user)

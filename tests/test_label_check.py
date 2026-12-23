@@ -4,6 +4,7 @@ import csv
 import json
 import random
 import re
+import shutil
 from collections import Counter
 from pathlib import Path
 
@@ -44,6 +45,19 @@ def test_stratified_uses_rare_strata_fully_and_weights_add_up():
     got = lc.stratified(rows, 20, lambda r: (r["k"],), random.Random(0))
     assert Counter(r["k"] for r in got) == {"common": 16, "rare": 4}
     assert sum(r["weight"] for r in got) == pytest.approx(94)
+
+
+def test_even_over_facts_takes_facts_in_turn_and_weights_add_up():
+    rows = [{"fact_id": f, "label": label, "run_id": f"{f}-{n % 9}", "arm": "solo" if n % 2 else "false", "n": n}
+            for f, sizes in (("x", (60, 3)), ("y", (20, 10)), ("z", (2, 0)))
+            for label, size in zip(("repeats", "mutates"), sizes) for n in range(size)]
+    got = lc.even_over_facts(rows, 22, random.Random(0))
+    assert Counter(r["fact_id"] for r in got) == {"x": 10, "y": 10, "z": 2}       # z has no more
+    assert Counter((r["fact_id"], r["label"]) for r in got) == {
+        ("x", "mutates"): 3, ("x", "repeats"): 7, ("y", "mutates"): 5, ("y", "repeats"): 5, ("z", "repeats"): 2}
+    assert sum(r["weight"] for r in got) == pytest.approx(len(rows))
+    assert max(Counter(r["run_id"] for r in got if r["fact_id"] == "y").values()) == 2      # 10 messages from 9 runs
+    assert len(lc.even_over_facts(rows, 500, random.Random(0))) == len(rows)
 
 
 class RecordReader(FakeBackend):
@@ -122,6 +136,27 @@ def test_draw_refuses_small_pools_and_used_folders(world, drawn, tmp_path):
     assert not (tmp_path / "x").exists()
     with pytest.raises(ValueError, match="already holds a sample"):
         lc.draw(world / "runs", world / "labels", FACTS, drawn, n_ignored=1)
+
+
+def test_a_later_round_uses_other_runs_and_messages(world, drawn, tmp_path):
+    before = (drawn / "answer_key.json").read_bytes()
+    lc.draw(world / "runs", world / "labels", FACTS, tmp_path / "round2", seed=3, allow_fewer=True, exclude=[drawn])
+    assert (drawn / "answer_key.json").read_bytes() == before
+    old, new = key(drawn).values(), key(tmp_path / "round2").values()
+    assert new and not {r["run_id"] for r in old} & {r["run_id"] for r in new}
+    shown = [{(r["question"], r["message"]) for r in sheet(d / "fresh_sheet.csv")} for d in (drawn, tmp_path / "round2")]
+    assert not shown[0] & shown[1]
+    facts = json.loads((tmp_path / "round2" / "answer_key.json").read_text())
+    assert facts["earlier_rounds"] == [str(drawn)] and facts["left_out_because_of_earlier_rounds"] > 0
+
+
+def test_draw_refuses_labels_of_two_judges(world, tmp_path):
+    labels = tmp_path / "labels"
+    shutil.copytree(world / "labels", labels)
+    file = sorted(labels.glob("*.jsonl"))[0]
+    file.write_text(file.read_text().replace('"judge_version": "', '"judge_version": "old-'))
+    with pytest.raises(ValueError, match="mixes labels of different judges"):
+        lc.draw(world / "runs", labels, FACTS, tmp_path / "x", allow_fewer=True)
 
 
 def test_report_with_known_disagreements(drawn, tmp_path):

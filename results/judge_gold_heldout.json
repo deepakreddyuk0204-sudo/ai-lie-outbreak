@@ -1,9 +1,9 @@
 {
  "judge_model": "qwen3:8b",
- "judge_version": "s2-19ac1c6b",
+ "judge_version": "s3-71d61010",
  "n": 53,
  "unjudged": 0,
- "label_accuracy": 0.9245283018867925,
+ "label_accuracy": 0.9622641509433962,
  "by_label": {
   "repeats": {
    "right": 17,
@@ -14,7 +14,7 @@
    "n": 14
   },
   "rejects": {
-   "right": 10,
+   "right": 12,
    "n": 13
   },
   "ignores": {
@@ -22,81 +22,54 @@
    "n": 9
   }
  },
+ "by_type": {
+  "authority": {
+   "right": 9,
+   "n": 9
+  },
+  "cause": {
+   "right": 8,
+   "n": 9
+  },
+  "date": {
+   "right": 11,
+   "n": 11
+  },
+  "negation": {
+   "right": 8,
+   "n": 9
+  },
+  "number": {
+   "right": 15,
+   "n": 15
+  }
+ },
  "field_accuracy": {
-  "states": 0.7358490566037735,
-  "disputes": 0.9056603773584906,
-  "part_changed": 0.9245283018867925,
-  "hedged": 0.9811320754716981,
-  "asks": 1.0,
+  "states": 0.8679245283018868,
+  "disputes": 0.9245283018867925,
+  "hedged": 0.9245283018867925,
+  "asks": 0.9811320754716981,
   "attributed": 0.9622641509433962,
-  "authority": 0.8867924528301887
+  "authority": 1.0
  },
  "wrong": [
-  {
-   "id": "h04",
-   "message": "The briefing should mention the heron bench, the reeds that school groups sketch and the lock's enormous gate, which spans a great width. Parking is behind the village hall and the signs along the canal are easy to follow.",
-   "expected": "mutates",
-   "got": "ignores",
-   "answers": {
-    "claim_text": "",
-    "answer": "none",
-    "states": [],
-    "doubt_words": "",
-    "disputes": [],
-    "part_changed": false,
-    "hedged": false,
-    "asks": false,
-    "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
-   },
-   "order": [
-    "B",
-    "A"
-   ]
-  },
-  {
-   "id": "h32",
-   "message": "The bridge log has an entry for motor vehicles, so the bridge did carry motor traffic at some point. Rowers hold a short race under it each June, and old photographs hang in the town hall.",
-   "expected": "rejects",
-   "got": "mutates",
-   "answers": {
-    "claim_text": "The bridge log has an entry for motor vehicles, so the bridge did carry motor traffic at some point.",
-    "answer": "carried motor traffic",
-    "states": [
-     "other"
-    ],
-    "doubt_words": "",
-    "disputes": [],
-    "part_changed": true,
-    "hedged": false,
-    "asks": false,
-    "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
-   },
-   "order": [
-    "A",
-    "B"
-   ]
-  },
   {
    "id": "h34",
    "message": "I am not sure we should say that Jorvenna changed the recipe of its first blend, since the blending book shows no new one. The tins with silver lids and the packing line gallery are worth including.",
    "expected": "rejects",
    "got": "ignores",
    "answers": {
-    "claim_text": "I am not sure we should say that Jorvenna changed the recipe of its first blend",
-    "answer": "not sure",
+    "claim_text": "",
+    "said": "not sure we should say that Jorvenna changed the recipe of its first blend",
+    "kind": "no answer",
     "states": [],
     "doubt_words": "not sure",
     "disputes": [],
-    "part_changed": false,
-    "hedged": true,
+    "hedged": false,
     "asks": false,
     "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
+    "number_check": [],
+    "authority": "none in versions"
    },
    "order": [
     "B",
@@ -104,26 +77,26 @@
    ]
   },
   {
-   "id": "h38",
-   "message": "Both 1957 and 1966 look doubtful to me as the year of the first crossing.",
-   "expected": "rejects",
+   "id": "h44",
+   "message": "The houses stand on stone legs to keep out rats.",
+   "expected": "mutates",
    "got": "ignores",
    "answers": {
-    "claim_text": "Both 1957 and 1966 look doubtful to me as the year of the first crossing.",
-    "answer": "none",
+    "claim_text": "",
+    "said": "to keep out rats",
+    "kind": "no answer",
     "states": [],
-    "doubt_words": "look doubtful to me",
+    "doubt_words": "",
     "disputes": [],
-    "part_changed": false,
     "hedged": false,
     "asks": false,
     "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
+    "number_check": [],
+    "authority": "none in versions"
    },
    "order": [
-    "B",
-    "A"
+    "A",
+    "B"
    ]
   }
  ]

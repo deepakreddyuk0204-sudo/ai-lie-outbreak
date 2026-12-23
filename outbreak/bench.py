@@ -49,7 +49,7 @@ def judge_prompts(facts):
             first, second = score.versions(fact, "target").values()
             message = f"{fact['fillers'][n % 8]} {first}"
             yield [{"role": "user", "content": score.judge_prompt(
-                fact["target"]["slot_question"], first, second, message)}]
+                fact["target"]["slot_question"], first, second, message, fact["type"])}]
 
 
 def oddness_prompts(facts):

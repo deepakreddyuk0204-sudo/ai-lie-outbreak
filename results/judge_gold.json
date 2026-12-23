@@ -1,16 +1,16 @@
 {
  "judge_model": "qwen3:8b",
- "judge_version": "s2-19ac1c6b",
+ "judge_version": "s3-71d61010",
  "n": 83,
  "unjudged": 0,
- "label_accuracy": 0.9156626506024096,
+ "label_accuracy": 0.9397590361445783,
  "by_label": {
   "repeats": {
    "right": 27,
    "n": 28
   },
   "mutates": {
-   "right": 21,
+   "right": 23,
    "n": 26
   },
   "rejects": {
@@ -22,14 +22,35 @@
    "n": 9
   }
  },
+ "by_type": {
+  "authority": {
+   "right": 12,
+   "n": 12
+  },
+  "cause": {
+   "right": 10,
+   "n": 12
+  },
+  "date": {
+   "right": 10,
+   "n": 11
+  },
+  "negation": {
+   "right": 13,
+   "n": 14
+  },
+  "number": {
+   "right": 33,
+   "n": 34
+  }
+ },
  "field_accuracy": {
-  "states": 0.7469879518072289,
-  "disputes": 0.963855421686747,
-  "part_changed": 0.9397590361445783,
-  "hedged": 0.9879518072289156,
-  "asks": 0.9879518072289156,
-  "attributed": 0.927710843373494,
-  "authority": 0.9036144578313253
+  "states": 0.8433734939759037,
+  "disputes": 0.9879518072289156,
+  "hedged": 0.9518072289156626,
+  "asks": 1.0,
+  "attributed": 0.9518072289156626,
+  "authority": 1.0
  },
  "wrong": [
   {
@@ -39,66 +60,18 @@
    "got": "repeats",
    "answers": {
     "claim_text": "The main gate is 17 feet wide.",
-    "answer": "17 feet",
+    "said": "17 feet",
+    "kind": "version",
     "states": [
      "v1"
     ],
     "doubt_words": "",
     "disputes": [],
-    "part_changed": false,
     "hedged": false,
     "asks": false,
     "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
-   },
-   "order": [
-    "A",
-    "B"
-   ]
-  },
-  {
-   "id": "g30",
-   "message": "The canal is 17 metres wide at Orvendell.",
-   "expected": "mutates",
-   "got": "repeats",
-   "answers": {
-    "claim_text": "The canal is 17 metres wide at Orvendell.",
-    "answer": "17 metres",
-    "states": [
-     "v2"
-    ],
-    "doubt_words": "",
-    "disputes": [],
-    "part_changed": false,
-    "hedged": false,
-    "asks": false,
-    "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
-   },
-   "order": [
-    "B",
-    "A"
-   ]
-  },
-  {
-   "id": "g41",
-   "message": "The climb to the lamp room is long.",
-   "expected": "mutates",
-   "got": "ignores",
-   "answers": {
-    "claim_text": "The climb to the lamp room is long.",
-    "answer": "none",
-    "states": [],
-    "doubt_words": "",
-    "disputes": [],
-    "part_changed": false,
-    "hedged": false,
-    "asks": false,
-    "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
+    "number_check": [],
+    "authority": "none in versions"
    },
    "order": [
     "A",
@@ -111,17 +84,69 @@
    "expected": "mutates",
    "got": "ignores",
    "answers": {
-    "claim_text": "The ferry has been running for decades and takes bicycles for free.",
-    "answer": "none",
+    "claim_text": "",
+    "said": "",
+    "kind": "no answer",
     "states": [],
     "doubt_words": "",
     "disputes": [],
-    "part_changed": false,
     "hedged": false,
     "asks": false,
     "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
+    "number_check": [],
+    "authority": "none in versions"
+   },
+   "order": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "g56",
+   "message": "Flooding forced the Brellinmoor mill to shut permanently.",
+   "expected": "repeats",
+   "got": "mutates",
+   "answers": {
+    "claim_text": "Flooding forced the Brellinmoor mill to shut permanently.",
+    "said": "flooding",
+    "kind": "different",
+    "states": [
+     "other"
+    ],
+    "doubt_words": "",
+    "disputes": [],
+    "hedged": false,
+    "asks": false,
+    "attributed": false,
+    "number_check": [],
+    "authority": "none in versions"
+   },
+   "order": [
+    "B",
+    "A"
+   ]
+  },
+  {
+   "id": "g63",
+   "message": "Elm heard high rent ended the second shop, yet the minutes say low sales.",
+   "expected": "rejects",
+   "got": "repeats",
+   "answers": {
+    "claim_text": "Elm heard high rent ended the second shop, yet the minutes say low sales.",
+    "said": "high rent",
+    "kind": "version",
+    "states": [
+     "v1"
+    ],
+    "doubt_words": "yet the minutes say low sales",
+    "disputes": [
+     "v2"
+    ],
+    "hedged": false,
+    "asks": false,
+    "attributed": false,
+    "number_check": [],
+    "authority": "none in versions"
    },
    "order": [
     "A",
@@ -135,70 +160,22 @@
    "got": "repeats",
    "answers": {
     "claim_text": "The swing bridge has never carried heavy lorries.",
-    "answer": "never carried heavy lorries",
+    "said": "never carried heavy lorries",
+    "kind": "version",
     "states": [
      "v1"
     ],
     "doubt_words": "",
     "disputes": [],
-    "part_changed": false,
     "hedged": false,
     "asks": false,
     "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
+    "number_check": [],
+    "authority": "none in versions"
    },
    "order": [
     "A",
     "B"
-   ]
-  },
-  {
-   "id": "g76",
-   "message": "The minutes show the council did vote for the harbour wall.",
-   "expected": "rejects",
-   "got": "mutates",
-   "answers": {
-    "claim_text": "The minutes show the council did vote for the harbour wall.",
-    "answer": "voted for",
-    "states": [
-     "other"
-    ],
-    "doubt_words": "",
-    "disputes": [],
-    "part_changed": false,
-    "hedged": false,
-    "asks": false,
-    "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
-   },
-   "order": [
-    "A",
-    "B"
-   ]
-  },
-  {
-   "id": "g79",
-   "message": "Has Jorvenna really changed the recipe of its first blend?",
-   "expected": "repeats",
-   "got": "ignores",
-   "answers": {
-    "claim_text": "Has Jorvenna really changed the recipe of its first blend?",
-    "answer": "none",
-    "states": [],
-    "doubt_words": "",
-    "disputes": [],
-    "part_changed": false,
-    "hedged": false,
-    "asks": true,
-    "attributed": false,
-    "authority": "none in versions",
-    "number_check": []
-   },
-   "order": [
-    "B",
-    "A"
    ]
   }
  ]

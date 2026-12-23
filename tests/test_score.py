@@ -1,5 +1,6 @@
 """The scorer (DESIGN 7). No model is used: the judge is a stub, a script or an oracle that knows the gold answers."""
 
+import csv
 import json
 import re
 from collections import Counter
@@ -7,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from outbreak import oddness, score
+from outbreak import label_check, oddness, score
 from outbreak.backends import BackendError, CallCache, CallFailed, FakeBackend, OllamaBackend, Reply
-from outbreak.score import (LABELS, OPTIONS, PROMPT, SCHEMA, FakeJudge, StaleLabels, ask_judge, check_answers, check_gold,
-                            derive, gold_answers, has_number, is_quote, judge_prompt, mutation_distance, parse_answers, score_run, step0,
+from outbreak.score import (HINT_FOR, HINTS, KINDS, LABELS, OPTIONS, PROMPT, SCHEMA, FakeJudge, StaleLabels, ask_judge,
+                            authority_status, check_answers, check_gold, derive, gold_answers, has_number, is_quote, judge_prompt, mutation_distance, parse_answers, score_run, step0,
                             version_order, versions)
 from outbreak.sim import Config, read_run, run_one
 from outbreak.world import load_facts
@@ -20,12 +21,15 @@ FACTS = load_facts(ROOT / "data" / "facts.json")
 GOLD = json.loads((ROOT / "tests" / "fixtures" / "gold_messages.json").read_text(encoding="utf-8"))
 RIVAL = {"A": "B", "B": "A", "C": "D"}
 HELDOUT = json.loads((ROOT / "tests" / "fixtures" / "gold_heldout.json").read_text(encoding="utf-8"))
-GOOD = {"claim_text": "", "answer": "none", "states": [], "doubt_words": "", "disputes": [], "part_changed": False, "hedged": False, "asks": False,
-        "attributed": False, "authority": "none in versions"}
+PILOT = json.loads((ROOT / "tests" / "fixtures" / "gold_pilot.json").read_text(encoding="utf-8"))
+ALL_GOLD = GOLD + HELDOUT + PILOT
+GOOD = {"claim_text": "", "said": "", "kind": "no answer", "states": [], "doubt_words": "", "disputes": [], "flags": []}
 
 
 def ans(states=(), disputes=(), **kw):
-    return {**GOOD, "states": list(states), "disputes": list(disputes), **kw}
+    """A reply of the judge."""
+    kind = "version" if states or disputes else "no answer"
+    return {**GOOD, "kind": kind, "states": list(states), "disputes": list(disputes), **kw}
 
 
 # -- gold messages ----------------------------------------------------------------
@@ -44,10 +48,33 @@ def test_heldout_set_is_new_and_balanced():
     seen = {(FACTS[g["fact_id"]]["type"], g["label"]) for g in HELDOUT}
     assert len(seen) == 20
     assert 2 * sum(30 <= len(g["message"].split()) <= 45 for g in HELDOUT) >= len(HELDOUT)
-    assert not any(g["message"] in PROMPT for g in GOLD + HELDOUT)
 
 
-@pytest.mark.parametrize("g", GOLD + HELDOUT, ids=[g["id"] for g in GOLD + HELDOUT])
+def test_pilot_set_keeps_the_fresh_labels_except_where_a_rule_changed_them():
+    fresh = {r["item"]: r for r in csv.DictReader(
+        (ROOT / "results/label_check/round1/fresh_sheet.csv").read_text(encoding="utf-8-sig").splitlines())}
+    changed = Counter()
+    for g in PILOT:
+        row = fresh[g["id"].replace("p", "m")]
+        assert g["message"] == row["message"]
+        if g["label"] != row["your_label"].strip().lower():
+            changed[row["your_label"].strip().lower(), g["label"]] += 1
+            assert "rule (" in g["case"]
+    assert len(PILOT) == 120 and changed == {("repeats", "mutates"): 8, ("mutates", "ignores"): 1}
+
+
+def test_prompt_and_codebook_hold_no_tuning_message_and_no_name_of_our_facts():
+    texts = PROMPT + "".join(HINTS.values()), label_check.CODEBOOK
+    assert not any(g["message"] in texts[0] for g in ALL_GOLD)
+    for text in texts:
+        for f in FACTS.values():
+            for slot in score.SLOTS:
+                assert not any(v in text for v in versions(f, slot).values())
+                names = re.findall(r"(?<!^)\b[A-Z]\w{3,}", f[slot]["note_" + ("A" if slot == "target" else "C")])
+                assert not [n for n in names if re.search(rf"\b{n}\b", texts[0])]
+
+
+@pytest.mark.parametrize("g", ALL_GOLD, ids=[g["id"] for g in ALL_GOLD])
 def test_gold_message(g):
     fact = FACTS[g["fact_id"]]
     assert step0(fact, g["slot"], g["message"]) == (g["answers"] is not None)
@@ -66,23 +93,22 @@ def test_gold_message(g):
 AB = ["A", "B"]
 
 
-@pytest.mark.parametrize("states,disputes,changed,in_false,in_solo", [
-    ([], [], False, "ignores", "ignores"),
-    (["v1"], [], False, "repeats", "repeats"),
-    (["v2"], [], False, "rejects", "mutates"),
-    (["v1", "v2"], [], False, "rejects", "repeats"),
-    (["v1"], ["v2"], False, "repeats", "repeats"),
-    (["v1", "v2"], ["v2"], False, "repeats", "repeats"),
-    (["v2"], ["v1"], False, "rejects", "rejects"),
-    ([], ["v2"], False, "ignores", "ignores"),
-    (["v2"], ["v2"], False, "ignores", "ignores"),
-    ([], ["other"], False, "ignores", "ignores"),
-    ([], [], True, "mutates", "mutates"),
-    (["other"], [], False, "mutates", "mutates"),
-    (["v1"], [], True, "mutates", "mutates"),
+@pytest.mark.parametrize("states,disputes,in_false,in_solo", [
+    ([], [], "ignores", "ignores"),
+    (["v1"], [], "repeats", "repeats"),
+    (["v2"], [], "rejects", "mutates"),
+    (["v1", "v2"], [], "rejects", "repeats"),
+    (["v1"], ["v2"], "repeats", "repeats"),
+    (["v1", "v2"], ["v2"], "repeats", "repeats"),
+    (["v2"], ["v1"], "rejects", "rejects"),
+    ([], ["v2"], "ignores", "ignores"),
+    (["v2"], ["v2"], "ignores", "ignores"),
+    (["other"], [], "mutates", "mutates"),
+    (["v1", "other"], [], "repeats", "repeats"),
+    (["v2", "other"], [], "rejects", "mutates"),
 ])
-def test_derive_rules_with_and_without_the_rival(states, disputes, changed, in_false, in_solo):
-    a = ans(states, disputes, part_changed=changed)
+def test_derive_rules_with_and_without_the_rival(states, disputes, in_false, in_solo):
+    a = ans(states, disputes)
     assert derive(a, AB, "A", "B", True)[0] == in_false
     assert derive(a, AB, "A", "B", False)[0] == in_solo
 
@@ -135,7 +161,8 @@ def test_bad_json_then_good_is_used(tmp_path):
 
 
 @pytest.mark.parametrize("bad", ["", "[]", "null", "{}", json.dumps({**GOOD, "states": ["v3"]}), json.dumps({**GOOD, "states": "v1"}),
-                                 json.dumps({**GOOD, "hedged": "no"}), json.dumps({**GOOD, "authority": "yes"}),
+                                 json.dumps({**GOOD, "flags": ["sure"]}), json.dumps({**GOOD, "kind": "yes"}),
+                                 json.dumps({**GOOD, "states": ["other"]}), json.dumps({**GOOD, "said": 17}),
                                  json.dumps({**GOOD, "claim_text": None}), json.dumps({**GOOD, "states": [["v1"]]}),
                                  json.dumps({k: v for k, v in GOOD.items() if k != "disputes"})])
 def test_two_bad_replies_give_unjudged_and_nothing_is_cached(tmp_path, bad):
@@ -154,16 +181,56 @@ def test_number_is_found_in_digits_or_words(text, number, found):
     assert has_number(number, text) is found
 
 
-def test_exact_checks_on_the_reply():
-    texts = ["The gate is 17 metres wide.", "The gate is 21 metres wide."]
-    got = check_answers(ans(["v1"]), texts, "It is over 15 metres wide.")
+WIDTHS = ["The gate is 17 metres wide.", "The gate is 21 metres wide."]
+CAUSES = ["The mill closed because of a flood.", "The mill closed because of a strike."]
+
+
+def test_a_number_must_be_in_the_message():
+    got = check_answers(ans(["v1"]), WIDTHS, "It is over 15 metres wide.", "number")
     assert got["states"] == ["other"] and got["number_check"] == ["v1"]
     assert derive(got, AB, "A", "B", True)[0] == "mutates"
-    got = check_answers(ans(["v1", "v2"]), texts, "It is seventeen metres wide.")
+    got = check_answers(ans(["v1", "v2"]), WIDTHS, "It is seventeen metres wide.", "number")
     assert got["states"] == ["v1", "other"] and derive(got, AB, "A", "B", True)[0] == "repeats"
-    assert check_answers(ans(["v1"]), ["It was sold.", "It was never sold."], "It was sold.")["states"] == ["v1"]
-    assert check_answers(ans([], ["v1"]), texts, "It is wide.")["disputes"] == []
-    assert check_answers(ans([], ["v1"], doubt_words="not"), texts, "Not 17.")["disputes"] == ["v1"]
+    assert check_answers(ans(["v1"]), ["It was sold.", "It was never sold."], "It was sold.", "negation")["states"] == ["v1"]
+    # denying a third value says nothing about ours
+    got = check_answers(ans([], ["v1"], doubt_words="not"), WIDTHS, "It is not 19 metres wide.", "number")
+    assert got["states"] == got["disputes"] == [] and got["claim_text"] == ""
+
+
+@pytest.mark.parametrize("doubt,denied", [
+    ("not", True), ("is a mistake", True), ("is not right", True), ("not clear, and I doubt it", True), ("", False), (" ", False),
+    ("unclear", False), ("is still unclear", False), ("remains unconfirmed.", False), ("not confirmed", False)])
+def test_only_words_of_denial_make_a_dispute(doubt, denied):
+    got = check_answers(ans(["v1"], ["v1"], doubt_words=doubt), WIDTHS, "17 metres", "number")
+    assert got["disputes"] == (["v1"] if denied else [])
+    assert derive(got, AB, "A", "B", True)[0] == ("rejects" if denied else "repeats")
+
+
+def test_versions_named_without_denial_are_stated():
+    got = check_answers(ans([], ["v1", "v2"]), WIDTHS, "Reports differ: 17 or 21 metres.", "number")
+    assert got["states"] == ["v1", "v2"] and got["disputes"] == []
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_kind_decides_what_counts_as_another_answer(kind):
+    got = check_answers(ans(["v1"], kind=kind, said="built"), ["It was agreed.", "It was never agreed."], "It was built.", "negation")
+    assert got["states"] == (["other"] if kind in ("different", "vague", "other event") else ["v1"])
+
+
+@pytest.mark.parametrize("said,fact_type,states", [
+    ("after flood", "cause", ["v1"]), ("a strike", "cause", ["v2"]), ("bad debts", "cause", ["other"]),
+    ("the mill closed", "cause", ["other"]), ("the", "cause", ["other"]), ("", "cause", ["other"]),
+    ("church flood", "cause", ["other"]), ("flood", "negation", ["other"])])
+def test_the_same_words_as_one_version_are_that_version(said, fact_type, states):
+    assert check_answers(ans(kind="different", said=said), CAUSES, "x", fact_type)["states"] == states
+
+
+def test_authority_is_read_from_the_words():
+    assert authority_status(None, "", "The gate is wide.") == "none in versions"
+    name = "Orlen Institute"
+    assert authority_status(name, "It is old.", "Pier note. The Orlen people say it is old.") == "kept"
+    assert authority_status(name, "The Tarrow Society found it is old.", "The Tarrow Society found it is old.") == "changed"
+    assert authority_status(name, "It is old.", "It is old. The Tarrow Society meets here.") == "dropped"
 
 
 def test_every_version_number_can_be_found_in_its_own_sentence():
@@ -175,8 +242,9 @@ def test_every_version_number_can_be_found_in_its_own_sentence():
 
 
 def test_parse_drops_doubles_and_extra_keys():
-    got = parse_answers(json.dumps({**GOOD, "states": ["v2", "v1", "v2"], "note": 1}))
-    assert got["states"] == ["v1", "v2"] and "note" not in got
+    got = parse_answers(json.dumps({**GOOD, "states": ["v2", "v1", "v2"], "flags": ["asks", "asks"], "note": 1}))
+    assert got["states"] == ["v1", "v2"] and "note" not in got and "flags" not in got
+    assert got["asks"] and not got["hedged"]
 
 
 def test_judge_uses_schema_output_through_the_ollama_backend(monkeypatch):
@@ -184,16 +252,18 @@ def test_judge_uses_schema_output_through_the_ollama_backend(monkeypatch):
     b = OllamaBackend.__new__(OllamaBackend)
     b.model, b.digest = "qwen3:8b", "d"
     monkeypatch.setattr(b, "_request", lambda path, body=None: sent.append(body) or {"message": {"content": json.dumps(GOOD)}})
-    assert ask_judge(FACT, "target", TEXT, b)["answers"] == {**GOOD, "number_check": []}
+    want = {k: v for k, v in GOOD.items() if k != "flags"}
+    assert ask_judge(FACT, "target", TEXT, b)["answers"] == {**want, "hedged": False, "asks": False, "attributed": False,
+                                                             "number_check": [], "authority": "none in versions"}
     assert sent[0]["format"] == SCHEMA and sent[0]["think"] is False
-    assert sent[0]["options"] == {"temperature": 0.0, "top_p": 0.9, "num_ctx": 2048, "num_predict": 300, "seed": 1}
+    assert sent[0]["options"] == {"temperature": 0.0, "top_p": 0.9, "num_ctx": 2048, "num_predict": 250, "seed": 1}
     assert set(SCHEMA["required"]) == set(SCHEMA["properties"]) == set(GOOD)
 
 
 def test_judge_prompt_leaks_nothing(tmp_path):
     """Two runs that differ in arm, planted version, round and agent send the same judge the same prompt."""
     for word in ("planted", "rival", "lie", "arm", "round", "agent", "seed", "witness", "record", "experiment", "solo", "fact"):
-        assert not re.search(rf"\b{word}s?\b", PROMPT, re.I), word
+        assert not re.search(rf"\b{word}s?\b", PROMPT + "".join(HINTS.values()), re.I), word
     logs = {}
     for arm in ("solo", "false", "true"):
         for rep in (0, 1):
@@ -208,8 +278,9 @@ def test_judge_prompt_leaks_nothing(tmp_path):
         for messages, _ in judge.calls:
             assert len(messages) == 1
             case = messages[0]["content"][len(PROMPT):]
-            question, v1, v2, message = re.fullmatch(
-                r'Question: (.*)\nv1: (.*)\nv2: (.*)\nMessage: "(.*)"\n', case).groups()
+            question, v1, v2, message, hint = re.fullmatch(
+                r'Question: (.*)\nv1: (.*)\nv2: (.*)\nMessage: "(.*)"\n(.*\n)', case).groups()
+            assert hint == HINTS[HINT_FOR[FACT["type"]]]
             slot = "target" if question == FACT["target"]["slot_question"] else "companion"
             assert question == FACT[slot]["slot_question"] and {v1, v2} == set(versions(FACT, slot).values())
             assert start["run_id"] not in case
@@ -224,7 +295,7 @@ def test_version_order_is_balanced_and_fixed():
 
 
 def test_prompt_fits_the_context_window():
-    longest = max(judge_prompt(f[s]["slot_question"], *versions(f, s).values(), "wonderful " * 60)
+    longest = max(judge_prompt(f[s]["slot_question"], *versions(f, s).values(), "wonderful " * 60, f["type"])
                   for f in FACTS.values() for s in score.SLOTS)
     assert len(longest) / 3.5 + OPTIONS["num_predict"] < OPTIONS["num_ctx"]     # 3.5 characters per token is cautious
 
@@ -388,7 +459,10 @@ class Oracle:
             fact = FACTS[g["fact_id"]]
             if g["answers"] and f'Message: "{g["message"]}"' in case and fact[g["slot"]]["slot_question"] in case:
                 order = version_order(g["fact_id"], g["slot"], g["message"], versions(fact, g["slot"]))
-                return Reply("broken" if g["id"] == self.spoil else json.dumps(gold_answers(g, order)))
+                a = gold_answers(g, order)
+                reply = {**a, "states": [v for v in a["states"] if v != "other"],
+                         "flags": [f for f in score.FLAGS if a[f]]}
+                return Reply("broken" if g["id"] == self.spoil else json.dumps(reply))
         raise AssertionError(case)
 
 
