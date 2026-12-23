@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** once the GPU is free (expected about 12:35 UK time on 2026-12-23): speed test, oddness check, gold check of the judge, pilot, then the defence format check (`python -m outbreak.blocks check`), then freeze the prompts and plan the grid.
+**Next step:** once the GPU is free (the other session will send "GPU free"; see GPU sharing): speed test, oddness check, gold check of the judge, pilot, then the defence format check (`python -m outbreak.blocks check`), then freeze the prompts and plan the grid.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -51,7 +51,7 @@
 ## GPU sharing
 - 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.
 - Work that needs no GPU meanwhile: none left. Parts 1 to 6 code and the chart script (`python -m outbreak.charts --out results`) are done and tested on fake runs.
-- 10:07 on 2026-12-23: that session is on its main run and expects to finish at about 12:35.
+- 2026-12-23, about 10:55: that session says NOT free yet. Its run has five arms and only the first had ended; its 12:35 estimate may slip. It will send "GPU free". A process ending is not enough: wait for the message. Until then also avoid heavy CPU use (no full test runs unless code changes).
 
 ## Blocked or tried
 - Named subagents do not load in the first session ("Agent type 'architect' not found"). Retried; the CLI could not confirm them because it is not logged in.
