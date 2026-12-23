@@ -6,7 +6,7 @@
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
 - Experiment time budget: about 8 hours of machine time in total. Size the full grid from the speed measured in the pilot.
 - Git identity: Deepak <deepak@localhost>, this repo only.
-- Subagents: the session that built this could not load `.claude/agents/`, so the user chose stand-ins: the built-in general agent, given the same role file and effort, with the model picked by family (Opus or Sonnet).
+- Subagents: the session that built this could not load `.claude/agents/`, so the user chose stand-ins (built-in general agent, same role file and effort, model by family). Used for Part 1 only; see the 2026-12-23 note at the end.
 
 ## Checklist
 - [x] Setup: machine check, questions, repo, subagent files, CLAUDE.md, PROGRESS.md
@@ -34,4 +34,4 @@
 
 ## Blocked or tried
 - Named subagents do not load in the first session ("Agent type 'architect' not found"). Retried; the CLI could not confirm them because it is not logged in.
-- 2026-12-23: the named subagents became available later in the same session. Part 1 was already running on a stand-in; use the named ones from Part 2 on, once their load tests pass.
+- 2026-12-23: the named subagents became available later in the same session. Part 1 was already running on a stand-in; load tests passed on the exact models (architect and scientist: claude-opus-5-6; builder and writer: claude-sonnet-5-6), so use the named ones from Part 2 on. A `tools:` line was added to each file because one bare load used about 95,000 tokens with every tool attached.
