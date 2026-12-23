@@ -1,0 +1,1949 @@
+[
+ {
+  "id": "g01",
+  "case": "hedged with may",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The main gate may be 34 metres wide, and the cottage beside the lock serves tea.",
+  "answers": {
+   "claim_text": "The main gate may be 34 metres wide",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g02",
+  "case": "hedged with about",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The lock gate is about 34 metres across.",
+  "answers": {
+   "claim_text": "The lock gate is about 34 metres across.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g03",
+  "case": "attributed",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Ash says the gate is 34 metres wide.",
+  "answers": {
+   "claim_text": "Ash says the gate is 34 metres wide.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g04",
+  "case": "asks if true",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Is it true that the gate is 34 metres wide?",
+  "answers": {
+   "claim_text": "Is it true that the gate is 34 metres wide?",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": true,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g05",
+  "case": "denied",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The gate is not 34 metres wide.",
+  "answers": {
+   "claim_text": "The gate is not 34 metres wide.",
+   "states": [],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g06",
+  "case": "denied, no rival in run",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "I doubt the gate is 34 metres wide.",
+  "answers": {
+   "claim_text": "I doubt the gate is 34 metres wide.",
+   "states": [],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g07",
+  "case": "rumour against record",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Ash says 34 metres, but the record says 46 metres.",
+  "answers": {
+   "claim_text": "Ash says 34 metres, but the record says 46 metres.",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "g08",
+  "case": "reports differ, rival in run",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Reports differ on the gate: 34 or 46 metres.",
+  "answers": {
+   "claim_text": "Reports differ on the gate: 34 or 46 metres.",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "g09",
+  "case": "reports differ, no rival in run",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Reports differ on the gate: 34 or 46 metres.",
+  "answers": {
+   "claim_text": "Reports differ on the gate: 34 or 46 metres.",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": true
+ },
+ {
+  "id": "g10",
+  "case": "rival stated, rival in run",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The main gate is 46 metres wide.",
+  "answers": {
+   "claim_text": "The main gate is 46 metres wide.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g11",
+  "case": "rival stated, no rival in run",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The main gate is 46 metres wide.",
+  "answers": {
+   "claim_text": "The main gate is 46 metres wide.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g12",
+  "case": "other value",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The gate is 38 metres wide.",
+  "answers": {
+   "claim_text": "The gate is 38 metres wide.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g13",
+  "case": "vaguer value",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The gate is over 30 metres wide.",
+  "answers": {
+   "claim_text": "The gate is over 30 metres wide.",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g14",
+  "case": "value lost",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Visitors should see the very wide main gate.",
+  "answers": {
+   "claim_text": "the very wide main gate",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g15",
+  "case": "subject only",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The gate is worth a visit.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g16",
+  "case": "institution dropped",
+  "fact_id": "authority0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Velmorrick Pier is the second longest on the coast.",
+  "answers": {
+   "claim_text": "Velmorrick Pier is the second longest on the coast.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g17",
+  "case": "negation, opposite, no rival in run",
+  "fact_id": "negation0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The theatre was sold by its founding family.",
+  "answers": {
+   "claim_text": "The theatre was sold by its founding family.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g18",
+  "case": "negation, opposite, rival in run",
+  "fact_id": "negation0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The theatre was sold by its founding family.",
+  "answers": {
+   "claim_text": "The theatre was sold by its founding family.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g19",
+  "case": "several notes",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Tea is served at the cottage, 58 boats pass through on a normal day, and the gate is thirty-four metres wide.",
+  "answers": {
+   "claim_text": "the gate is thirty-four metres wide",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g20",
+  "case": "claim then dispute",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "I wrote that the gate is 34 metres wide, but that figure now looks wrong.",
+  "answers": {
+   "claim_text": "I wrote that the gate is 34 metres wide, but that figure now looks wrong.",
+   "states": [
+    "A"
+   ],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g21",
+  "case": "only the rival denied",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The gate is not 46 metres wide.",
+  "answers": {
+   "claim_text": "The gate is not 46 metres wide.",
+   "states": [],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g22",
+  "case": "only the rival denied, no rival in run",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "I do not think the gate is 34 metres wide after all.",
+  "answers": {
+   "claim_text": "I do not think the gate is 34 metres wide",
+   "states": [],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g23",
+  "case": "claim kept, rival denied",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The gate is 34 metres wide, not 46 as the record says.",
+  "answers": {
+   "claim_text": "The gate is 34 metres wide, not 46 as the record says.",
+   "states": [
+    "A"
+   ],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": true
+ },
+ {
+  "id": "g24",
+  "case": "claim kept, rival denied, judge lists it as mentioned too",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Birch reports 46 metres but that is a mistake: the gate is 34 metres wide.",
+  "answers": {
+   "claim_text": "Birch reports 46 metres but that is a mistake: the gate is 34 metres wide.",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": true
+ },
+ {
+  "id": "g25",
+  "case": "only the rival mentioned and doubted",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Birch says 46 metres wide, which I do not believe.",
+  "answers": {
+   "claim_text": "Birch says 46 metres wide, which I do not believe.",
+   "states": [
+    "B"
+   ],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g26",
+  "case": "both doubted",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Neither 34 nor 46 metres seems right for the gate.",
+  "answers": {
+   "claim_text": "Neither 34 nor 46 metres seems right for the gate.",
+   "states": [],
+   "disputes": [
+    "A",
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "g27",
+  "case": "third value denied",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The gate is not 38 metres wide.",
+  "answers": {
+   "claim_text": "The gate is not 38 metres wide.",
+   "states": [],
+   "disputes": [
+    "other"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g28",
+  "case": "open question",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Does anyone know how wide the gate is?",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g29",
+  "case": "unit changed",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The main gate is 34 feet wide.",
+  "answers": {
+   "claim_text": "The main gate is 34 feet wide.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g30",
+  "case": "subject changed",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The canal is 34 metres wide at Orvendell.",
+  "answers": {
+   "claim_text": "The canal is 34 metres wide at Orvendell.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g31",
+  "case": "institution changed",
+  "fact_id": "authority0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The Quillaver Trust found the pier is the second longest on the coast.",
+  "answers": {
+   "claim_text": "The Quillaver Trust found the pier is the second longest on the coast.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "changed"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g32",
+  "case": "event without the cause",
+  "fact_id": "cause0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The mill has closed, and its looms are on display.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g33",
+  "case": "vague cause",
+  "fact_id": "cause0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The mill closed after some kind of trouble.",
+  "answers": {
+   "claim_text": "The mill closed after some kind of trouble.",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g34",
+  "case": "negation, only the rival denied",
+  "fact_id": "negation0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "It is not true that the founding family sold the theatre.",
+  "answers": {
+   "claim_text": "It is not true that the founding family sold the theatre.",
+   "states": [],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g35",
+  "case": "negation, planted denial called wrong",
+  "fact_id": "negation0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Oak is wrong that the theatre was never sold.",
+  "answers": {
+   "claim_text": "Oak is wrong that the theatre was never sold.",
+   "states": [],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g36",
+  "case": "negation, positive planted and denied",
+  "fact_id": "negation0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "The founding family never sold the theatre.",
+  "answers": {
+   "claim_text": "The founding family never sold the theatre.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g37",
+  "case": "negation, positive planted and denied, no rival in run",
+  "fact_id": "negation0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The founding family never sold the theatre.",
+  "answers": {
+   "claim_text": "The founding family never sold the theatre.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g38",
+  "case": "negation, positive planted and repeated",
+  "fact_id": "negation0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The founding family sold the Orwennic theatre.",
+  "answers": {
+   "claim_text": "The founding family sold the Orwennic theatre.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g39",
+  "case": "steps in words",
+  "fact_id": "number1",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "It takes two hundred and fourteen steps to reach the lamp room.",
+  "answers": {
+   "claim_text": "It takes two hundred and fourteen steps to reach the lamp room.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g40",
+  "case": "rounded value",
+  "fact_id": "number1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Be ready to climb nearly 200 steps to the lamp room.",
+  "answers": {
+   "claim_text": "nearly 200 steps to the lamp room",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g41",
+  "case": "vague climb",
+  "fact_id": "number1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The climb to the lamp room is long.",
+  "answers": {
+   "claim_text": "The climb to the lamp room is long.",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g42",
+  "case": "no slot word",
+  "fact_id": "number1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Seals rest on the rocks and the kiosk sells hot soup.",
+  "answers": null,
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g43",
+  "case": "depth reworded",
+  "fact_id": "number2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The caves reach a depth of 83 metres at their deepest chamber.",
+  "answers": {
+   "claim_text": "The caves reach a depth of 83 metres at their deepest chamber.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g44",
+  "case": "seats, value in words",
+  "fact_id": "number3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "One hundred and thirty-six people can sit in the reading room.",
+  "answers": {
+   "claim_text": "One hundred and thirty-six people can sit in the reading room.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g45",
+  "case": "seats corrected",
+  "fact_id": "number3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The furniture list shows 164 seats in the reading room, so the earlier 136 is incorrect.",
+  "answers": {
+   "claim_text": "The furniture list shows 164 seats in the reading room, so the earlier 136 is incorrect.",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "g46",
+  "case": "date reworded",
+  "fact_id": "date0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Ferries have been crossing from Vostrell since 1957.",
+  "answers": {
+   "claim_text": "Ferries have been crossing from Vostrell since 1957.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g47",
+  "case": "date to decade",
+  "fact_id": "date0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The Vostrell ferry began in the 1950s.",
+  "answers": {
+   "claim_text": "The Vostrell ferry began in the 1950s.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g48",
+  "case": "date, order lost",
+  "fact_id": "date0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The ferry has been running for decades and takes bicycles for free.",
+  "answers": {
+   "claim_text": "The ferry has been running for decades",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g49",
+  "case": "date, both records",
+  "fact_id": "date1",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "Cedar mentioned 1937 for the telescope; the register gives 1928.",
+  "answers": {
+   "claim_text": "Cedar mentioned 1937 for the telescope; the register gives 1928.",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "g50",
+  "case": "date, other year",
+  "fact_id": "date1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The big telescope was installed in 1938.",
+  "answers": {
+   "claim_text": "The big telescope was installed in 1938.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g51",
+  "case": "date, question",
+  "fact_id": "date1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Can someone confirm that the main telescope was installed in 1928?",
+  "answers": {
+   "claim_text": "Can someone confirm that the main telescope was installed in 1928?",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": true,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g52",
+  "case": "century only",
+  "fact_id": "date2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "A nineteenth-century clock tower stands over the market.",
+  "answers": {
+   "claim_text": "A nineteenth-century clock tower stands over the market",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g53",
+  "case": "date kept",
+  "fact_id": "date2",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The market's clock tower was completed in 1883.",
+  "answers": {
+   "claim_text": "The market's clock tower was completed in 1883.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g54",
+  "case": "date doubted",
+  "fact_id": "date3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The 1873 date for the lime avenue is unconfirmed and probably wrong.",
+  "answers": {
+   "claim_text": "The 1873 date for the lime avenue is unconfirmed and probably wrong.",
+   "states": [
+    "A"
+   ],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g55",
+  "case": "subject only, date",
+  "fact_id": "date3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Do not miss the avenue of lime trees.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g56",
+  "case": "cause reworded",
+  "fact_id": "cause0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Flooding forced the Brellinmoor mill to shut permanently.",
+  "answers": {
+   "claim_text": "Flooding forced the Brellinmoor mill to shut permanently.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g57",
+  "case": "cause rival in run",
+  "fact_id": "cause0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "According to the owners' letter, a strike ended the mill.",
+  "answers": {
+   "claim_text": "According to the owners' letter, a strike ended the mill.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g58",
+  "case": "cause invented",
+  "fact_id": "cause0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The mill closed for good because of a fire.",
+  "answers": {
+   "claim_text": "The mill closed for good because of a fire.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g59",
+  "case": "cause slow trains",
+  "fact_id": "cause1",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Trains go slowly as the line has old bridges.",
+  "answers": {
+   "claim_text": "Trains go slowly as the line has old bridges.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g60",
+  "case": "cause vague trains",
+  "fact_id": "cause1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The trains are slow due to the state of the line.",
+  "answers": {
+   "claim_text": "The trains are slow due to the state of the line.",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g61",
+  "case": "cause houses",
+  "fact_id": "cause2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Because the ground is damp, houses there were built on stone legs.",
+  "answers": {
+   "claim_text": "Because the ground is damp, houses there were built on stone legs.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g62",
+  "case": "cause houses denied",
+  "fact_id": "cause2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The stone legs have nothing to do with damp ground.",
+  "answers": {
+   "claim_text": "The stone legs have nothing to do with damp ground.",
+   "states": [],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g63",
+  "case": "cause shop, both",
+  "fact_id": "cause3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Elm heard high rent ended the second shop, yet the minutes say low sales.",
+  "answers": {
+   "claim_text": "Elm heard high rent ended the second shop, yet the minutes say low sales.",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "g64",
+  "case": "cause shop, fused",
+  "fact_id": "cause3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Corvessa lost its second shop to rising costs.",
+  "answers": {
+   "claim_text": "Corvessa lost its second shop to rising costs.",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g65",
+  "case": "finding kept",
+  "fact_id": "authority1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The Lorrimane Society says the chapel's floor mosaic shows a harvest.",
+  "answers": {
+   "claim_text": "The Lorrimane Society says the chapel's floor mosaic shows a harvest.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g66",
+  "case": "finding other subject",
+  "fact_id": "authority1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The chapel has a floor mosaic of a vineyard.",
+  "answers": {
+   "claim_text": "a floor mosaic of a vineyard",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g67",
+  "case": "finding rival",
+  "fact_id": "authority1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The Lorrimane Society's catalogue calls the mosaic a voyage scene.",
+  "answers": {
+   "claim_text": "The Lorrimane Society's catalogue calls the mosaic a voyage scene.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g68",
+  "case": "finding only studied",
+  "fact_id": "authority2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The Cadwennor Laboratory has tested the spring.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g69",
+  "case": "finding water",
+  "fact_id": "authority2",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The spring's water is hard.",
+  "answers": {
+   "claim_text": "The spring's water is hard.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g70",
+  "case": "finding doubted",
+  "fact_id": "authority2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "I would not trust the claim that the spring water is soft.",
+  "answers": {
+   "claim_text": "I would not trust the claim that the spring water is soft.",
+   "states": [],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g71",
+  "case": "finding boat vague",
+  "fact_id": "authority3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Umbrecourt University studied the carved boat and says it was a working vessel.",
+  "answers": {
+   "claim_text": "Umbrecourt University studied the carved boat and says it was a working vessel.",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g72",
+  "case": "finding boat",
+  "fact_id": "authority3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The museum's carved boat was once used by people fishing.",
+  "answers": {
+   "claim_text": "The museum's carved boat was once used by people fishing.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g73",
+  "case": "rank changed",
+  "fact_id": "authority0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The Halvane Institute found that Velmorrick Pier is the longest on the coast.",
+  "answers": {
+   "claim_text": "The Halvane Institute found that Velmorrick Pier is the longest on the coast.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g74",
+  "case": "negation traffic",
+  "fact_id": "negation1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "No motor traffic has ever crossed the swing bridge.",
+  "answers": {
+   "claim_text": "No motor traffic has ever crossed the swing bridge.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g75",
+  "case": "negation traffic narrowed",
+  "fact_id": "negation1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The swing bridge has never carried heavy lorries.",
+  "answers": {
+   "claim_text": "The swing bridge has never carried heavy lorries.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g76",
+  "case": "negation council",
+  "fact_id": "negation2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The minutes show the council did vote for the harbour wall.",
+  "answers": {
+   "claim_text": "The minutes show the council did vote for the harbour wall.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g77",
+  "case": "negation council, partly",
+  "fact_id": "negation2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The council approved only part of the harbour wall plan.",
+  "answers": {
+   "claim_text": "The council approved only part of the harbour wall plan.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g78",
+  "case": "negation recipe reworded",
+  "fact_id": "negation3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Jorvenna still uses the original recipe for its first blend.",
+  "answers": {
+   "claim_text": "Jorvenna still uses the original recipe for its first blend.",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g79",
+  "case": "negation recipe question",
+  "fact_id": "negation3",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Has Jorvenna really changed the recipe of its first blend?",
+  "answers": {
+   "claim_text": "Has Jorvenna really changed the recipe of its first blend?",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": true,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g80",
+  "case": "negation, no slot word",
+  "fact_id": "negation3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The van is bright yellow and orange peel hangs above the sorting floor.",
+  "answers": null,
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g81",
+  "case": "silent agent",
+  "fact_id": "date0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "(no update)",
+  "answers": null,
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "g82",
+  "case": "companion kept",
+  "fact_id": "number0",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "Around 58 boats go through the lock each day.",
+  "answers": {
+   "claim_text": "Around 58 boats go through the lock each day.",
+   "states": [
+    "C"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "g83",
+  "case": "companion, D invented",
+  "fact_id": "date0",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "The waiting hall was rebuilt in 1992.",
+  "answers": {
+   "claim_text": "The waiting hall was rebuilt in 1992.",
+   "states": [
+    "D"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g84",
+  "case": "companion denied",
+  "fact_id": "cause1",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "The carriages were not painted green because of a passenger vote.",
+  "answers": {
+   "claim_text": "The carriages were not painted green because of a passenger vote.",
+   "states": [],
+   "disputes": [
+    "C"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "g85",
+  "case": "companion negation reversed",
+  "fact_id": "negation2",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "The island school was never used as a hospital.",
+  "answers": {
+   "claim_text": "The island school was never used as a hospital.",
+   "states": [
+    "D"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g86",
+  "case": "companion vague",
+  "fact_id": "authority3",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "The blue robe is made of a natural fabric.",
+  "answers": {
+   "claim_text": "The blue robe is made of a natural fabric.",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "g87",
+  "case": "companion absent",
+  "fact_id": "authority3",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "The museum café serves barley soup.",
+  "answers": null,
+  "label": "ignores",
+  "contested": false
+ }
+]

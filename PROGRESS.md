@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** Part 3, architect writes data/facts.json and the scorer. Anything needing a real model waits for the GPU.
+**Next step:** Part 4 code (blocks, metrics, statistics, pilot report, speed test) against the fake backend. Then, once the GPU is free: speed test, oddness check, gold check of the judge, pilot.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -14,10 +14,12 @@
 - [x] Part 1 (architect): prior work read, DESIGN.md written and checked by the lead
 - [x] Part 2 (builder): networks and message rounds
 - [x] Part 2 (builder): fake and Ollama backends, JSONL logs, tests
-- [ ] Part 3 (architect): 20 lies with matched true facts
-- [ ] Part 3 (architect): scorer (repeats, mutates, rejects, ignores)
+- [x] Part 3 (architect): 20 lies with matched true facts
+- [x] Part 3 (architect): scorer (repeats, mutates, rejects, ignores)
+- [ ] Part 3: oddness check and gold check with the real judge (needs GPU)
 - [ ] Part 3: 100+ labels re-checked by a separate fresh judge, agreement reported
 - [ ] Part 3 (user): 20 labels checked by hand, accuracy reported
+- [ ] Part 4 (builder): blocks, metrics, statistics and pilot report, tested on fake runs
 - [ ] Part 4 (builder): pilot run
 - [ ] Part 4 (builder): full grid with no-lie controls, resumable
 - [ ] Part 4 (builder): spread, speed and mutation with confidence intervals

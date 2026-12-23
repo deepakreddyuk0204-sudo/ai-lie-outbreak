@@ -2,6 +2,7 @@
 
 A backend has `model`, `digest` and `generate(messages, options) -> Reply`.
 `options` holds temperature, top_p, num_ctx, num_predict, think and seed.
+It may also hold `format`, a JSON schema the reply must follow (used by the judge).
 `generate` raises CallFailed for a failure worth one retry and BackendError
 when carrying on would be pointless (server down, model missing).
 """
@@ -99,10 +100,13 @@ class OllamaBackend:
                            f"(it has: {have}). Run `ollama pull {self.model}`.")
 
     def generate(self, messages, options):
-        opts = {k: v for k, v in options.items() if k != "think"}
+        opts = {k: v for k, v in options.items() if k not in ("think", "format")}
+        body = {"model": self.model, "messages": messages, "stream": False,
+                "think": options["think"], "options": opts}
+        if "format" in options:
+            body["format"] = options["format"]     # JSON schema for structured output
         start = time.monotonic()
-        out = self._request("/api/chat", {"model": self.model, "messages": messages, "stream": False,
-                                          "think": options["think"], "options": opts})
+        out = self._request("/api/chat", body)
         content = (out.get("message") or {}).get("content") if isinstance(out.get("message"), dict) else None
         if not isinstance(content, str):
             raise CallFailed(f"Ollama reply has no message content: {str(out)[:200]}")
