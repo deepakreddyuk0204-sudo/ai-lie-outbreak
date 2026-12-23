@@ -23,6 +23,7 @@ from .blocks import CONTROLS, DEFENCES, ORDER, BlockError, block_jobs, job_run_i
 from .evidence import fingerprint
 from .metrics import (METRICS, UNITS, SENSITIVITY, CARRIES, carries, fact_value, gate_info, load_run,
                       naive_agents, ratio, run_metrics, voiced, witness_leak)
+from .oddness import facts_hash
 from .score import UNJUDGED
 from .sim import is_complete
 from .world import TYPES, FactsError, load_facts
@@ -301,6 +302,30 @@ def solo_section(report, runs):
             report.add("solo", "version A minus B", t, "S", value, ci, n, "difference in S", note=ROUGH)
 
 
+def flagged_targets(facts, model, out):
+    """Facts whose target failed the oddness check for this model and these facts (DESIGN 3.4). None if not checked."""
+    found = [r for f in sorted((Path(out) / "oddness").glob("*.json"))
+             if (r := json.loads(f.read_text(encoding="utf-8")))["model"] == model
+             and r["facts_hash"] == facts_hash(facts)]
+    return sorted(x["fact_id"] for x in found[-1]["slots"] if x["flagged"] and x["slot"] == "target") if found else None
+
+
+def without_flagged_section(report, solo, g1, facts, flagged):
+    """DESIGN 3.4: question 1 again without the lopsided facts. A sensitivity check, not a confirmatory test."""
+    out = {"flagged": flagged, "spread": None, "mutation": None}
+    if not flagged:
+        return out
+    keep = lambda runs: [r for r in runs if r.start["fact_id"] not in flagged]
+    for level in ("all",) + tuple(TYPES):
+        rs = [r for r in keep(solo) if level in ("all", r.start["fact_type"])]
+        n = len({r.start["fact_id"] for r in rs})
+        group(report, "solo", "without flagged facts", level, rs, metrics=("S", "M", "speed"),
+              note=f"{n} facts, flagged ones left out")
+    if keep(g1):
+        out.update(spread=q1_test(keep(g1), facts, "S"), mutation=q1_test(keep(g1), facts, "M"))
+    return out
+
+
 def sensitivity(report, dataset, level, runs, exclude_witness):
     for variant in SENSITIVITY:
         group(report, dataset, "sensitivity", f"{level}: {variant}", runs, exclude_witness=exclude_witness,
@@ -535,6 +560,8 @@ def analyse(facts, plan, out, partial=False):
     solo_section(report, solo)
     if solo:
         sensitivity(report, "solo", "all", solo, False)
+    without_flagged = without_flagged_section(report, solo, runs("G1") if status["G1"]["complete"] else [], facts,
+                                              flagged_targets(facts, plan["models"]["main"], out))
     evidence_section(report, solo, false, true)
     defence_runs = {a: runs("G3", "G3C", arm=a) for a in DEFENCES + CONTROLS}
     defence_runs = {a: rs for a, rs in defence_runs.items() if rs}
@@ -560,7 +587,8 @@ def analyse(facts, plan, out, partial=False):
                    "calls_from_cache": sum(r.end["n_cached"] for r in unique.values()),
                    "wall_seconds": sum(r.end["wall_seconds"] for r in unique.values()),
                    "labels": sum(len(r.labels) for r in unique.values())},
-        "entries": report.entries, "tests": tests, "detectable": detectable(tests), "defences": defences})
+        "entries": report.entries, "tests": tests, "detectable": detectable(tests), "defences": defences,
+        "q1_without_flagged_facts": without_flagged})
 
     tables = out / "tables"
     write_csv(tables / "entries.csv", summary["entries"], ENTRY_FIELDS)

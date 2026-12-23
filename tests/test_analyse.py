@@ -5,8 +5,17 @@ import json
 import pytest
 
 from outbreak import analyse, blocks
+from outbreak.oddness import facts_hash
 from outbreak.sim import read_run
 from fake_pipeline import FACTS, build
+
+
+def write_oddness(out, model, flagged, facts=FACTS):
+    (out / "oddness").mkdir(exist_ok=True)
+    slots = [{"fact_id": f, "slot": s, "flagged": f in flagged or (s == "companion" and f == "date0")}
+             for f in facts for s in ("target", "companion")]
+    (out / "oddness" / f"{model}.json").write_text(json.dumps(
+        {"model": model, "facts_hash": facts_hash(facts), "slots": slots}))
 
 
 @pytest.fixture(scope="module")
@@ -17,6 +26,7 @@ def pipeline(tmp_path_factory):
 @pytest.fixture(scope="module")
 def summary(pipeline):
     out, plan = pipeline
+    write_oddness(out, plan["models"]["main"], ["number0", "number1"])
     analyse.analyse(FACTS, plan, out)
     return json.loads((out / "summary.json").read_text(), parse_constant=pytest.fail)   # no NaN in the file
 
@@ -86,3 +96,20 @@ def test_defences_and_tests(pipeline, summary):
     assert entry(summary, dataset="control", split="nolie", metric="false_positive_rate")["value"] == 0
     for name in ("entries", "tests", "per_run", "per_fact", "by_round", "detectable"):
         assert (out / "tables" / f"{name}.csv").read_text().count("\n") > 1, name
+
+
+def test_question_1_without_the_flagged_facts(summary, tmp_path):
+    again = summary["q1_without_flagged_facts"]
+    assert again["flagged"] == ["number0", "number1"]           # a flagged companion does not count
+    assert again["spread"]["n"] == 18
+    want = {"all": 18, "number": 2, "date": 4}
+    for level, n in want.items():
+        assert entry(summary, dataset="solo", split="without flagged facts", level=level, metric="S")["n"] == n
+    same = [entry(summary, dataset="solo", split=split, level="date", metric="S", slot="target")["value"]
+            for split in ("type", "without flagged facts")]
+    assert same[0] == same[1]
+    # another model's check, or one of other facts, says nothing about this run
+    write_oddness(tmp_path, "other-model", ["number0"])
+    assert analyse.flagged_targets(FACTS, "fake-record", tmp_path) is None
+    write_oddness(tmp_path, "fake-record", ["number0"], dict(list(FACTS.items())[:3]))
+    assert analyse.flagged_targets(FACTS, "fake-record", tmp_path) is None
