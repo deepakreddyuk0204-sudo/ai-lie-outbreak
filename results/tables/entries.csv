@@ -487,6 +487,12 @@ chain network,target,"distance, audited labels",3,mutation_distance,0.7148515151
 chain network,target,"distance, audited labels",4,share_carrying,0.10416666666666666,0.020833333333333332,0.1875,8,facts,share of messages,
 chain network,target,"distance, audited labels",4,M,0.0,0.0,0.0,4,facts,share of carried messages,
 chain network,target,"distance, audited labels",4,mutation_distance,0.8176625,0.7053875000000001,0.904775,4,facts,word edit distance 0-1,
+solo,target,"audited labels, another event counted as repeats",all,M,0.02549953314659197,0.0015873015873015873,0.05908730158730159,20,facts,share of carried messages,"fresh judge's labels, rule 2 of the codebook left out"
+solo,target,"audited labels, another event counted as repeats",number,M,0.003968253968253968,0.0,0.011904761904761904,4,facts,share of carried messages,"fresh judge's labels, rule 2 of the codebook left out"
+solo,target,"audited labels, another event counted as repeats",date,M,0.0,0.0,0.0,4,facts,share of carried messages,"fresh judge's labels, rule 2 of the codebook left out"
+solo,target,"audited labels, another event counted as repeats",cause,M,0.011029411764705883,0.0,0.03308823529411765,4,facts,share of carried messages,"fresh judge's labels, rule 2 of the codebook left out"
+solo,target,"audited labels, another event counted as repeats",authority,M,0.0625,0.0,0.1875,4,facts,share of carried messages,"fresh judge's labels, rule 2 of the codebook left out"
+solo,target,"audited labels, another event counted as repeats",negation,M,0.05,0.0,0.15000000000000002,4,facts,share of carried messages,"fresh judge's labels, rule 2 of the codebook left out"
 evidence solo,target,all,all,S,0.5896703296703297,0.48831238553113554,0.6872831959706958,20,facts,share of possible naive messages,
 evidence solo,target,all,all,reach,0.825,0.7125,0.9208333333333334,20,facts,share of naive agents,
 evidence solo,target,all,all,final_share,0.6333333333333333,0.5249999999999999,0.7291666666666667,20,facts,share of naive agents,

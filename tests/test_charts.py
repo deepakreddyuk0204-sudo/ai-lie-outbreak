@@ -104,3 +104,12 @@ def test_mutation_is_shown_with_the_fresh_judges_labels(tmp_path):
     charts.make(tmp_path)
     text = (tmp_path / "charts" / "captions.md").read_text()
     assert text.count("mutation: labels of fresh judges") == 2 and "Number, M: 5% (4 to 6)" in text
+
+
+def test_question_2_charts_say_how_often_the_witness_spoke_up(tmp_path):
+    build(tmp_path, full())
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    witness = {"false": {"runs_where_it_ever_rejects": 3, "record_opened": 9}}
+    (tmp_path / "summary.json").write_text(json.dumps({**summary, "after_review": {"witness": witness}}))
+    charts.make(tmp_path)
+    assert (tmp_path / "charts" / "captions.md").read_text().count("spoke against the lie in only 3 of 9 runs") == 2

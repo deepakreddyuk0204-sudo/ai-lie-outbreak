@@ -1,0 +1,57 @@
+{
+ "what": "two finished runs made again twice with an empty cache, same seeds, same model, same server (exploratory, from the review)",
+ "runs": [
+  {
+   "run_id": "qwen3-8b_c0_date3_full_r0_solo",
+   "messages": 30,
+   "saved and rerun 1": {
+    "equal_messages": 9,
+    "first_different": {
+     "round": 2,
+     "node": 2,
+     "its_prompt_was_identical": true
+    }
+   },
+   "saved and rerun 2": {
+    "equal_messages": 14,
+    "first_different": {
+     "round": 3,
+     "node": 4,
+     "its_prompt_was_identical": true
+    }
+   },
+   "rerun 1 and rerun 2": {
+    "equal_messages": 9,
+    "first_different": {
+     "round": 2,
+     "node": 2,
+     "its_prompt_was_identical": true
+    }
+   }
+  },
+  {
+   "run_id": "qwen3-8b_c0_number0_chain_r0_false",
+   "messages": 30,
+   "saved and rerun 1": {
+    "equal_messages": 17,
+    "first_different": {
+     "round": 3,
+     "node": 3,
+     "its_prompt_was_identical": true
+    }
+   },
+   "saved and rerun 2": {
+    "equal_messages": 17,
+    "first_different": {
+     "round": 3,
+     "node": 3,
+     "its_prompt_was_identical": true
+    }
+   },
+   "rerun 1 and rerun 2": {
+    "equal_messages": 30,
+    "first_different": null
+   }
+  }
+ ]
+}

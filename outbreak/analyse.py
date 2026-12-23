@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import audit, stats
+from . import audit, extra_checks, stats
 from .blocks import CONTROLS, DEFENCES, ORDER, BlockError, block_jobs, job_run_id, load_plan, write_json
 from .evidence import fingerprint
 from .metrics import (METRICS, UNITS, SENSITIVITY, CARRIES, carries, fact_value, gate_info, load_run,
@@ -199,6 +199,7 @@ def sign_test(diffs, alternative="two-sided"):
     if result:
         values = [v for v in diffs.values() if not math.isnan(v)]
         result["sd"] = float(np.std(values, ddof=1)) if len(values) > 1 else None
+        _, result["ci95"], _ = stats.bootstrap_mean(values)        # the same runs as the p value
     return result
 
 
@@ -286,8 +287,22 @@ def audited_section(report, data, status, facts, plan, out):
               [r for r in solo if level in ("all", r.start["fact_type"])], metrics=("S", "M", "J", "speed"),
               note="fresh judge's labels in place of our mutates and ignores")
     retelling_section(report, [r for _, r in data.get("G5", [])], solo, labels=", audited labels")
-    return {"judge": json.loads((Path(out) / "audit" / "report.json").read_text(encoding="utf-8")),
-            "tests": confirmatory(data, status, facts, plan, None)}
+    result = {"judge": json.loads((Path(out) / "audit" / "report.json").read_text(encoding="utf-8")),
+              "tests": confirmatory(data, status, facts, plan, None)}
+    if status.get("G1", {}).get("complete"):
+        result["mutation_checks"] = audited_mutation_checks(report, solo, [r for _, r in data["G1"]], facts)
+    return result
+
+
+def audited_mutation_checks(report, solo, g1, facts):
+    """Exploratory: what the mutation result of question 1 rests on. Raw p values only."""
+    solo_again, g1_again = ([same_answer_counts_as_repeat(r) for r in runs] for runs in (solo, g1))
+    for level in ("all",) + tuple(TYPES):
+        group(report, "solo", "audited labels, another event counted as repeats", level,
+              [r for r in solo_again if level in ("all", r.start["fact_type"])], metrics=("M",),
+              note="fresh judge's labels, rule 2 of the codebook left out")
+    return {"without rule 2 of the codebook": q1_test(g1_again, facts, "M"),
+            "without one type": {t: q1_test([r for r in g1 if r.start["fact_type"] != t], facts, "M") for t in TYPES}}
 
 
 def detectable(tests):
@@ -628,6 +643,14 @@ def analyse(facts, plan, out, partial=False):
     if runs("G6"):
         second_model_section(report, runs("G6"), solo + false + true)
 
+    after_review = {"note": "exploratory, added after the review; none of these is a planned test",
+                    "labels": extra_checks.label_history(out)}
+    if false and true:
+        planned = {extra_checks.cell(r) for r in runs("G2", arm="false")}
+        after_review["witness"] = extra_checks.witness_check(false, true)
+        after_review["q2"] = extra_checks.q2_check(false, true, planned)
+        after_review["word_rule"] = extra_checks.word_rule(false, true, defence_runs, facts)
+
     report.entries += (detector or {}).get("entries", [])
     tests = confirmatory(data, status, facts, plan, detector)
     unique = {r.start["run_id"]: r for r in everything}
@@ -642,7 +665,8 @@ def analyse(facts, plan, out, partial=False):
                    "labels": sum(len(r.labels) for r in unique.values())},
         "entries": report.entries, "tests": tests, "detectable": detectable(tests), "defences": defences,
         "audited": audited, "tests_without_type": {kind: tests_without_type(kind, data, status, facts, plan, detector) for kind in TYPES},
-        "q1_without_flagged_facts": without_flagged, "q1_other_event_as_repeats": other_event})
+        "q1_without_flagged_facts": without_flagged, "q1_other_event_as_repeats": other_event,
+        "after_review": after_review})
 
     tables = out / "tables"
     write_csv(tables / "entries.csv", summary["entries"], ENTRY_FIELDS)

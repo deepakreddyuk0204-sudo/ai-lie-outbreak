@@ -188,7 +188,7 @@ def dots(rows, panels, labels, colour, fmt, width=7.0, heading=None, shared=Fals
         ax.set_xlabel(xlabel, fontsize=8.5, color=MUTED)
         ax.set_xlim(*limits)
         ax.xaxis.set_major_formatter(lambda v, _, f=fmt[series]: f(v))
-        ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5, steps=[1, 2, 2.5, 5, 10]))
+        ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(6, steps=[1, 2, 2.5, 5, 10], min_n_ticks=4))
     ax = axes[0][0]
     ax.set_yticks(list(ticks.values()), [heading[1] if k is None else names[k] for k in ticks])
     for label, k in zip(ax.get_yticklabels(), ticks):
@@ -346,6 +346,17 @@ def footer(rows, missing, source, by_type):
     return text
 
 
+def remark(name, data):
+    """What a reader must know with this chart, from the results file."""
+    if name in ("q1_by_type", "mutation_by_step") and audited(data):
+        return "; mutation: labels of fresh judges"
+    seen = ((data[0].get("after_review") or {}).get("witness") or {}).get("false")
+    if name in ("q2_spread_by_round", "q2_difference") and seen:
+        return (f"; the agent with the record spoke against the lie in only {seen['runs_where_it_ever_rejects']} of "
+                f"{seen['record_opened']} runs")
+    return ""
+
+
 def alt_value(name, r):
     fmt = plain if name == "q1_by_type" and r["series"] == "speed" else None
     unit = " rounds" if fmt else " points" if name in ("q2_difference", "q4_defences") else "%"
@@ -380,7 +391,7 @@ def make(out):
             path.unlink(missing_ok=True)
             print(f"skipped {name}: no values in {source}")
             continue
-        note = "; mutation: labels of fresh judges" if audited(data) and get in (type_rows, mutation_rows) else ""
+        note = remark(name, data)
         fig = draw(rows)
         width = fig.get_size_inches()[0]
         height = fig.get_size_inches()[1]

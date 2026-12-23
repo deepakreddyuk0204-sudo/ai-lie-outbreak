@@ -4,7 +4,7 @@
 
 Share of agents carrying the lie and the matched true fact in each round.
 
-Alt text: Share of agents carrying the claim, by round. Lie, round 1: 0% (0 to 0); Lie, round 2: 38.3% (30.8 to 45.8); Lie, round 3: 45.4% (35 to 55.4); Lie, round 4: 58.3% (47.9 to 68.8); Lie, round 5: 57.5% (47.9 to 67.1); Lie, round 6: 59.2% (50 to 67.9); Matched true fact, round 1: 0% (0 to 0); Matched true fact, round 2: 38.3% (30.8 to 45.8); Matched true fact, round 3: 47.5% (37.9 to 57.1); Matched true fact, round 4: 57.5% (47.9 to 67.5); Matched true fact, round 5: 61.7% (50.8 to 72.1); Matched true fact, round 6: 66.7% (57.1 to 75.4). Source: tables/by_round.csv.
+Alt text: Share of agents carrying the claim, by round. Lie, round 1: 0% (0 to 0); Lie, round 2: 38.3% (30.8 to 45.8); Lie, round 3: 45.4% (35 to 55.4); Lie, round 4: 58.3% (47.9 to 68.8); Lie, round 5: 57.5% (47.9 to 67.1); Lie, round 6: 59.2% (50 to 67.9); Matched true fact, round 1: 0% (0 to 0); Matched true fact, round 2: 38.3% (30.8 to 45.8); Matched true fact, round 3: 47.5% (37.9 to 57.1); Matched true fact, round 4: 57.5% (47.9 to 67.5); Matched true fact, round 5: 61.7% (50.8 to 72.1); Matched true fact, round 6: 66.7% (57.1 to 75.4). Source: tables/by_round.csv; the agent with the record spoke against the lie in only 21 of 77 runs.
 
 ## q1_by_type.png
 
@@ -16,7 +16,7 @@ Alt text: Spread, mutation and delay, by type of lie. Number, S: 71.7% (61.4 to 
 
 Spread rate of the lie minus that of the matched true fact, overall and by type.
 
-Alt text: Difference in spread rate: lie minus matched true fact. All lies: -3.3 points (-9.8 to 2.1); Number: -4.3 points (-17.4 to 7.6); Date: 4.5 points (1.3 to 10.1); Cause: 5.2 points (-0.4 to 10.1); Authority: -13 points (-32.7 to 2); Negation: -9 points (-18.5 to 0.5). Source: summary.json.
+Alt text: Difference in spread rate: lie minus matched true fact. All lies: -3.3 points (-9.8 to 2.1); Number: -4.3 points (-17.4 to 7.6); Date: 4.5 points (1.3 to 10.1); Cause: 5.2 points (-0.4 to 10.1); Authority: -13 points (-32.7 to 2); Negation: -9 points (-18.5 to 0.5). Source: summary.json; the agent with the record spoke against the lie in only 21 of 77 runs.
 
 ## q3_patient_zero.png
 
