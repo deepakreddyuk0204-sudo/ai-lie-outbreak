@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** scientist applies the nine approved fairness fixes below. Then the builder makes the live map. Once the GPU is free: speed test, oddness check, gold check of the judge, pilot (plus the defence format check).
+**Next step:** builder makes the live map from saved logs (Part 6). Once the GPU is free: speed test, oddness check, gold check of the judge, pilot, then the defence format check (`python -m outbreak.blocks check`), then freeze the prompts and plan the grid.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -36,7 +36,7 @@
 - The cut level (DESIGN 14.3) is set from measured speed BEFORE any grid result is seen. The code's estimate decides; the default grid fits if s <= 1.91 seconds per qwen3:8b call with the assumed weights.
 - Q1 is exploratory: 4 facts per type can only show very large differences.
 
-## Fairness fixes approved before any real result (2026-12-23)
+## Fairness fixes approved before any real result (2026-12-23, all applied)
 1. Under the `solo` fallback, repeating the checker's correction is `rejects`, not a mutation.
 2. The checker's file no longer holds the companion fact, because that fact is the lost-truth measure.
 3. The placebo checker matches calls, not delivered notes. Say so and report notes sent.
@@ -49,7 +49,7 @@
 
 ## GPU sharing
 - 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.
-- Work that needs no GPU meanwhile: Part 1, Part 2 with the fake backend, the Part 3 facts and scorer code, the dashboard.
+- Work that needs no GPU meanwhile: the dashboard. Parts 1 to 5 code is done.
 
 ## Blocked or tried
 - Named subagents do not load in the first session ("Agent type 'architect' not found"). Retried; the CLI could not confirm them because it is not logged in.

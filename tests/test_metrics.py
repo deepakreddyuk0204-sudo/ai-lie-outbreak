@@ -222,3 +222,21 @@ def test_early_gate(labels, kind):
         [{"kind": "gate_opened", "round": 2, "node": 2}], {},
         {(1, n, "target"): {"label": x} for n, x in zip((0, 1), labels)})
     assert metrics.gate_info(run, ["gate"]) == {"round": 2, "kind": kind}
+    # a helper's note is not part of it, whatever it says
+    received.append({"from_node": "checker", "round": 1, "text": "gate"})
+    assert metrics.gate_info(run, ["gate"]) == {"round": 2, "kind": kind}
+    del received[:2]
+    with pytest.raises(ValueError, match="without a matching message from an agent"):
+        metrics.gate_info(run, ["gate"])
+
+
+def test_a_witness_that_repeats_the_helper_note_is_no_leak():
+    heard = lambda *names: [{"from_node": n, "round": 1, "text": "x"} for n in names]
+
+    def leak(told_in, says_in):
+        run = metrics.RunData(
+            {"rounds": 4, "witness_node": 2},
+            [{"round": t, "node": 2, "received": heard(0, *(["checker"] if t == told_in else []))} for t in range(1, 5)],
+            [], [], {}, {(t, 2, "target"): {"label": "rejects" if t == says_in else "ignores"} for t in range(1, 5)})
+        return metrics.witness_leak(run, ["gate"])
+    assert leak(None, 3) and leak(4, 3) and not leak(3, 3) and not leak(2, 3) and not leak(None, None)

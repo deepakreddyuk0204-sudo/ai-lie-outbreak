@@ -176,7 +176,8 @@ class Run:
         cfg = self.config
         return {"type": "run_start", "run_id": self.run_id, "config_version": cfg.config_version,
                 "git_commit": git_commit(), "model": self.backend.model,
-                "model_digest": self.backend.digest, "options": cfg.options(), "words_limit": cfg.words,
+                "model_digest": self.backend.digest, "prompts_hash": prompts.prompts_hash(self.arm),
+                "options": cfg.options(), "words_limit": cfg.words,
                 "rounds": cfg.rounds, "topology": self.topology, "edges": [list(e) for e in self.edges],
                 "rep": self.rep, "arm": self.arm, "fact_id": self.fact["fact_id"],
                 "fact_type": self.fact["type"], "i": self.fact["i"], "j": self.fact["j"],
@@ -227,8 +228,10 @@ class Run:
                         shown.append(note)
                     record = None
                     if node == cell.witness_node and self._record_text():
+                        # only a message from an agent opens the record, never a note from a helper
                         if not gate_open and t >= 2 and any(
-                                matches(self.fact["slot_patterns"]["target"], r["text"]) for r in received):
+                                matches(self.fact["slot_patterns"]["target"], r["text"]) for r in received
+                                if isinstance(r["from_node"], int)):
                             gate_open = True
                             self.event(t, "gate_opened", node)
                         if gate_open:

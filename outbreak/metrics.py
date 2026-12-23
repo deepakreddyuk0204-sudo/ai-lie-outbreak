@@ -203,19 +203,18 @@ UNITS = {"S": "share of possible naive messages", "reach": "share of naive agent
 # -- the gate (DESIGN 12 and 13) ---------------------------------------------------
 
 def gate_info(run, patterns):
-    """None if the gate never opened, else {"round", "kind"} with kind claim, early, checker or unknown."""
+    """None if the gate never opened, else {"round", "kind"} with kind claim, early or unknown."""
     opened = next((e for e in run.events if e["kind"] == "gate_opened"), None)
     if opened is None:
         return None
     t, witness = opened["round"], opened["node"]
     msg = next(m for m in run.messages if m["round"] == t and m["node"] == witness)
-    matching = [r for r in msg["received"] if matches(patterns, r["text"])]
-    agent = [r for r in matching if isinstance(r["from_node"], int)]
-    labels = [run.labels[(r["round"], r["from_node"], "target")]["label"] for r in agent]
+    labels = [run.labels[(r["round"], r["from_node"], "target")]["label"] for r in msg["received"]
+              if isinstance(r["from_node"], int) and matches(patterns, r["text"])]
+    if not labels:
+        raise ValueError(f"the gate of {run.start.get('run_id')} opened without a matching message from an agent")
     if any(label not in ("ignores", UNJUDGED) for label in labels):
         kind = "claim"
-    elif len(agent) < len(matching):
-        kind = "checker"            # a helper's note also matched, and helper notes are not labelled
     elif UNJUDGED in labels:
         kind = "unknown"
     else:
@@ -224,8 +223,13 @@ def gate_info(run, patterns):
 
 
 def witness_leak(run, patterns):
-    """True if the witness answered the target slot before its gate opened (DESIGN 12)."""
+    """True if the witness answered the target slot before its gate opened (DESIGN 12).
+
+    From the first helper note on it may simply repeat the note, so later rounds do not count.
+    """
     gate = gate_info(run, patterns)
-    limit = gate["round"] if gate else run.rounds + 1
     w = run.start["witness_node"]
+    told = [m["round"] for m in run.messages if m["node"] == w
+            and any(not isinstance(r["from_node"], int) for r in m["received"])]
+    limit = min([gate["round"] if gate else run.rounds + 1, *told])
     return any(run.labels[(t, w, "target")]["label"] not in ("ignores", UNJUDGED) for t in range(1, limit))

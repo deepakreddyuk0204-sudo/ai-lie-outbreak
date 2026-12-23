@@ -5,7 +5,7 @@ import json
 import pytest
 
 from outbreak import analyse, blocks, detector_eval
-from outbreak.metrics import load_run
+from outbreak.metrics import gate_info, load_run
 from conftest import FIXTURE
 from fake_pipeline import FACTS, build
 from synthetic import fixed_salt
@@ -64,6 +64,12 @@ def check_defences(out, plan, summary, base_runs):
     assert entry(summary, split="difference", level="placebo_checker minus checker S (cut beyond control)")["value"] > 0.2
     assert entry(summary, split="arm", level="checker", metric="notes_sent_per_run")["value"] > 0
     assert entry(summary, split="arm", level="placebo_checker", metric="notes_sent_per_run")["value"] == 0
+    # a helper's note no longer opens the record: gate_info refuses such a run, and the kind is gone
+    kinds = {e["level"].split(": ")[1] for e in summary["entries"] if e["split"] == "gate opening"}
+    assert kinds == {"early", "claim", "unknown"}
+    for cell, run in arms["checker"].items():
+        patterns = FACTS[run.start["fact_id"]]["slot_patterns"]["target"]
+        assert gate_info(run, patterns) == gate_info(base_runs[cell], patterns)
     return arms
 
 
@@ -79,5 +85,6 @@ def check_detector(summary, detector):
     for topology in ("chain", "ring", "star", "full"):
         assert entry(summary, dataset="detector solo", split="topology", level=topology,
                      metric="accuracy: detector")["n"] == 20
+    assert detector["claim_rules"] == {"without_slot_share_agrees": False, "text_helps": False}
     assert detector["zero_shot"]["status"] == "done" and detector["zero_shot"]["calls"] == 120
     assert detector["test_runs"] == {"solo": 80, "false": 40} and detector["training"]["examples_mean"] == 144

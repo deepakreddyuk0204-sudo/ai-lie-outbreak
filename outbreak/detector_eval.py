@@ -106,6 +106,8 @@ def leak_tests(evidence, files, tables, sources, splits, main_ids, crowded, n_sh
         "most_connected": mean(degree, main_ids),
         "position_features": mean(position, main_ids),
         "label_only": mean(label, main_ids),
+        # over 400 renamings of synthetic runs: mean 0.200, sd 0.050
+        "label_only_note": "one random renaming per key: anything from 0.11 to 0.30 is chance",
         "shuffled_truth": spread(both),
         "not_expected_to_be_0.2": {
             "trained_on_shuffled_scored_on_real": spread(train_only),
@@ -170,15 +172,22 @@ def evaluate(facts, runs, out, zero_shot=None, cache=None, n_shuffles=N_SHUFFLES
             for name, (value, ci, n, per) in got.items():
                 report.add(f"detector {arm}", split, level, f"accuracy: {name}", value, ci, n,
                            "share of runs with the seed named, ties split", note=f"{note[name]}; {len(chosen)} runs")
-                if name in d.BASELINES or name in d.EXTRA_RULES:
-                    value, ci, n = stats.bootstrap_mean([got["detector"][3][f] - per[f] for f in per])
-                    report.add(f"detector {arm}", split, level, f"detector minus {name}", value, ci, n,
-                               "difference in accuracy", note=f"{note[name]}; {len(chosen)} runs")
+                for mine in ("detector", "detector_without_slot_share"):
+                    if name in d.BASELINES or (mine == "detector" and name in (*d.EXTRA_RULES, "detector_graph_only")):
+                        value, ci, n = stats.bootstrap_mean([got[mine][3][f] - per[f] for f in per])
+                        report.add(f"detector {arm}", split, level, f"{mine} minus {name}", value, ci, n,
+                                   "difference in accuracy", note=f"{note[name]}; {len(chosen)} runs")
+    gap = {e["metric"]: e for e in report.entries if (e["dataset"], e["split"]) == (f"detector {MAIN}", "all")}
     crowded = [r for r in main_ids if n_carriers[r] >= 2]
     weights = np.array([d.fit([tables[r] for r in train], [sources[r] for r in train])[-1].coef_[0]
                         for train, _ in splits])
     return clean({
         "per_fact": {"detector": per_fact["detector"], "baselines": {b: per_fact[b] for b in d.BASELINES}},
+        # DESIGN 9.2 and 10.3: what must hold beside a significant test Q3 before either claim is made
+        "claim_rules": {
+            "without_slot_share_agrees": all(gap[f"detector_without_slot_share minus {b}"]["value"] > stats.EPS
+                                             for b in d.BASELINES),
+            "text_helps": gap["detector minus detector_graph_only"]["ci_low"] > stats.EPS},
         "made_from": fingerprint(runs), "test_runs": {a: sum(files[r]["arm"] == a for r in tested)
                                                       for a in (MAIN, SECOND)},
         "training": {"models": len(splits), "examples_mean": np.mean([len(t) for t, _ in splits]),

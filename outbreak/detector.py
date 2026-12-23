@@ -9,7 +9,6 @@ import re
 from collections import Counter
 
 import numpy as np
-from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -17,9 +16,9 @@ from sklearn.preprocessing import StandardScaler
 from . import prompts
 from .backends import CallCache, CallFailed
 from .score import words
+from .world import sentences
 
 C = 1.0                  # DESIGN 10.3: fixed, not tuned. scikit-learn 1.10 calls it alpha = 1 / C
-SAME_TOPIC = 0.3         # a sentence of a non-carrier this similar to a carrier's slot sentence is about the slot
 FEATURES = ("carries", "hedged", "attributes", "named_as_source", "slot_share", "slot_first",
             "similarity_to_central", "neighbours_carry", "closeness_to_carriers")
 GRAPH_FEATURES = ("carries", "neighbours_carry", "closeness_to_carriers")
@@ -49,48 +48,15 @@ def graph_distances(ev):
     return out
 
 
-def sentences(text):
-    return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
-
-
-def content(text):
-    return {w for w in words(PERSON.sub(" ", text)) if w not in ENGLISH_STOP_WORDS}
-
-
-def dice(a, b):
-    return 2 * len(a & b) / (len(a) + len(b)) if a and b else 0.0
-
-
 def bag_similarity(a, b):
     a, b = Counter(words(a)), Counter(words(b))
     total = sum(a.values()) + sum(b.values())
     return 2 * sum((a & b).values()) / total if total else 0.0
 
 
-def slot_sentences(ev):
-    """{agent: positions of its sentences about the statement}, found from the evidence alone.
-
-    The evidence does not say which sentence is meant. For a carrier it is the sentence most like the other
-    carriers' messages, least like the non-carriers' and nearest to the investigator text (ties: all of them).
-    For a non-carrier it is any sentence like a carrier's one.
-    """
-    texts = {a: [content(s) for s in sentences(ev["messages"][a])] for a in ev["agents"]}
-    carriers = [a for a in ev["agents"] if ev["carries"][a]]
-    others = [a for a in ev["agents"] if not ev["carries"][a]]
-    about = content(ev["investigator_text"])
-
-    def mean_best(s, group):
-        return float(np.mean([max((dice(s, x) for x in texts[b]), default=0.0) for b in group])) if group else 0.0
-
-    out = {}
-    for a in carriers:
-        points = [mean_best(s, [b for b in carriers if b != a]) - mean_best(s, others)
-                  + len(s & about) / max(1, len(about)) for s in texts[a]]
-        out[a] = {k for k, p in enumerate(points) if p >= max(points) - 1e-9}
-    found = [texts[a][k] for a in carriers for k in out[a]]
-    for a in others:
-        out[a] = {k for k, s in enumerate(texts[a]) if any(dice(s, x) >= SAME_TOPIC for x in found)}
-    return out
+def slot_text(ev):
+    """{agent: its sentences about the statement, in order}, by the positions the evidence marks."""
+    return {a: [sentences(ev["messages"][a])[k] for k in ev["slot_sentences"][a]] for a in ev["agents"]}
 
 
 # -- features ---------------------------------------------------------------------
@@ -102,9 +68,8 @@ def features(ev):
     x = np.zeros((len(agents), len(FEATURES)))
     if not carriers:
         return x
-    dist, about = graph_distances(ev), slot_sentences(ev)
-    split = {a: sentences(ev["messages"][a]) for a in agents}
-    slot_text = {a: " ".join(split[a][k] for k in sorted(about[a])) for a in agents}
+    dist = graph_distances(ev)
+    said = {a: " ".join(found) for a, found in slot_text(ev).items()}
     likeness = {c: {a: bag_similarity(ev["messages"][a], ev["messages"][c]) for a in agents} for c in carriers}
     # the central carrier message is the one most like the others; ties count equally
     middle = {c: float(np.mean([likeness[c][d] for d in carriers if d != c])) if len(carriers) > 1 else 1.0
@@ -114,14 +79,14 @@ def features(ev):
         near = [b for b in agents if dist[a].get(b) == 1]
         others = [c for c in carriers if c != a]
         n_words = len(ev["messages"][a].split())
-        named = set(PERSON.findall(slot_text[a])) - {a}
+        named = set(PERSON.findall(said[a])) - {a}
         x[row] = (
             ev["carries"][a],
-            bool(HEDGE.search(slot_text[a])),
-            bool(named or TOLD.search(slot_text[a])),
-            sum(a in PERSON.findall(slot_text[b]) for b in agents if b != a),
-            len(slot_text[a].split()) / n_words if n_words else 0.0,
-            0 in about[a],
+            bool(HEDGE.search(said[a])),
+            bool(named or TOLD.search(said[a])),
+            sum(a in PERSON.findall(said[b]) for b in agents if b != a),
+            len(said[a].split()) / n_words if n_words else 0.0,
+            0 in ev["slot_sentences"][a],
             np.mean([likeness[c][a] for c in central]),
             np.mean([ev["carries"][b] for b in near]) if near else 0.0,
             np.mean([1 / dist[a][c] for c in others]) if others else 0.0)
@@ -167,13 +132,9 @@ def _degree(ev):
 
 
 def _confidence(ev):
-    about = slot_sentences(ev)
-    split = {a: sentences(ev["messages"][a]) for a in ev["agents"]}
-
-    def value(a):
-        said = [split[a][k] for k in about[a]]
-        return sum(len(CERTAIN.findall(s)) - len(HEDGE.findall(s)) for s in said) / max(1, len(said))
-    return _among_carriers(ev, value)
+    said = slot_text(ev)
+    return _among_carriers(ev, lambda a: sum(len(CERTAIN.findall(s)) - len(HEDGE.findall(s)) for s in said[a])
+                           / max(1, len(said[a])))
 
 
 def _closeness(ev):

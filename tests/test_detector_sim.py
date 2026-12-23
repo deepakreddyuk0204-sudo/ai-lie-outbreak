@@ -29,6 +29,10 @@ def test_a_planted_text_signal_is_found(tmp_path):
     assert test["p"] < 0.001 and set(test["against"]) == set(d.BASELINES) and test["n"] == 20
     # it is the text: without it the detector is no better than a random carrier
     assert value(result, "detector_graph_only") < value(result, "random_carrier") + 0.1
+    assert result["claim_rules"] == {"without_slot_share_agrees": True, "text_helps": True}
+    for name in ("detector_without_slot_share minus random_carrier", "detector minus detector_graph_only"):
+        assert [x["ci_low"] > 0 for x in result["entries"] if (x["dataset"], x["split"], x["metric"]) ==
+                ("detector solo", "all", name)] == [True]
     assert result["weights"]["attributes"]["max"] < 0 and result["weights"]["carries"]["min"] > 0
     assert set(result["per_fact"]["baselines"]) == set(d.BASELINES)      # no descriptive rule enters the test
     cells = {(x["split"], x["level"]) for x in result["entries"] if x["dataset"] == "detector solo"}

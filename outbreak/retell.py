@@ -40,6 +40,7 @@ def run_retell(fact, rep, backend, cache, config, out_dir):
     name, notes = NAMES[0], retell_notes(fact, rep)
     start = {"type": "run_start", "run_id": run_id, "config_version": config.config_version,
              "git_commit": git_commit(), "model": backend.model, "model_digest": backend.digest,
+             "prompts_hash": prompts.prompts_hash(ARM),
              "options": config.options(), "words_limit": config.words, "rounds": STEPS, "topology": TOPOLOGY,
              "edges": [], "rep": rep, "arm": ARM, "fact_id": fact["fact_id"], "fact_type": fact["type"],
              "i": fact["i"], "j": fact["j"], "orientation": version,

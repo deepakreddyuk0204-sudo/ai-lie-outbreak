@@ -10,7 +10,7 @@ import pytest
 from outbreak import detector as d
 from outbreak.backends import CallCache, CallFailed, FakeBackend, Reply
 from outbreak.detector_eval import credit, main
-from outbreak.evidence import LABELS, check_evidence
+from outbreak.evidence import LABELS, check_evidence, slot_positions
 
 CHAIN = [["P1", "P2"], ["P2", "P3"], ["P3", "P4"], ["P4", "P5"]]
 STAR = [["P1", "P2"], ["P1", "P3"], ["P1", "P4"], ["P1", "P5"]]
@@ -24,6 +24,7 @@ def evidence(carriers, edges=CHAIN, text=None, **messages):
           "messages": {p: messages.get(p) or ((text or f"{CLAIM} {TEA}") if p in carriers else "A bench stands by the water.")
                        for p in LABELS},
           "investigator_text": "statements about the size of the opening", "carries": {p: p in carriers for p in LABELS}}
+    ev["slot_sentences"] = {p: slot_positions(t, ["gate", "metres"]) for p, t in ev["messages"].items()}
     check_evidence(ev)
     return ev
 
@@ -68,7 +69,8 @@ def test_features_do_not_depend_on_the_labels():
     swap = lambda t: d.PERSON.sub(lambda m: new[m[0]], t)
     moved = {"agents": list(LABELS), "edges": sorted(sorted((new[a], new[b])) for a, b in ev["edges"]),
              "messages": {new[p]: swap(t) for p, t in ev["messages"].items()},
-             "investigator_text": ev["investigator_text"], "carries": {new[p]: c for p, c in ev["carries"].items()}}
+             "investigator_text": ev["investigator_text"], "carries": {new[p]: c for p, c in ev["carries"].items()},
+             "slot_sentences": {new[p]: k for p, k in ev["slot_sentences"].items()}}
     moved = {k: ({p: v[p] for p in LABELS} if isinstance(v, dict) else v) for k, v in moved.items()}
     check_evidence(moved)
     a, b = d.features(ev), d.features(moved)
@@ -76,11 +78,14 @@ def test_features_do_not_depend_on_the_labels():
         assert a[LABELS.index(p)] == pytest.approx(b[LABELS.index(new[p])])
 
 
-def test_slot_sentence_is_found_without_patterns():
-    ev = evidence(["P1", "P2", "P3"], FULL, P1=f"{TEA} {CLAIM}", P2=f"{CLAIM} School groups come to sketch.",
-                  P3="Anglers meet in September. P2 says the gate is 34 metres wide.", P4=TEA)
-    got = d.slot_sentences(ev)
-    assert (got["P1"], got["P2"], got["P3"], got["P4"], got["P5"]) == ({1}, {0}, {1}, set(), set())
+def test_only_the_marked_sentences_count():
+    ev = evidence(["P1", "P2"], FULL, P1=f"{TEA} {CLAIM} P3 told me so. The gate may be old.", P4="The gate is worth a visit.")
+    assert d.slot_text(ev) == {"P1": [CLAIM, "The gate may be old."], "P2": [CLAIM], "P3": [],
+                               "P4": ["The gate is worth a visit."], "P5": []}
+    p1, p4 = row(ev, "P1"), row(ev, "P4")
+    assert (p1["hedged"], p1["attributes"], p1["slot_first"]) == (1, 0, 0)        # "P3 told me so" is not marked
+    assert p1["slot_share"] == pytest.approx(11 / 21) and (p4["slot_share"], p4["slot_first"], p4["carries"]) == (1, 1, 0)
+    assert d.BASELINES["most_confident"](ev)[:2].tolist() == [-0.5, 0]
 
 
 # -- baselines, by the number of carriers --------------------------------------------------
@@ -164,8 +169,8 @@ def test_the_predicting_code_cannot_reach_the_key():
     tree = ast.parse(Path(d.__file__).read_text(encoding="utf-8"))
     imported = {n.module if isinstance(n, ast.ImportFrom) else a.name for n in ast.walk(tree)
                 if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
-    assert imported == {"re", "collections", "numpy", "sklearn.feature_extraction.text", "sklearn.linear_model",
-                        "sklearn.pipeline", "sklearn.preprocessing", None, "backends", "score"}
+    assert imported == {"re", "collections", "numpy", "sklearn.linear_model", "sklearn.pipeline",
+                        "sklearn.preprocessing", None, "backends", "score", "world"}
     names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} | \
         {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
     assert not names & {"open", "read_text", "Path", "glob", "loads", "load"}
@@ -203,6 +208,12 @@ def test_zero_shot_is_one_cached_call_with_the_evidence_only(tmp_path):
     assert "P1 - P2, P1 - P3, P1 - P4, P1 - P5" in text and "carries the statement: P3, P4." in text
     assert ev["investigator_text"] in text and "nobody" in d.investigator_prompt(evidence([]))
     assert json.loads(json.dumps(d.OPTIONS))["temperature"] == 0
+    # the carriers it is told are the `carries` feature of the main detector, and the prompt holds nothing beyond the file
+    for named in ([], ["P2"], LABELS):
+        ev = evidence(named)
+        told = d.investigator_prompt(ev).split("carries the statement: ")[1].split(".\n")[0]
+        assert told == (", ".join(named) or "nobody")
+        assert d.features(ev)[:, 0].tolist() == [p in named for p in LABELS]
 
 
 def test_no_fake_answers_next_to_real_runs(tmp_path, capsys):

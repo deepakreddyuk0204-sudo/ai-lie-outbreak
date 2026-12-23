@@ -53,6 +53,11 @@ def matches(patterns, text):
     return any(re.search(p, text, re.IGNORECASE) for p in patterns)
 
 
+def sentences(text):
+    """The sentences of a message. The evidence marks them by position, so every user must split the same way."""
+    return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+
+
 class FactsError(ValueError):
     pass
 

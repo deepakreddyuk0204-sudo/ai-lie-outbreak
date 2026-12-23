@@ -424,7 +424,7 @@ def controls_section(report, nolie, evidence_runs, facts, everything):
         value, ci, n = stats.bootstrap_mean(leaks)
         report.add("control", "witness leak", arm, "share_of_runs", value, ci, n, "share of runs")
         gates = [g for r in runs if (g := gate_info(r, facts[r.start["fact_id"]]["slot_patterns"]["target"]))]
-        for kind in ("early", "claim", "checker", "unknown"):
+        for kind in ("early", "claim", "unknown"):
             k = sum(g["kind"] == kind for g in gates)
             report.add("control", "gate opening", f"{arm}: {kind}", "share_of_openings", ratio(k, len(gates)),
                        None, len(gates), "share of gate openings", n_unit="openings")

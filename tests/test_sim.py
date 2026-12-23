@@ -43,7 +43,7 @@ def test_prompts_exact():
 def test_log_fields(sim):
     log = sim(arm="false", topology="full")
     assert [r["type"] for r in (log[0], log[-1])] == ["run_start", "run_end"]
-    assert set("run_id config_version git_commit model model_digest options words_limit rounds topology "
+    assert set("run_id config_version git_commit model model_digest prompts_hash options words_limit rounds topology "
                "edges rep arm fact_id fact_type i j orientation planted_text rival_text companion_text "
                "rival_in_world seed_node witness_node companion_node names notes cell_seed started_at "
                "type".split()) == set(log[0])

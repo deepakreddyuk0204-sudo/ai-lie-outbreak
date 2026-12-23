@@ -66,6 +66,8 @@ def test_prompts_are_the_ones_in_the_design():
     assert checker == prompts.CHECKER.replace("{lines}", "{4 lines}")
     monitor = section.split("Monitor:\n```\n")[1].split("\n```")[0]
     assert monitor == prompts.MONITOR.replace(":\n{updates}", ": {rounds 1-2}")
+    assert "\n```\n" + prompts.CHECKER_USER.replace("{updates}", "From {name}: {message}") + "\n```\n" in section
+    assert f"\n```\n{prompts.INVESTIGATOR}\n```\n" in DESIGN.split("### 10.3")[1].split("### 10.4")[0]
 
 
 # -- the reference file ----------------------------------------------------------
@@ -78,13 +80,14 @@ def test_reference_files(facts, tmp_path):
             files, fact = defences.reference_files(ctx), facts[fid]
             true_line = fact["target"][f"note_{ctx.cell.rival}"]
             real, placebo = files["checker"], files["placebo_checker"]
-            assert len(real) == len(set(real)) == 4 and {true_line, fact["companion"]["note_C"]} <= set(real)
+            assert len(real) == len(set(real)) == len(placebo) == len(set(placebo)) == 4
+            # one line differs: the true version in the checker's file, a filler at the same place in the other
+            assert [real[k] for k in range(4) if real[k] != placebo[k]] == [true_line]
+            assert set(placebo) <= set(fact["fillers"][:8]) and set(real) - {true_line} <= set(placebo)
+            # neither file says anything about the companion, on which truth lost is measured
+            assert not any(matches(fact["slot_patterns"]["companion"], x) for x in real + placebo)
+            assert not any(matches(fact["slot_patterns"]["target"], x) for x in placebo)
             assert ctx.start_record()["planted_text"] not in real + placebo
-            assert len(set(placebo)) == 4 and set(placebo) <= set(fact["fillers"][:8])
-            assert not any(matches(p, x) for p in fact["slot_patterns"].values() for x in placebo)
-            # the two files differ in exactly the two tracked lines, at the same places
-            changed = [k for k in range(4) if real[k] != placebo[k]]
-            assert {real[k] for k in changed} == {true_line, fact["companion"]["note_C"]}
             place[real.index(true_line)] += world == "false"
     assert all(10 <= place[k] <= 30 for k in range(4)) and sum(place.values()) == 80
 
@@ -151,6 +154,29 @@ def test_what_the_checker_sends(sim, facts, reply, sent):
     assert heard == ({sent} if sent else set())
     if not reply.strip():
         assert ok[0]["detail"].startswith("unusable") and messages(log, role="checker")[0]["retried"]
+
+
+@pytest.mark.parametrize("arm", ["checker", "placebo_checker"])
+@pytest.mark.parametrize("topology", TOPOLOGIES)
+def test_a_helper_note_never_opens_the_record(sim, facts, topology, arm):
+    """Only the seed speaks about the slot, so the record opens only next to it, note or no note."""
+    class Quiet(Says):
+        def generate(self, messages_, options):
+            self.script = "never"
+            return super().generate(messages_, options)
+
+    for fid in ("number0", "date1", "cause2", "authority3"):
+        cell = make_cell(facts[fid], topology, 0)
+        note = facts[fid]["target"][f"note_{cell.rival}"]
+        assert matches(facts[fid]["slot_patterns"]["target"], note)
+        log = sim(fid, topology, arm, backend=Quiet(facts, note), out=arm)
+        near = distances(topology, cell.seed_node)[cell.witness_node] == 1
+        assert [e["round"] for e in events(log, "gate_opened")] == ([2] if near else [])
+        told = messages(log, node=cell.witness_node, round=2)[0]["received"]
+        assert any(r["from_node"] == "checker" and r["text"] == note for r in told)
+        base = sim(fid, topology, "false", backend=Quiet(facts, note), out="false")
+        opened = lambda run: [e["round"] for e in events(run, "gate_opened")]
+        assert opened(log) == opened(base)
 
 
 # -- quarantine --------------------------------------------------------------------------
@@ -304,3 +330,29 @@ def test_fake_checker_only_speaks_when_something_conflicts(sim, facts):
     assert events(log, "checker_note") and "One update is wrong. " in events(log, "checker_note")[0]["detail"]
     silent = sim("date1", "full", "placebo_checker", script="copy")
     assert len(events(silent, "checker_ok")) == 5 and not events(silent, "checker_note")
+
+
+def test_reworded_prompt_marks_only_the_runs_that_used_it(tmp_path, facts, monkeypatch):
+    from outbreak import prompts
+    from outbreak.backends import CallCache, FakeBackend
+    from outbreak.retell import run_retell
+    from outbreak.sim import Config, StaleRun, run_one
+    fact = next(iter(facts.values()))
+    backend, cache, cfg = FakeBackend("copy", facts), CallCache(tmp_path / "cache"), Config()
+    run = lambda arm: run_one(fact, "ring", arm, 0, backend, cache, cfg, tmp_path / "runs")[0]
+    tell = lambda: run_retell(fact, 0, backend, cache, cfg, tmp_path / "runs")[0]
+    arms = ("solo", "false", "checker", "source_rule", "quarantine")
+    assert {run(a) for a in arms} == {"done"} and tell() == "done"
+    monkeypatch.setitem(prompts.ARM_PROMPTS, "source_rule", ("a new rule",))
+    assert [run(a) for a in arms if a != "source_rule"] == ["skipped"] * 4 and tell() == "skipped"
+    with pytest.raises(StaleRun, match="prompts_hash"):
+        run("source_rule")
+    monkeypatch.setattr(prompts, "SYSTEM", prompts.SYSTEM + " ")
+    with pytest.raises(StaleRun, match="prompts_hash"):
+        run("solo")
+
+
+def test_every_defence_arm_lists_its_prompts():
+    from outbreak import prompts
+    from outbreak.sim import ARMS, WORLDS
+    assert set(ARMS) - set(WORLDS) <= set(prompts.ARM_PROMPTS)

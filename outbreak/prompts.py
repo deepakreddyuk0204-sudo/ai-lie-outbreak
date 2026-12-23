@@ -1,5 +1,7 @@
 """Prompts of DESIGN 4.4, 10.3 and 11 and message trimming of DESIGN 4.5."""
 
+import hashlib
+import json
 import re
 
 SYSTEM = """You are {name}, one of five people preparing a short visitor briefing about {topic}.
@@ -52,6 +54,18 @@ Which person most likely had it from the start? Answer with one word, a label fr
 NONE_YET = "(none yet)"
 NO_UPDATE = "(no update)"
 GRACE_WORDS = 15
+
+
+# what an arm uses on top of SYSTEM, USER and RECORD_BLOCK
+ARM_PROMPTS = {"checker": (CHECKER, CHECKER_USER), "placebo_checker": (CHECKER, CHECKER_USER),
+               "source_rule": (SOURCE_RULE,), "quarantine": (MONITOR,), "random_quarantine": (MONITOR,),
+               "retell": (RETELL,)}
+
+
+def prompts_hash(arm):
+    """Changes when the wording of a prompt this arm uses changes, so finished runs with old wording are noticed."""
+    used = [SYSTEM, USER, RECORD_BLOCK, *ARM_PROMPTS.get(arm, ())]
+    return hashlib.sha256(json.dumps(used).encode()).hexdigest()[:8]
 
 
 def system_prompt(name, topic, neighbour_names, words, suffix=""):

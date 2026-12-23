@@ -1,6 +1,7 @@
 """What the patient-zero detector may see (DESIGN 10.1, 10.2, 15), and the separate key.
 
-results/evidence/{random_id}.json   agents, edges, messages, investigator_text, carries. Nothing else.
+results/evidence/{random_id}.json   agents, edges, messages, investigator_text, carries,
+                                    slot_sentences. Nothing else.
 results/evidence_key.json           random_id -> run, renaming and source. Only outbreak/detector_eval.py opens it.
 
 Agents become P1 to P5 by a random permutation per file. Everything in a file is sorted by these labels,
@@ -18,15 +19,24 @@ from pathlib import Path
 from .blocks import write_json
 from .metrics import CARRIES
 from .score import UNJUDGED
-from .world import N_AGENTS, NAMES, sha_int
+from .world import N_AGENTS, NAMES, matches, sentences, sha_int
 
-FIELDS = ("agents", "edges", "messages", "investigator_text", "carries")
+FIELDS = ("agents", "edges", "messages", "investigator_text", "carries", "slot_sentences")
 LABELS = tuple(f"P{k}" for k in range(1, N_AGENTS + 1))
 NAME = re.compile(r"(?<![A-Za-z])(" + "|".join(NAMES) + r")(?![A-Za-z])", re.IGNORECASE)
 
 
 class EvidenceError(ValueError):
     pass
+
+
+def slot_positions(text, patterns):
+    """Positions of the sentences of a message that match the slot patterns of Step 0 (DESIGN 7.1).
+
+    It sees the text and the patterns of the fact and nothing else. The patterns hold both versions alike and
+    are the same in every arm, so the positions say what a sentence is about, not what is planted or by whom.
+    """
+    return [k for k, s in enumerate(sentences(text)) if matches(patterns, s)]
 
 
 def make_evidence(run, fact, slot="target", salt=""):
@@ -45,12 +55,14 @@ def make_evidence(run, fact, slot="target", salt=""):
     order = sorted(range(N_AGENTS), key=labels.__getitem__)
     about = fact["investigator_text"] if slot == "target" else \
         f"statements that answer the question: {fact['companion']['slot_question']}"
+    messages = {labels[n]: NAME.sub(lambda m: by_name[m[0].casefold()], final[n]) for n in order}
     evidence = {
         "agents": list(LABELS),
         "edges": sorted(sorted((labels[a], labels[b])) for a, b in start["edges"]),
-        "messages": {labels[n]: NAME.sub(lambda m: by_name[m[0].casefold()], final[n]) for n in order},
+        "messages": messages,
         "investigator_text": about,
-        "carries": {labels[n]: rows[n]["label"] in CARRIES for n in order}}
+        "carries": {labels[n]: rows[n]["label"] in CARRIES for n in order},
+        "slot_sentences": {p: slot_positions(text, fact["slot_patterns"][slot]) for p, text in messages.items()}}
     check_evidence(evidence)
     key = {"run_id": start["run_id"], "slot": slot, "arm": start["arm"], "fact_id": start["fact_id"],
            "topology": start["topology"], "source": labels[run.source(slot)],
@@ -68,10 +80,13 @@ def check_evidence(ev):
     need(ev["agents"] == list(LABELS), "agents")
     need(all(type(e) is list and len(e) == 2 and set(e) <= set(LABELS) and e == sorted(e) for e in ev["edges"])
          and ev["edges"] == sorted(ev["edges"]), "edges must be sorted pairs of labels")
-    for field, kind in (("messages", str), ("carries", bool)):
+    for field, kind in (("messages", str), ("carries", bool), ("slot_sentences", list)):
         need(isinstance(ev[field], dict) and list(ev[field]) == list(LABELS)
              and all(type(v) is kind for v in ev[field].values()), field)
     need(isinstance(ev["investigator_text"], str), "investigator_text")
+    need(all(all(type(k) is int for k in found) and found == sorted(set(found))
+             and set(found) <= set(range(len(sentences(ev["messages"][p])))) for p, found in ev["slot_sentences"].items()),
+         "slot_sentences must be sorted positions of sentences")
     need(not any(NAME.search(t) for t in (*ev["messages"].values(), ev["investigator_text"])),
          "an agent name is left in the text")
 

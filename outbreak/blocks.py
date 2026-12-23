@@ -1,6 +1,7 @@
 """The run lists of DESIGN 6, the cut order of 14.3 and a resumable block runner.
 
     python -m outbreak.blocks run --backend ollama --block G0              # pilot, before any plan
+    python -m outbreak.blocks check --backend ollama                       # reply formats of the defence helpers
     python -m outbreak.blocks plan --speed results/bench.json             # fix the cut level from speed
     python -m outbreak.blocks run --backend ollama --upto G6 --time-limit 25000
     python -m outbreak.blocks score --backend ollama                       # labels, with the right slots
@@ -367,7 +368,7 @@ def parser():
     plan.add_argument("--g3-base", default="false", choices=("false", "solo"))
     plan.add_argument("--force", action="store_true", help="replace an existing plan")
 
-    for name in ("run", "score"):
+    for name in ("run", "score", "check"):
         c = sub.add_parser(name, parents=[common])
         c.add_argument("--backend", required=True, choices=("fake", "ollama"))
         c.add_argument("--ollama-url", help=f"default ${URL_ENV} or {DEFAULT_URL}")
@@ -450,7 +451,7 @@ def main(argv=None):
             return made[role]
 
         cache = CallCache(out / "cache")
-        if args.command == "run":
+        if args.command in ("run", "check"):
             check_settings(out / "runs", settings["config_version"], settings["words"], settings["num_predict"])
         if args.command == "score":
             from .score import FakeJudge
@@ -459,6 +460,10 @@ def main(argv=None):
             return 0
 
         load_defences()
+        if args.command == "check":
+            from .defence_check import run_check
+            run_check(facts, settings, backend_for, cache, out)
+            return 0
         blocks = args.block or ORDER[:ORDER.index(args.upto) + 1]
         blocks = [b for b in ORDER if b in blocks and b not in args.skip]
         if args.upto and plan and plan["rounds"] != 6 and "G0" in blocks:

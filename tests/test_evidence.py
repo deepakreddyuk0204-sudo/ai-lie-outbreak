@@ -1,22 +1,24 @@
 """The evidence shows the detector only what DESIGN 10.1 allows (10.2 and 15)."""
 
+import inspect
 import json
 import re
 from collections import Counter
+from pathlib import Path
 
 import pytest
 
 from outbreak.backends import CallCache, FakeBackend, Reply
 from outbreak.evidence import (FIELDS, LABELS, EvidenceError, build, check_evidence, fingerprint, make_evidence,
-                               read_evidence, restore)
+                               read_evidence, restore, slot_positions)
 from outbreak.metrics import load_run
-from outbreak.score import FakeJudge, score_run
+from outbreak.score import FakeJudge, score_run, versions
 from outbreak.sim import Config, run_one
 from synthetic import FACTS, make_runs
 
 FORBIDDEN = ("round", "rounds", "arm", "seed", "source", "planted", "orientation", "note", "notes", "record", "witness",
              "companion", "cell", "node", "nodes", "raw_text", "trimmed", "duration_ms", "started_at", "run_id", "names",
-             "label", "labels", "claim_text", "call_seed", "cached", "slot", "topology", "fact_id", "type")
+             "patterns", "label", "labels", "claim_text", "call_seed", "cached", "slot", "topology", "fact_id", "type")
 
 
 def walk(x, path=()):
@@ -57,15 +59,15 @@ def made(simulated):
 
 
 def test_only_the_allowed_fields(made):
-    assert FIELDS == ("agents", "edges", "messages", "investigator_text", "carries")
+    assert FIELDS == ("agents", "edges", "messages", "investigator_text", "carries", "slot_sentences")
     for _, _, ev, _ in made:
         check_evidence(json.loads(json.dumps(ev)))
         assert tuple(ev) == FIELDS
         keys = {k for path, _ in walk(ev) for k in path if isinstance(k, str)}
         assert keys == set(FIELDS) | set(LABELS)
-        for path, leaf in walk(ev):              # beside the text there are only labels and yes/no, no numbers at all
-            assert type(leaf) is bool if path[0] == "carries" else type(leaf) is str
-            assert path[0] in ("messages", "investigator_text", "carries") or leaf in LABELS
+        for path, leaf in walk(ev):              # beside the text: labels, yes/no and sentence positions, nothing else
+            assert type(leaf) is {"carries": bool, "slot_sentences": int}.get(path[0], str)
+            assert path[0] in ("messages", "investigator_text", "carries", "slot_sentences") or leaf in LABELS
 
 
 def test_a_forbidden_field_is_refused(made):
@@ -79,6 +81,7 @@ def test_a_forbidden_field_is_refused(made):
                 {**good, "edges": good["edges"][::-1]}, {**good, "edges": [[b, a], *good["edges"][1:]]},
                 {**good, "messages": dict(reversed(good["messages"].items()))},
                 {**good, "agents": ["P2", "P1", "P3", "P4", "P5"]},
+                *({**good, "slot_sentences": {**good["slot_sentences"], "P1": x}} for x in ([99], [-1], [0, 0], [True], "0")),
                 {k: good[k] for k in FIELDS[:-1]}):
         with pytest.raises(EvidenceError):
             check_evidence(bad)
@@ -117,6 +120,54 @@ def test_repeats_and_mutates_look_the_same(simulated):
     unjudged = {k: {**v, "label": "unjudged"} for k, v in run.labels.items()}
     _, ev, key = make_evidence(type(run)(run.start, run.messages, [], [], {}, unjudged), fact)
     assert not any(ev["carries"].values()) and key["unjudged"] == 5
+
+
+# -- the sentence positions -------------------------------------------------------------
+
+def test_positions_come_from_the_text_and_the_patterns_alone(simulated):
+    """Another arm, seed, planted version or set of labels leaves them exactly as they are."""
+    assert list(inspect.signature(slot_positions).parameters) == ["text", "patterns"]
+    for run in simulated + make_runs(7):
+        fact = FACTS[run.start["fact_id"]]
+        for slot in ("target", "companion"):
+            first = make_evidence(run, fact, slot, "s")[1]
+            start = {**run.start, "arm": "true", "seed_node": (run.start["seed_node"] + 1) % 5, "orientation": "?",
+                     "witness_node": 0, "companion_node": 1, "planted_text": "?", "rival_text": "?", "rival_in_world": None}
+            labels = {k: {**v, "label": "ignores" if v["label"] in ("repeats", "mutates") else "repeats"}
+                      for k, v in run.labels.items()}
+            other = make_evidence(type(run)(start, run.messages, [], [], {}, labels), fact, slot, "s")[1]
+            assert other["slot_sentences"] == first["slot_sentences"]
+            assert other["carries"] == {p: not c for p, c in first["carries"].items()}       # the same rule for both
+
+
+def test_positions_do_not_show_which_version_is_planted():
+    for fact in FACTS.values():
+        target, companion = fact["target"], fact["companion"]
+        for slot, texts in (("target", [target[k] for k in ("note_A", "note_B", "record_A", "record_B")]),
+                            ("companion", [companion["note_C"], versions(fact, "companion")["D"]])):
+            for text in texts:
+                message = f"{fact['fillers'][0]} {text} {fact['fillers'][1]}"
+                assert slot_positions(message, fact["slot_patterns"][slot]) == [1], (fact["fact_id"], text)
+    # swap the two versions in whole messages, as if the other one had been planted
+    for run in make_runs(8):
+        fact = FACTS[run.start["fact_id"]]
+        a, b = fact["target"]["note_A"], fact["target"]["note_B"]
+        for m in run.messages:
+            swapped = m["text"].replace(a[1:], "#").replace(b[1:], a[1:]).replace("#", b[1:])
+            if a[0] == b[0]:
+                assert slot_positions(swapped, fact["slot_patterns"]["target"]) == \
+                    slot_positions(m["text"], fact["slot_patterns"]["target"])
+
+
+def test_every_message_that_says_something_has_a_marked_sentence():
+    """On the hand-written messages: what the judge may label is marked, and so is a mere mention."""
+    gold = json.loads((Path(__file__).parent / "fixtures" / "gold_messages.json").read_text(encoding="utf-8"))
+    mentioned = 0
+    for g in gold:
+        found = slot_positions(g["message"], FACTS[g["fact_id"]]["slot_patterns"][g["slot"]])
+        assert found or g["label"] == "ignores", g
+        mentioned += bool(found) and g["label"] == "ignores"
+    assert mentioned >= 5
 
 
 def test_renaming_is_complete_and_only_the_key_undoes_it(made):

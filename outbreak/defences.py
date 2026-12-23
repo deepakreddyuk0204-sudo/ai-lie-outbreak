@@ -30,15 +30,15 @@ def _rng(use, ctx):
 def reference_files(ctx):
     """{"checker": 4 lines, "placebo_checker": 4 lines}, in one random order that is the same for both.
 
-    The target line is the version that is not planted: what the record says in the `false` world.
-    The two files share two fillers and differ only in the two lines about the tracked slots.
+    The target line is the version that is not planted: what the record says in the `false` world. It takes
+    the place of one filler of the placebo file, and the other three lines are the same. The companion is in
+    neither file, because it is what truth lost is measured on.
     """
     rng, fact = _rng("reference file", ctx), ctx.fact
     a, b, c, d = rng.sample(fact["fillers"][:8], 4)
     order = rng.sample(range(4), 4)
     true_version = ctx.cell.version if ctx.world == "true" else ctx.cell.rival
-    files = {"checker": [fact["target"][f"note_{true_version}"], fact["companion"]["note_C"], a, b],
-             "placebo_checker": [c, d, a, b]}
+    files = {"checker": [fact["target"][f"note_{true_version}"], b, c, d], "placebo_checker": [a, b, c, d]}
     return {arm: [lines[k] for k in order] for arm, lines in files.items()}
 
 

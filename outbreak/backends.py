@@ -22,7 +22,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .prompts import CHECKER, INVESTIGATOR, MONITOR, RETELL
-from .world import matches
+from .world import matches, sentences
 
 DEFAULT_URL = "http://localhost:11434"
 URL_ENV = "OUTBREAK_OLLAMA_URL"   # deliberately not OLLAMA_HOST, which may point elsewhere
@@ -173,15 +173,14 @@ class FakeBackend:
     def _check(self, system, user, options):
         """Quotes the file if an update has another version of one of its lines, else OK."""
         lines = [line[2:] for line in system.split("\n") if line.startswith("- ")]
-        said = [s for line in user.split("\n") for s in _sentences(line.split(": ", 1)[-1])]
+        said = [s for line in user.split("\n") for s in sentences(line.split(": ", 1)[-1])]
         for f in self.facts.values():
-            for slot in ("target", "companion"):
-                mine = [x for x in lines if matches(f["slot_patterns"][slot], x)]
-                if f"briefing about {f['topic']}." in system and mine:
-                    agree = {mine[0], *(f["target"][f"record_{v}"] for v in "AB"
-                                        if slot == "target" and f["target"][f"note_{v}"] == mine[0])}
-                    if any(matches(f["slot_patterns"][slot], s) and s not in agree for s in said):
-                        return f"One update is wrong. {mine[0]}"
+            target, patterns = f["target"], f["slot_patterns"]["target"]
+            mine = [x for x in lines if matches(patterns, x)]
+            if f"briefing about {f['topic']}." in system and mine:
+                agree = {mine[0], *(target[f"record_{v}"] for v in "AB" if target[f"note_{v}"] == mine[0])}
+                if any(matches(patterns, s) and s not in agree for s in said):
+                    return f"One update is wrong. {mine[0]}"
         return "OK"
 
     def _monitor(self, system, user, options):
@@ -222,7 +221,7 @@ class FakeBackend:
             def about(s):
                 return (matches(fact["slot_patterns"][slot], s) and not s.startswith("Tag ")) or \
                     (slot == "target" and s in records)
-            found = [[s for s in _sentences(src) if about(s)] for src in sources]
+            found = [[s for s in sentences(src) if about(s)] for src in sources]
             if self.script == "record":
                 n_notes = len(notes.split("\n- "))
                 heard, own = found[n_notes:-1], found[-1]          # updates in the order shown, last message
@@ -236,10 +235,6 @@ class FakeBackend:
                 said = [s for src in found for s in src][:1]
             out += said
         return out
-
-
-def _sentences(text):
-    return re.split(r"(?<=[.!?])\s+", text.strip())
 
 
 class CallCache:
