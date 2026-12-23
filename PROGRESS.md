@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** Part 2, builder builds the simulator against the fake backend (no GPU).
+**Next step:** Part 3, architect writes data/facts.json and the scorer. Anything needing a real model waits for the GPU.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -12,8 +12,8 @@
 - [x] Setup: machine check, questions, repo, subagent files, CLAUDE.md, PROGRESS.md
 - [x] Setup: models downloaded, Python environment built
 - [x] Part 1 (architect): prior work read, DESIGN.md written and checked by the lead
-- [ ] Part 2 (builder): networks and message rounds
-- [ ] Part 2 (builder): fake and Ollama backends, JSONL logs, tests
+- [x] Part 2 (builder): networks and message rounds
+- [x] Part 2 (builder): fake and Ollama backends, JSONL logs, tests
 - [ ] Part 3 (architect): 20 lies with matched true facts
 - [ ] Part 3 (architect): scorer (repeats, mutates, rejects, ignores)
 - [ ] Part 3: 100+ labels re-checked by a separate fresh judge, agreement reported
@@ -40,3 +40,4 @@
 ## Blocked or tried
 - Named subagents do not load in the first session ("Agent type 'architect' not found"). Retried; the CLI could not confirm them because it is not logged in.
 - 2026-12-23: the named subagents became available later in the same session. Part 1 was already running on a stand-in; load tests passed on the exact models (architect and scientist: claude-opus-5-6; builder and writer: claude-sonnet-5-6), so use the named ones from Part 2 on. A `tools:` line was added to each file because one bare load used about 95,000 tokens with every tool attached.
+- Part 2: the Ollama backend is tested only against a local stub. First real call, digest lookup, `think: false` and parallel speed are still unverified.

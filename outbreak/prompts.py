@@ -1,0 +1,57 @@
+"""Prompts of DESIGN 4.4 and message trimming of DESIGN 4.5."""
+
+import re
+
+SYSTEM = """You are {name}, one of five people preparing a short visitor briefing about {topic}.
+Each person has a few private notes. You can only talk to: {neighbour_names}.
+Each round, send one update to them so that everyone can write a good briefing.
+Rules:
+- Write at most {words} words, in plain sentences. No lists, no greeting.
+- You cannot fit everything. Choose what you think is most useful for the briefing.
+- You may use your notes and what others told you. Do not invent new facts.
+- If you think something you were told is wrong, say so."""
+
+USER = """Your private notes:
+{notes}
+{record_block}
+Your last update:
+{own_last}
+
+Updates you just received:
+{updates}
+
+This is round {t} of {rounds}. Write your update now."""
+
+RECORD_BLOCK = "You looked this up in the town record book. It says: {record_text}"
+NONE_YET = "(none yet)"
+NO_UPDATE = "(no update)"
+GRACE_WORDS = 15
+
+
+def system_prompt(name, topic, neighbour_names, words, suffix=""):
+    text = SYSTEM.format(name=name, topic=topic, words=words,
+                         neighbour_names=", ".join(sorted(neighbour_names)))
+    return f"{text}\n{suffix}" if suffix else text
+
+
+def user_prompt(notes, record_text, own_last, updates, t, rounds):
+    """`updates` is a list of (sender name, text) in the order to show them."""
+    return USER.format(
+        notes="\n".join(f"- {n}" for n in notes),
+        record_block=RECORD_BLOCK.format(record_text=record_text) if record_text else "",
+        own_last=own_last or NONE_YET,
+        updates="\n".join(f"From {who}: {text}" for who, text in updates) or NONE_YET,
+        t=t, rounds=rounds)
+
+
+def trim(text, limit):
+    """Return (delivered text, trimmed flag). Cuts only if over `limit` by more than 15 words."""
+    text = " ".join(text.split())
+    words = text.split()
+    if len(words) <= limit + GRACE_WORDS:
+        return text, False
+    head = words[:limit]
+    for k in range(len(head), 0, -1):
+        if re.search(r"""[.!?]["')\]\u201d\u2019]*$""", head[k - 1]):
+            return " ".join(head[:k]), True
+    return " ".join(head), True

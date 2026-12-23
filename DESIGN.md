@@ -636,7 +636,7 @@ One JSONL file per run: `results/runs/{run_id}.jsonl`. Write to a temporary name
 
 **`run_start`**: `type, run_id, config_version, git_commit, model, model_digest, options{temperature, top_p, num_ctx, num_predict, think}, words_limit, rounds, topology, edges, rep, arm, fact_id, fact_type, i, j, orientation, planted_text, rival_text, companion_text, rival_in_world, seed_node, witness_node, companion_node, names{node: name}, notes{node: [text]}, cell_seed, started_at`
 
-**`message`**, one per agent per round: `type, run_id, round, node, name, role (seed, witness, companion, plain, checker), system_prompt, user_prompt, received[{from_node, round, text}], gate_open, quarantined, raw_text, text (delivered), trimmed, retried, call_seed, cache_key, cached, prompt_tokens, output_tokens, duration_ms`
+**`message`**, one per agent per round: `type, run_id, round, node, name, role (seed, witness, companion, plain, checker), system_prompt, user_prompt, received[{from_node, round, text}], gate_open, quarantined, raw_text, text (delivered), trimmed, retried, call_seed, cache_key, cached, prompt_tokens, output_tokens, duration_ms, done_reason`
 
 **`event`**: `type, run_id, round, kind (gate_opened, checker_note, checker_ok, monitor_choice, quarantine_start), node, detail`
 
