@@ -183,6 +183,20 @@ def test_report_with_known_disagreements(drawn, tmp_path):
     assert got["user"]["our_accuracy"] == 0.9 and got["user"]["our_accuracy_ci95"][0] == pytest.approx(0.699, abs=0.001)
 
 
+def test_carried_or_not_and_trust_by_hand():
+    pairs = [("repeats", "repeats"), ("mutates", "repeats"), ("mutates", "ignores"), ("ignores", "mutates"),
+             ("rejects", "rejects"), ("ignores", "rejects"), ("ignores", "ignores"), ("repeats", "repeats")]
+    rows = [{"item": i, "label": a} for i, (a, _) in enumerate(pairs)]
+    fresh = {i: b for i, (_, b) in enumerate(pairs)}
+    c = lc.carried_or_not(rows, fresh)
+    # ours carries 4 of 8, theirs 4 of 8, 6 agree: chance 0.5, kappa (0.75 - 0.5) / 0.5
+    assert (c["n"], c["agree"], c["kappa"]) == (8, 6, 0.5)
+    assert (c["ours_carried_fresh_not"], c["ours_not_fresh_carried"]) == (1, 1)
+    t = lc.label_trust(rows, fresh)
+    assert {k: (v["same"], v["n"]) for k, v in t.items()} == {
+        "repeats": (2, 2), "mutates": (0, 2), "rejects": (1, 1), "ignores": (1, 3)}
+
+
 def test_bad_sheets_are_named(drawn):
     ours = {i: r["label"] for i, r in key(drawn).items()}
     with pytest.raises(ValueError, match="not a label: m0.*empty"):

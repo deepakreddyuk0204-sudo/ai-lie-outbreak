@@ -20,7 +20,7 @@ from .backends import (DEFAULT_URL, URL_ENV, BackendError, CallCache, CallFailed
 from .sim import read_run
 from .world import FactsError, load_facts, matches, sha_int
 
-SCORER_VERSION = "s3"      # raise this when step0 or derive changes
+SCORER_VERSION = "s4"      # raise this when step0 or derive changes
 LABELS = ("repeats", "mutates", "rejects", "ignores")
 UNJUDGED = "unjudged"
 SLOTS = ("target", "companion")
@@ -137,6 +137,22 @@ def step0(fact, slot, text):
     return matches(fact["slot_patterns"][slot], text)
 
 
+_DENIAL = re.compile(r"\b(wrong|mistak\w*|incorrect|not (so|true|right|correct)|doubt\w*|untrue|however|disagree\w*|"
+                     r"no longer)\b", re.IGNORECASE)
+
+
+def relevant_text(fact, slot, text):
+    """What the judge reads: the sentences a slot pattern matches, and the next one if it takes something back.
+
+    The agents write notes on many things, and with all of them in view the judge misread the one that counts. Shorter
+    texts also repeat, so far fewer model calls are needed. If the match runs over two sentences, the whole message stays.
+    """
+    parts = [s for s in re.split(r"(?<=[.!?;])\s+", " ".join(text.split())) if s]
+    keep = {i for i, s in enumerate(parts) if step0(fact, slot, s)}
+    keep |= {i + 1 for i in keep if i + 1 < len(parts) and _DENIAL.search(parts[i + 1])}
+    return " ".join(parts[i] for i in sorted(keep)) or text
+
+
 # -- step 1, the judge ------------------------------------------------------------
 
 def judge_prompt(question, first, second, text, fact_type):
@@ -250,6 +266,7 @@ def authority_status(name, claim_text, text):
 
 def ask_judge(fact, slot, text, backend, cache=None):
     """One judge question with one retry. `answers` is None if both replies were unusable."""
+    text = relevant_text(fact, slot, text)
     texts = versions(fact, slot)
     order = version_order(fact["fact_id"], slot, text, texts)
     messages = [{"role": "user", "content": judge_prompt(
@@ -401,12 +418,13 @@ def score_run(path, facts, backend, cache, out_dir, parallel=1, slots="auto", re
     if _reusable(out, [(m["round"], m["node"], s) for m, s in pairs], meta, redo, redo_unjudged):
         return "skipped", out, read_run(out)
 
-    todo = list(dict.fromkeys((s, m["text"]) for m, s in pairs if step0(fact, s, m["text"])))
+    seen = {(m["text"], s): (s, relevant_text(fact, s, m["text"])) for m, s in pairs if step0(fact, s, m["text"])}
+    todo = list(dict.fromkeys(seen.values()))
     with ThreadPoolExecutor(max_workers=max(1, parallel)) as pool:
         asked = dict(zip(todo, pool.map(lambda j: ask_judge(fact, j[0], j[1], backend, cache), todo)))
     if len(todo) >= MIN_CALLS_TO_STOP and all(a["call_failed"] for a in asked.values()):
         raise BackendError(f"every judge call failed for {path}: {asked[todo[0]]['errors'][-1]}")
-    rows = [_row(start, fact, m, s, (s, m["text"]) in asked, asked.get((s, m["text"])), meta) for m, s in pairs]
+    rows = [_row(start, fact, m, s, (m["text"], s) in seen, asked.get(seen.get((m["text"], s))), meta) for m, s in pairs]
     out_dir.mkdir(parents=True, exist_ok=True)
     part = out.with_name(out.name + ".part")
     part.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")

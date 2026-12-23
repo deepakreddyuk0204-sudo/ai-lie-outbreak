@@ -17,14 +17,15 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .score import LABELS, UNJUDGED, planted_letters, versions
+from .metrics import CARRIES
+from .score import LABELS, SLOTS, UNJUDGED, planted_letters, relevant_text, versions, words
 from .sim import is_complete, read_run
 from .world import FactsError, load_facts
 
 N_JUDGED, N_IGNORED, N_USER = 100, 20, 20
 PASS_AGREEMENT, PASS_KAPPA = 0.85, 0.60
 COLUMNS = ("item", "question", "tracked_claim", "other_version", "other_version_in_this_run", "message", "your_label", "note")
-CARRIES = ("repeats", "mutates", "rejects")    # labels that mean the message is about the slot
+ANSWERS = ("repeats", "mutates", "rejects")    # labels that mean the message is about the slot
 
 CODEBOOK = """# How to label the messages
 
@@ -122,7 +123,8 @@ def load_pool(runs_dir, labels_dir, facts):
                 continue
             planted, rival, in_world = planted_letters(start, row["slot"])
             message = text[(row["round"], row["node"])]
-            case = (start["fact_id"], row["slot"], planted, in_world, message)
+            said = " ".join(words(relevant_text(fact, row["slot"], message)))
+            case = (start["fact_id"], row["slot"], planted, in_world, said)
             if case in seen or message == "(no update)":
                 continue
             seen.add(case)
@@ -131,20 +133,22 @@ def load_pool(runs_dir, labels_dir, facts):
                          "method": row["method"], "label": row["label"],
                          "question": fact[row["slot"]]["slot_question"], "tracked_claim": versions(fact, row["slot"])[planted],
                          "other_version": versions(fact, row["slot"])[rival],
-                         "other_version_in_this_run": "yes" if in_world else "no", "message": message})
+                         "other_version_in_this_run": "yes" if in_world else "no", "message": message, "said": said})
     if len(judges) > 1:
         raise ValueError(f"{labels_dir} mixes labels of different judges ({', '.join(sorted(judges))}); score all runs again first")
     return pool, unjudged
 
 
-def used_before(folders):
-    """What earlier rounds showed: the runs, and the (question, message) pairs."""
+def used_before(folders, facts):
+    """What earlier rounds showed: the runs, and the (question, relevant sentences) pairs."""
     runs, shown = set(), set()
+    slots = {f[s]["slot_question"]: (f, s) for f in facts.values() for s in SLOTS}
     for folder in folders:
         key = json.loads((Path(folder) / "answer_key.json").read_text(encoding="utf-8"))
         runs |= {r["run_id"] for r in key["items"]}
         with open(Path(folder) / "fresh_sheet.csv", newline="", encoding="utf-8-sig") as fh:
-            shown |= {(r["question"], r["message"]) for r in csv.DictReader(fh)}
+            shown |= {(r["question"], " ".join(words(relevant_text(*slots[r["question"]], r["message"]))))
+                      for r in csv.DictReader(fh)}
     return runs, shown
 
 
@@ -204,9 +208,9 @@ def draw(runs_dir, labels_dir, facts, out_dir, seed=1, n_judged=N_JUDGED, n_igno
     """`exclude` holds the folders of earlier rounds. Their runs are left out whole, because an agent often sends nearly the
     same message again in the next round, and so is any equal message from another run."""
     pool, unjudged = load_pool(runs_dir, labels_dir, facts)
-    old_runs, shown = used_before(exclude)
+    old_runs, shown = used_before(exclude, facts)
     everything = len(pool)
-    pool = [r for r in pool if r["run_id"] not in old_runs and (r["question"], r["message"]) not in shown]
+    pool = [r for r in pool if r["run_id"] not in old_runs and (r["question"], r["said"]) not in shown]
     rng = random.Random(seed)
     judged = even_over_facts([r for r in pool if r["method"] == "judge"], n_judged, rng)
     ignored = even_over_facts([r for r in pool if r["method"] == "pattern"], n_ignored, rng)
@@ -267,6 +271,29 @@ def read_sheet(path, expected):
     return got
 
 
+def carried_or_not(rows, fresh):
+    """Agreement on the one question that spread, delay and the detector use: does the message carry the claim?"""
+    ours, theirs = [r["label"] in CARRIES for r in rows], [fresh[r["item"]] in CARRIES for r in rows]
+    k = sum(a == b for a, b in zip(ours, theirs))
+    p, q = sum(ours) / len(rows), sum(theirs) / len(rows)
+    chance = p * q + (1 - p) * (1 - q)
+    return {"n": len(rows), "agree": k, "agreement": k / len(rows), "agreement_ci95": wilson(k, len(rows)),
+            "kappa": (k / len(rows) - chance) / (1 - chance) if chance < 1 else None,
+            "ours_carried_fresh_not": sum(a and not b for a, b in zip(ours, theirs)),
+            "ours_not_fresh_carried": sum(b and not a for a, b in zip(ours, theirs))}
+
+
+def label_trust(rows, fresh):
+    """For each of our labels: how often the fresh judge gave the same one."""
+    out = {}
+    for label in LABELS:
+        mine = [r for r in rows if r["label"] == label]
+        k = sum(fresh[r["item"]] == label for r in mine)
+        out[label] = {"n": len(mine), "same": k, "share": k / len(mine) if mine else None,
+                      "ci95": wilson(k, len(mine)) if mine else None}
+    return out
+
+
 def report(folder, fresh_sheet=None, user_sheet=None):
     """Agreement of our labels with the fresh judge and, if the user's sheet is filled, with the user."""
     folder = Path(folder)
@@ -282,8 +309,8 @@ def report(folder, fresh_sheet=None, user_sheet=None):
         k = sum(r["label"] == fresh[r["item"]] for r in rows)
         by_type[t] = {"n": len(rows), "agreement": k / len(rows)}
     total = sum(r["weight"] for r in judged)
-    missed = [r for r in ignored if fresh[r["item"]] in CARRIES]
-    caught_w = sum(r["weight"] for r in judged if fresh[r["item"]] in CARRIES)
+    missed = [r for r in ignored if fresh[r["item"]] in ANSWERS]
+    caught_w = sum(r["weight"] for r in judged if fresh[r["item"]] in ANSWERS)
     missed_w = sum(r["weight"] for r in missed)
     out = {
         "seed": key["seed"], "unjudged_left_out": key["unjudged_left_out"],
@@ -292,6 +319,10 @@ def report(folder, fresh_sheet=None, user_sheet=None):
         "agreement_weighted_to_all_messages": sum(r["weight"] for r in judged if r["label"] == fresh[r["item"]]) / total,
         "pass": main["agreement"] >= PASS_AGREEMENT and main["kappa"] is not None and main["kappa"] >= PASS_KAPPA,
         "pass_rule": {"agreement": PASS_AGREEMENT, "kappa": PASS_KAPPA},
+        # looked at after round 3 had failed on the four labels (DESIGN 7.3); it does not turn a fail into a pass
+        "carried_or_not": carried_or_not(judged, fresh),
+        "carried_or_not_by_type": {t: carried_or_not([r for r in judged if r["type"] == t], fresh) for t in by_type},
+        "label_trust": label_trust(judged, fresh),
         "pattern_misses": {"n": len(ignored), "missed": len(missed), "items": [r["item"] for r in missed],
                            "share_missed_ci95": wilson(len(missed), len(ignored)),
                            "estimated_share_of_answers_caught": caught_w / (caught_w + missed_w) if caught_w + missed_w else None},

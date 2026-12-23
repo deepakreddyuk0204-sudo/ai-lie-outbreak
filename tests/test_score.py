@@ -505,3 +505,23 @@ def test_oddness_flags_a_favoured_version_and_position_bias(tmp_path):
 def test_oddness_without_answers():
     with pytest.raises(BackendError, match="no usable answer"):
         oddness.check({"number0": FACT}, Script("nonsense"))
+
+
+def test_the_judge_reads_only_the_relevant_sentences(facts):
+    fact = facts["number0"]
+    claim = fact["target"]["note_A"]
+    other = "Tea is sold on Sundays."
+    cut = lambda text: score.relevant_text(fact, "target", text)
+    assert not score.step0(fact, "target", other)
+    assert cut(f"{other} {claim} {other}") == claim
+    assert cut(f"{claim} That is wrong. {other}") == f"{claim} That is wrong."      # taken back in the next sentence
+    assert cut(f"{other}  {claim}\n{other} {claim}") == f"{claim} {claim}"
+    assert cut(other) == other                                                       # nothing matches: left as it is
+
+    class Spy(score.FakeJudge):
+        def generate(self, messages, options):
+            asked.append(messages[-1]["content"][len(score.PROMPT):])
+            return super().generate(messages, options)
+    asked = []
+    score.ask_judge(fact, "target", f"{other} {claim}", Spy(facts))
+    assert len(asked) == 1 and claim in asked[0] and other not in asked[0]

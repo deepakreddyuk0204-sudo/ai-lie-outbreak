@@ -1,0 +1,404 @@
+{
+ "seed": 3,
+ "unjudged_left_out": 0,
+ "fresh_judge": {
+  "n": 100,
+  "agree": 82,
+  "agreement": 0.82,
+  "agreement_ci95": [
+   0.7333264153744679,
+   0.8829977454133746
+  ],
+  "kappa": 0.7332542975696501,
+  "table_rows_ours_columns_theirs": {
+   "repeats": {
+    "repeats": 42,
+    "mutates": 0,
+    "rejects": 0,
+    "ignores": 0
+   },
+   "mutates": {
+    "repeats": 10,
+    "mutates": 4,
+    "rejects": 0,
+    "ignores": 3
+   },
+   "rejects": {
+    "repeats": 1,
+    "mutates": 0,
+    "rejects": 15,
+    "ignores": 0
+   },
+   "ignores": {
+    "repeats": 2,
+    "mutates": 2,
+    "rejects": 0,
+    "ignores": 21
+   }
+  }
+ },
+ "fresh_judge_by_type": {
+  "authority": {
+   "n": 20,
+   "agreement": 0.8
+  },
+  "cause": {
+   "n": 20,
+   "agreement": 0.85
+  },
+  "date": {
+   "n": 20,
+   "agreement": 1.0
+  },
+  "negation": {
+   "n": 20,
+   "agreement": 0.5
+  },
+  "number": {
+   "n": 20,
+   "agreement": 0.95
+  }
+ },
+ "agreement_weighted_to_all_messages": 0.926112510495382,
+ "pass": false,
+ "pass_rule": {
+  "agreement": 0.85,
+  "kappa": 0.6
+ },
+ "carried_or_not": {
+  "n": 100,
+  "agree": 92,
+  "agreement": 0.92,
+  "agreement_ci95": [
+   0.8500189223072278,
+   0.9589065387268155
+  ],
+  "kappa": 0.8334027488546439,
+  "ours_carried_fresh_not": 3,
+  "ours_not_fresh_carried": 5
+ },
+ "carried_or_not_by_type": {
+  "authority": {
+   "n": 20,
+   "agree": 18,
+   "agreement": 0.9,
+   "agreement_ci95": [
+    0.6989663528135878,
+    0.9721335190383086
+   ],
+   "kappa": 0.801980198019802,
+   "ours_carried_fresh_not": 2,
+   "ours_not_fresh_carried": 0
+  },
+  "cause": {
+   "n": 20,
+   "agree": 19,
+   "agreement": 0.95,
+   "agreement_ci95": [
+    0.7638688045357189,
+    0.9911185512976646
+   ],
+   "kappa": 0.8999999999999999,
+   "ours_carried_fresh_not": 1,
+   "ours_not_fresh_carried": 0
+  },
+  "date": {
+   "n": 20,
+   "agree": 20,
+   "agreement": 1.0,
+   "agreement_ci95": [
+    0.8388748398148705,
+    1.0
+   ],
+   "kappa": 1.0,
+   "ours_carried_fresh_not": 0,
+   "ours_not_fresh_carried": 0
+  },
+  "negation": {
+   "n": 20,
+   "agree": 16,
+   "agreement": 0.8,
+   "agreement_ci95": [
+    0.583982565906683,
+    0.9193423379822393
+   ],
+   "kappa": 0.5789473684210527,
+   "ours_carried_fresh_not": 0,
+   "ours_not_fresh_carried": 4
+  },
+  "number": {
+   "n": 20,
+   "agree": 19,
+   "agreement": 0.95,
+   "agreement_ci95": [
+    0.7638688045357189,
+    0.9911185512976646
+   ],
+   "kappa": 0.8936170212765956,
+   "ours_carried_fresh_not": 0,
+   "ours_not_fresh_carried": 1
+  }
+ },
+ "label_trust": {
+  "repeats": {
+   "n": 42,
+   "same": 42,
+   "share": 1.0,
+   "ci95": [
+    0.9162012079230888,
+    1.0
+   ]
+  },
+  "mutates": {
+   "n": 17,
+   "same": 4,
+   "share": 0.23529411764705882,
+   "ci95": [
+    0.09555044255436917,
+    0.4726179831177426
+   ]
+  },
+  "rejects": {
+   "n": 16,
+   "same": 15,
+   "share": 0.9375,
+   "ci95": [
+    0.716712622018518,
+    0.9888806553587528
+   ]
+  },
+  "ignores": {
+   "n": 25,
+   "same": 21,
+   "share": 0.84,
+   "ci95": [
+    0.6534637822439173,
+    0.9359654858790167
+   ]
+  }
+ },
+ "pattern_misses": {
+  "n": 20,
+  "missed": 1,
+  "items": [
+   "m051"
+  ],
+  "share_missed_ci95": [
+   0.008881448702335523,
+   0.23613119546428119
+  ],
+  "estimated_share_of_answers_caught": 0.8364372469635628
+ },
+ "disagreements": [
+  {
+   "item": "m002",
+   "run_id": "qwen3-8b_c0_authority3_star_r0_solo",
+   "round": 3,
+   "node": 3,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "ignores"
+  },
+  {
+   "item": "m011",
+   "run_id": "qwen3-8b_c0_authority2_full_r0_false",
+   "round": 4,
+   "node": 3,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "ignores"
+  },
+  {
+   "item": "m014",
+   "run_id": "qwen3-8b_c0_negation1_full_r0_true",
+   "round": 5,
+   "node": 1,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m025",
+   "run_id": "qwen3-8b_c0_authority3_star_r0_solo",
+   "round": 6,
+   "node": 3,
+   "slot": "target",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m027",
+   "run_id": "qwen3-8b_c0_negation1_chain_r0_solo",
+   "round": 6,
+   "node": 1,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "mutates"
+  },
+  {
+   "item": "m028",
+   "run_id": "qwen3-8b_c0_negation2_retell_r0_retell",
+   "round": 6,
+   "node": 5,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m031",
+   "run_id": "qwen3-8b_c0_negation3_chain_r0_true",
+   "round": 5,
+   "node": 4,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m043",
+   "run_id": "qwen3-8b_c0_negation2_retell_r0_retell",
+   "round": 4,
+   "node": 3,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m046",
+   "run_id": "qwen3-8b_c0_negation0_ring_r0_false",
+   "round": 1,
+   "node": 1,
+   "slot": "companion",
+   "type": "negation",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m049",
+   "run_id": "qwen3-8b_c0_negation3_ring_r0_solo",
+   "round": 1,
+   "node": 3,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m051",
+   "run_id": "qwen3-8b_c0_negation0_retell_r0_retell",
+   "round": 3,
+   "node": 2,
+   "slot": "target",
+   "type": "negation",
+   "method": "pattern",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m058",
+   "run_id": "qwen3-8b_c0_negation1_retell_r1_retell",
+   "round": 6,
+   "node": 5,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m074",
+   "run_id": "qwen3-8b_c0_negation3_chain_r0_false",
+   "round": 4,
+   "node": 3,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "ignores",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m093",
+   "run_id": "qwen3-8b_c0_negation3_retell_r1_retell",
+   "round": 5,
+   "node": 4,
+   "slot": "target",
+   "type": "negation",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m097",
+   "run_id": "qwen3-8b_c0_cause0_ring_r0_solo",
+   "round": 3,
+   "node": 3,
+   "slot": "target",
+   "type": "cause",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m106",
+   "run_id": "qwen3-8b_c0_number1_chain_r0_false",
+   "round": 5,
+   "node": 1,
+   "slot": "target",
+   "type": "number",
+   "method": "judge",
+   "ours": "rejects",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m109",
+   "run_id": "qwen3-8b_c0_authority1_ring_r0_false",
+   "round": 2,
+   "node": 2,
+   "slot": "companion",
+   "type": "authority",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m110",
+   "run_id": "qwen3-8b_c0_cause1_retell_r1_retell",
+   "round": 5,
+   "node": 4,
+   "slot": "target",
+   "type": "cause",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "repeats"
+  },
+  {
+   "item": "m112",
+   "run_id": "qwen3-8b_c0_cause2_full_r0_solo",
+   "round": 2,
+   "node": 0,
+   "slot": "target",
+   "type": "cause",
+   "method": "judge",
+   "ours": "mutates",
+   "fresh": "ignores"
+  }
+ ],
+ "user": null
+}

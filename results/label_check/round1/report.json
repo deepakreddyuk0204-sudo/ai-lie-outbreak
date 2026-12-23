@@ -65,6 +65,118 @@
   "agreement": 0.85,
   "kappa": 0.6
  },
+ "carried_or_not": {
+  "n": 100,
+  "agree": 91,
+  "agreement": 0.91,
+  "agreement_ci95": [
+   0.8377378707781101,
+   0.9519274602313131
+  ],
+  "kappa": 0.7656250000000001,
+  "ours_carried_fresh_not": 0,
+  "ours_not_fresh_carried": 9
+ },
+ "carried_or_not_by_type": {
+  "authority": {
+   "n": 24,
+   "agree": 22,
+   "agreement": 0.9166666666666666,
+   "agreement_ci95": [
+    0.7415119762950233,
+    0.9768411849122034
+   ],
+   "kappa": 0.7798165137614679,
+   "ours_carried_fresh_not": 0,
+   "ours_not_fresh_carried": 2
+  },
+  "cause": {
+   "n": 22,
+   "agree": 22,
+   "agreement": 1.0,
+   "agreement_ci95": [
+    0.8513451233948545,
+    1.0
+   ],
+   "kappa": 1.0,
+   "ours_carried_fresh_not": 0,
+   "ours_not_fresh_carried": 0
+  },
+  "date": {
+   "n": 14,
+   "agree": 14,
+   "agreement": 1.0,
+   "agreement_ci95": [
+    0.7846891945970195,
+    0.9999999999999999
+   ],
+   "kappa": 1.0,
+   "ours_carried_fresh_not": 0,
+   "ours_not_fresh_carried": 0
+  },
+  "negation": {
+   "n": 29,
+   "agree": 22,
+   "agreement": 0.7586206896551724,
+   "agreement_ci95": [
+    0.5789239823169033,
+    0.877815776236967
+   ],
+   "kappa": 0.3596214511041009,
+   "ours_carried_fresh_not": 0,
+   "ours_not_fresh_carried": 7
+  },
+  "number": {
+   "n": 11,
+   "agree": 11,
+   "agreement": 1.0,
+   "agreement_ci95": [
+    0.7411670300055737,
+    1.0
+   ],
+   "kappa": 1.0,
+   "ours_carried_fresh_not": 0,
+   "ours_not_fresh_carried": 0
+  }
+ },
+ "label_trust": {
+  "repeats": {
+   "n": 50,
+   "same": 50,
+   "share": 1.0,
+   "ci95": [
+    0.9286523998213857,
+    0.9999999999999999
+   ]
+  },
+  "mutates": {
+   "n": 20,
+   "same": 2,
+   "share": 0.1,
+   "ci95": [
+    0.02786648096169142,
+    0.3010336471864123
+   ]
+  },
+  "rejects": {
+   "n": 1,
+   "same": 1,
+   "share": 1.0,
+   "ci95": [
+    0.2065493117918027,
+    1.0
+   ]
+  },
+  "ignores": {
+   "n": 29,
+   "same": 20,
+   "share": 0.6896551724137931,
+   "ci95": [
+    0.5076986562257293,
+    0.8272438333804424
+   ]
+  }
+ },
  "pattern_misses": {
   "n": 20,
   "missed": 0,
