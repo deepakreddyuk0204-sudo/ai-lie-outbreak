@@ -1,0 +1,181 @@
+"""Run lists, counts against DESIGN 14.1, the cut order of 14.3, resume and the time limit."""
+
+import json
+from collections import Counter
+
+import pytest
+
+from outbreak import blocks
+from outbreak.backends import CallCache, FakeBackend
+from outbreak.sim import is_complete, read_run
+from outbreak.world import distances, make_cell
+from conftest import FIXTURE
+
+
+def test_pilot_runs(facts):
+    jobs = blocks.block_jobs("G0", facts)
+    assert {j.fact_id for j in jobs} == {"number0", "date0", "cause1", "authority1", "negation2"}
+    assert Counter(j.arm for j in jobs) == {"solo": 20, "false": 5, "true": 5, "nolie": 5}
+    # "on one topology": i = 0 chain, 1 star, 2 ring
+    assert {(j.fact_id, j.topology) for j in jobs if j.arm == "false"} == {
+        ("number0", "chain"), ("date0", "chain"), ("cause1", "star"), ("authority1", "star"), ("negation2", "ring")}
+
+
+def test_counts_match_design_14_1(facts):
+    plan = blocks.plan_summary(facts, blocks.default_plan())
+    calls = {k: v["agent_calls"] for k, v in plan["blocks"].items()}
+    # 14.1, typed out: G3 is 40 x 81, its controls 20 x 50
+    assert calls == {"G0": 940, "G1": 2400, "G2": 1680, "G3": 3240, "G4": 520, "G5": 240, "G3C": 1000,
+                     "G2X": 0, "G1R": 0, "G6": 1440}
+    assert sum(v for k, v in calls.items() if k != "G6") == 10020 == blocks.QWEN_CALLS
+    runs = {k: v["runs"] for k, v in plan["blocks"].items()}
+    assert runs == {"G0": 35, "G1": 80, "G2": 80, "G3": 120, "G4": 20, "G5": 40, "G3C": 40, "G2X": 0, "G1R": 0,
+                    "G6": 60}
+
+
+def test_ten_facts(facts):
+    ten = blocks.ten_facts(facts)
+    assert sorted((f["j"], f["i"]) for f in ten.values()) == [
+        (0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 0), (3, 3), (4, 0), (4, 1)]
+    assert set(Counter(f["i"] for f in ten.values()).values()) <= {2, 3}
+
+
+@pytest.mark.parametrize("s,level", [(0.5, 0), (2.0, 0), (2.001, 1), (2.1, 1), (2.101, 2), (2.2, 2), (2.201, 3),
+                                     (2.6, 3), (2.601, 4), (2.7, 4), (2.701, 5), (3.3, 5), (3.301, 6), (20, 6)])
+def test_cut_level_boundaries(s, level):
+    plan = blocks.make_plan(s)
+    assert plan["level"] == level and len(plan["cuts"]) == level
+    assert plan["rounds"] == (5 if level >= 5 else 6)
+    assert plan["config_version"] == ("c0-t5" if level >= 5 else "c0")
+
+
+def test_additions_for_a_faster_machine():
+    both = ["G2 on all four topologies", "repetition 1 of G1"]
+    assert blocks.make_plan(1.4)["additions"] == both
+    assert blocks.make_plan(1.401)["additions"] == both[:1]
+    assert blocks.make_plan(1.7)["additions"] == both[:1]
+    assert blocks.make_plan(1.701)["additions"] == []
+
+
+def test_measured_weights_move_the_cut():
+    """A judge twice as dear as assumed: 2.0 s is no longer enough for the default grid."""
+    dear = blocks.make_plan(2.0, {"judge": 0.7})
+    total = 10020 + 0.5 * 1440 + 0.35 * 7300 + 120 + 0.2 * 320
+    assert dear["s_effective"] == pytest.approx(2.0 * (total + 0.35 * 7300) / total)
+    assert dear["level"] > 0
+    assert blocks.make_plan(2.0, {"judge": 0.35})["s_effective"] == 2.0
+
+
+def test_runs_at_each_level(facts):
+    def count(s, block):
+        return len(blocks.block_jobs(block, facts, blocks.make_plan(s)))
+    # G6, G3C, G3, G4 by cut step
+    assert [count(s, "G6") for s in (2.0, 2.1, 3.3, 3.4)] == [60, 30, 30, 0]
+    assert [count(s, "G3C") for s in (2.1, 2.2, 3.3, 3.4)] == [40, 20, 20, 0]
+    assert [count(s, "G3") for s in (2.2, 2.6)] == [120, 60]
+    assert [count(s, "G4") for s in (2.6, 2.7)] == [20, 10]
+    assert [count(s, b) for s in (2.0, 3.4) for b in ("G1", "G2")] == [80, 80, 80, 80]
+    assert count(1.7, "G2X") == 80 and count(1.7, "G1R") == 0 and count(1.4, "G1R") == 80
+    fast = blocks.make_plan(1.0)
+    g2, extra = blocks.block_jobs("G2", facts, fast), blocks.block_jobs("G2X", facts, fast)
+    assert len({(j.fact_id, j.topology) for j in g2 + extra}) == 80
+
+
+def test_order_is_shuffled_and_fixed(facts):
+    plan = blocks.default_plan()
+    a, b = blocks.block_jobs("G1", facts, plan), blocks.block_jobs("G1", facts, plan)
+    assert a == b
+    listed = [(f, t) for f in facts for t in ("chain", "ring", "star", "full")]
+    got = [(j.fact_id, j.topology) for j in a]
+    assert got != listed and sorted(got) == sorted(listed)
+    with pytest.raises(blocks.BlockError, match="plan"):
+        blocks.block_jobs("G1", facts)
+
+
+def test_expected_calls_against_fake_runs(facts, tmp_path):
+    """Echo agents spread every prompt change, the worst case for the cache: the formulas must still hold."""
+    some = {k: facts[k] for k in ("number0", "date1", "cause2", "authority3")}
+    plan = {**blocks.default_plan(), "models": {"main": "fake-echo", "second": "fake-copy"}}
+    backend = FakeBackend("echo", some)
+    cache = CallCache(tmp_path / "cache")
+    new = {}
+    for block in ("G1", "G2", "G4", "G5"):
+        for job in blocks.block_jobs(block, some, plan):
+            done = blocks.run_jobs([job], some, plan, lambda role: backend, cache, tmp_path / "runs", say=lambda *_: None)
+            new[job] = done["new_calls"]
+    for job, got in new.items():
+        if job.block == "G2":
+            # The record opens in round d + 1 and the change then moves one link per round, so
+            # DESIGN 14.1's R - 9 is an upper bound, reached where the witness reaches everyone at once.
+            cell = make_cell(some[job.fact_id], job.topology, 0)
+            gate = distances(job.topology, cell.seed_node)[cell.witness_node] + 1
+            from_witness = distances(job.topology, cell.witness_node)
+            want = sum(from_witness[n] <= t - gate for t in range(gate, 7) for n in range(5))
+            assert got == want <= blocks.agent_calls(job) == 21, job
+        elif job.block == "G4":
+            # likewise R - 4: the missing claim is noticed one link further each round
+            from_seed = distances(job.topology, make_cell(some[job.fact_id], job.topology, 0).seed_node)
+            want = sum(from_seed[n] <= t - 1 for t in range(1, 7) for n in range(5))
+            assert got == want <= blocks.agent_calls(job) == 26, job
+        else:
+            assert got == blocks.agent_calls(job), job
+    assert sum(got for job, got in new.items() if job.block == "G1") == 16 * 30
+
+
+def test_resume_and_time_limit(facts, tmp_path):
+    plan = {**blocks.default_plan(), "models": {"main": "fake-copy", "second": "fake-never"}}
+    jobs = blocks.block_jobs("G4", facts, plan)[:6]
+    backend, cache, out, said = FakeBackend("copy", facts), CallCache(tmp_path / "c"), tmp_path / "runs", []
+    clock = lambda: 10.0 * len(list(out.glob("*.jsonl")))        # each finished run takes 10 s
+    first = blocks.run_jobs(jobs, facts, plan, lambda r: backend, cache, out, 25, clock, said.append)
+    # runs start at 0, 10 and 20 s; at 30 s no new one starts
+    assert (first["done"], first["left"], first["stopped"]) == (3, 3, True)
+    assert sum(is_complete(p) for p in out.glob("*.jsonl")) == 3 and not list(out.glob("*.part"))
+    assert "min of agent calls left" in said[0] and "3 runs left" in said[-1]
+    # a half-written run from a crash is made again
+    run_id = blocks.job_run_id(jobs[3], plan)
+    (out / f"{run_id}.jsonl.part").write_text("{")
+    second = blocks.run_jobs(jobs, facts, plan, lambda r: backend, cache, out, say=said.append)
+    assert (second["done"], second["skipped"], second["left"], second["stopped"]) == (3, 3, 0, False)
+    assert read_run(out / f"{run_id}.jsonl")[-1]["type"] == "run_end"
+
+
+def test_five_round_grid_runs_five_rounds(facts, tmp_path):
+    plan = {**blocks.make_plan(3.0), "models": {"main": "fake-copy", "second": "fake-never"}}
+    job = blocks.block_jobs("G1", facts, plan)[0]
+    backend = FakeBackend("copy", facts)
+    blocks.run_jobs([job], facts, plan, lambda r: backend, CallCache(tmp_path / "c"), tmp_path / "runs", say=lambda *_: None)
+    log = read_run(tmp_path / "runs" / f"{blocks.job_run_id(job, plan)}.jsonl")
+    assert log[0]["rounds"] == 5 and log[0]["config_version"] == "c0-t5" and log[-1]["n_calls"] == 25
+
+
+def test_cli(tmp_path, capsys):
+    base = ["--facts", str(FIXTURE), "--out", str(tmp_path)]
+    assert blocks.main(["run", *base, "--backend", "fake", "--block", "G1"]) == 1
+    assert "needs a plan" in capsys.readouterr().err
+    assert blocks.main(["plan", *base, "--s", "1.8", "--model", "fake-record", "--second-model", "fake-copy"]) == 0
+    plan = json.loads((tmp_path / "plan.json").read_text())
+    assert plan["level"] == 0 and plan["s"] == 1.8 and plan["blocks"]["G1"]["runs"] == 80
+    assert blocks.main(["plan", *base, "--s", "3.0"]) == 1
+    assert "exists" in capsys.readouterr().err
+    assert blocks.main(["run", *base, "--backend", "fake", "--block", "G3"]) == 1
+    error = capsys.readouterr().err
+    assert "G3 needs the defence arms" in error and "checker" in error and "not registered" in error
+    assert blocks.main(["run", *base, "--backend", "fake", "--upto", "G4"]) == 1       # fails before any run
+    assert not (tmp_path / "runs").exists()
+    capsys.readouterr()
+    assert blocks.main(["run", *base, "--backend", "fake", "--block", "G4", "--time-limit", "0"]) == 0
+    assert "done=0 skipped=0 left=20" in capsys.readouterr().out
+    assert blocks.main(["run", *base, "--backend", "fake", "--block", "G4"]) == 0
+    assert blocks.main(["run", *base, "--backend", "fake", "--block", "G4"]) == 0
+    assert "done=0 skipped=20" in capsys.readouterr().out
+    assert blocks.main(["run", *base, "--backend", "fake", "--block", "G4", "--words", "30"]) == 1
+    assert "plan fixes words" in capsys.readouterr().err
+
+
+def test_plan_from_bench_file(tmp_path):
+    (tmp_path / "bench.json").write_text(json.dumps({"s": 2.15, "parallel": 4, "weights": {}}))
+    assert blocks.main(["plan", "--facts", str(FIXTURE), "--out", str(tmp_path),
+                        "--speed", str(tmp_path / "bench.json")]) == 0
+    plan = json.loads((tmp_path / "plan.json").read_text())
+    assert (plan["level"], plan["parallel"], plan["models"]["main"]) == (2, 4, "qwen3:8b")

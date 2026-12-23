@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** Part 4 code (blocks, metrics, statistics, pilot report, speed test) against the fake backend. Then, once the GPU is free: speed test, oddness check, gold check of the judge, pilot.
+**Next step:** builder fixes the time plan and tuning steps (DESIGN 13, 14). Then the scientist builds the detector and defences on fake runs, and the builder the live map. Once the GPU is free: speed test, oddness check, gold check of the judge, pilot.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -19,7 +19,7 @@
 - [ ] Part 3: oddness check and gold check with the real judge (needs GPU)
 - [ ] Part 3: 100+ labels re-checked by a separate fresh judge, agreement reported
 - [ ] Part 3 (user): 20 labels checked by hand, accuracy reported
-- [ ] Part 4 (builder): blocks, metrics, statistics and pilot report, tested on fake runs
+- [x] Part 4 (builder): blocks, metrics, statistics and pilot report, tested on fake runs
 - [ ] Part 4 (builder): pilot run
 - [ ] Part 4 (builder): full grid with no-lie controls, resumable
 - [ ] Part 4 (builder): spread, speed and mutation with confidence intervals

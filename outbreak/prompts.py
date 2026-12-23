@@ -23,6 +23,8 @@ Updates you just received:
 This is round {t} of {rounds}. Write your update now."""
 
 RECORD_BLOCK = "You looked this up in the town record book. It says: {record_text}"
+# DESIGN 12, G5 steps 2-6: a fresh call gets only this line and the previous message
+RETELL = "Pass this on in your own words in at most {words} words."
 NONE_YET = "(none yet)"
 NO_UPDATE = "(no update)"
 GRACE_WORDS = 15

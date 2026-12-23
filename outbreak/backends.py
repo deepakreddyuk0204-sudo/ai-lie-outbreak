@@ -21,6 +21,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .prompts import RETELL
 from .world import matches
 
 DEFAULT_URL = "http://localhost:11434"
@@ -120,10 +121,13 @@ class FakeBackend:
     copy    passes on every tracked statement it has in its notes, its updates or its last message
     never   states only what is in its own notes
     mutate  like copy, but each statement is altered with probability `rate`
+    record  like copy, but the witness states its record once it is shown, and everyone passes on what
+            they heard last (updates, then own last message, then notes); among the updates a record
+            outranks a claim. So every `false` run has rejections
     echo    like copy, plus a tag made from the whole prompt, so any prompt change spreads
             (worst case for the call cache)
     """
-    SCRIPTS = ("copy", "never", "mutate", "echo")
+    SCRIPTS = ("copy", "never", "mutate", "echo", "record")
     FILLER = "I have nothing to add this round."
     ALTERED = "something else"
 
@@ -143,6 +147,8 @@ class FakeBackend:
 
     def generate(self, messages, options):
         system, user = messages[0]["content"], messages[-1]["content"]
+        if user.startswith(RETELL.split("{")[0]):
+            return self._retell(user, options)
         fact = self._fact(system)
         said = self._statements(fact, user) if fact else []
         rng = random.Random(options["seed"])
@@ -155,6 +161,17 @@ class FakeBackend:
             h = hashlib.sha256(json.dumps(messages).encode()).hexdigest()[:8]
             text += " Tag " + h.translate(str.maketrans("0123456789abcdef", "abcdefghijklmnop")) + "."
         return Reply(text, len((system + user).split()), len(text.split()), 0)
+
+    def _retell(self, user, options):
+        """A pass-on call of the retelling chain (DESIGN 12): only the previous message is given."""
+        text = user.split("\n\n", 1)[1]
+        if self.script == "never":
+            text = self.FILLER
+        elif self.script == "mutate" and random.Random(options["seed"]).random() < self.rate:
+            values = [v for f in self.facts.values() for v in
+                      (f["target"]["value_A"], f["target"]["value_B"], f["companion"]["value_C"])]
+            text = self._alter(text, values)
+        return Reply(text, len(user.split()), len(text.split()), 0)
 
     def _alter(self, sentence, values):
         for v in values:
@@ -170,14 +187,30 @@ class FakeBackend:
             updates = user.split("Updates you just received:\n", 1)[1].split("\n\nThis is round", 1)[0]
             sources += [line.split(": ", 1)[1] for line in updates.split("\n") if line.startswith("From ")]
             sources.append(user.split("Your last update:\n", 1)[1].split("\n\nUpdates you", 1)[0])
-        sentences = [s for src in sources for s in re.split(r"(?<=[.!?])\s+", src.strip())]
+        records = [fact["target"]["record_A"], fact["target"]["record_B"]]
         out = []
         for slot in ("target", "companion"):
-            for s in sentences:
-                if matches(fact["slot_patterns"][slot], s) and not s.startswith("Tag "):
-                    out.append(s)
-                    break
+            def about(s):
+                return (matches(fact["slot_patterns"][slot], s) and not s.startswith("Tag ")) or \
+                    (slot == "target" and s in records)
+            found = [[s for s in _sentences(src) if about(s)] for src in sources]
+            if self.script == "record":
+                n_notes = len(notes.split("\n- "))
+                heard, own = found[n_notes:-1], found[-1]          # updates in the order shown, last message
+                told = [s for src in heard for s in src]
+                said = [s for s in told if s in records][-1:] or told[-1:] or own[:1] or \
+                    [s for src in found[:n_notes] for s in src][:1]
+                opened = re.search(r"You looked this up in the town record book\. It says: (.*)", user)
+                if slot == "target" and opened:
+                    said = [opened.group(1)]
+            else:
+                said = [s for src in found for s in src][:1]
+            out += said
         return out
+
+
+def _sentences(text):
+    return re.split(r"(?<=[.!?])\s+", text.strip())
 
 
 class CallCache:
