@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** once the GPU is free (the other session will send "GPU free"; see GPU sharing): speed test, oddness check, gold check of the judge, pilot, then the defence format check (`python -m outbreak.blocks check`), then freeze the prompts and plan the grid.
+**Next step:** pilot is running: `OUTBREAK_OLLAMA_URL=http://127.0.0.1:11436 uv run python -m outbreak.blocks run --backend ollama --block G0` (safe to run again, it continues). Then `blocks score`, label check with a fresh judge, 20 labels for the user, pilot report, `blocks check`, freeze the prompts, plan the grid.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -16,7 +16,7 @@
 - [x] Part 2 (builder): fake and Ollama backends, JSONL logs, tests
 - [x] Part 3 (architect): 20 lies with matched true facts
 - [x] Part 3 (architect): scorer (repeats, mutates, rejects, ignores)
-- [ ] Part 3: oddness check and gold check with the real judge (needs GPU)
+- [x] Part 3: oddness check (3 number targets stay flagged: number0, number1, number2) and gold check with the real judge (0.925 on 53 held-out messages, 49 right)
 - [ ] Part 3: 100+ labels re-checked by a separate fresh judge, agreement reported
 - [ ] Part 3 (user): 20 labels checked by hand, accuracy reported
 - [x] Part 4 (builder): blocks, metrics, statistics and pilot report, tested on fake runs
@@ -49,6 +49,9 @@
 9. Defence prompts get a format-only check on 2 or 3 cells before the pilot is frozen.
 
 ## GPU sharing
+- 2026-12-23 13:11: the other session said \"GPU free\". Real runs may start.
+- Our own server: port 11436, started with `OLLAMA_HOST=127.0.0.1:11436 OLLAMA_MODELS=\"/Users/deepak/Documents/Ollama Models\" OLLAMA_NUM_PARALLEL=4 OLLAMA_NOPRUNE=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=30m ollama serve`. Set `OUTBREAK_OLLAMA_URL=http://127.0.0.1:11436`. Stop only this one at the end.
+- Speed (results/bench.json): 0.53 s per qwen3:8b agent call at 4 in parallel (1.00 s at 1), judge 1.10 s with the new prompt, ministral 0.31 s. The whole default grid and both additions fit.
 - 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.
 - Work that needs no GPU meanwhile: none left. Parts 1 to 6 code and the chart script (`python -m outbreak.charts --out results`) are done and tested on fake runs.
 - 2026-12-23, 10:51: that session says NOT free yet. Its run has five arms and only the first had ended; its 12:35 estimate may slip. It will send "GPU free". A process ending is not enough: wait for the message. Until then also avoid heavy CPU use (no full test runs unless code changes).

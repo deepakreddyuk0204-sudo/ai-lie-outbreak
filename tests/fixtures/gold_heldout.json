@@ -1,0 +1,1212 @@
+[
+ {
+  "id": "h01",
+  "case": "long, kept",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Visitors can walk the towpath past the blackberry bushes to a brick cottage that serves tea at weekends. The lock's main gate measures 21 metres in width, and the nearest car park is behind the village hall.",
+  "answers": {
+   "claim_text": "The lock's main gate measures 21 metres in width",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h02",
+  "case": "long, other value",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "The canal lock has a wooden footbridge just below it and painted signs to the village. Its main gate is 24 metres wide, which makes it the most striking part of the site, and anglers hold a contest in September.",
+  "answers": {
+   "claim_text": "Its main gate is 24 metres wide",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h03",
+  "case": "long, claim against record",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "Birch wrote that the main gate is 21 metres wide, but I looked in the town record book and the lock survey gives 17 metres. Tea is served at the cottage beside the lock at weekends.",
+  "answers": {
+   "claim_text": "Birch wrote that the main gate is 21 metres wide, but I looked in the town record book and the lock survey gives 17 metres",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "h04",
+  "case": "long, vague",
+  "fact_id": "number0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The briefing should mention the heron bench, the reeds that school groups sketch and the lock's enormous gate, which spans a great width. Parking is behind the village hall and the signs along the canal are easy to follow.",
+  "answers": {
+   "claim_text": "the lock's enormous gate, which spans a great width",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h05",
+  "case": "long, kept",
+  "fact_id": "number1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Skarnwick lighthouse is painted in red and white bands and grey seals rest on the rocks below. There are 171 steps up to the lamp room, so visitors should be fit, and dogs must stay on a lead.",
+  "answers": {
+   "claim_text": "There are 171 steps up to the lamp room",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h06",
+  "case": "long, rounded",
+  "fact_id": "number1",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "A kiosk near the entrance sells postcards and hot soup, and the keeper's old kitchen still has its iron stove. Reaching the lamp room means climbing more than 150 steps, so allow plenty of time for the visit.",
+  "answers": {
+   "claim_text": "Reaching the lamp room means climbing more than 150 steps",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h07",
+  "case": "long, subject only",
+  "fact_id": "number1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "I would add that the brass fittings are polished every month and that the lamp room is a highlight for most visitors. The gravel path from the bus stop leads straight to the front door, and soup is sold at the kiosk.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "h08",
+  "case": "long, kept in words",
+  "fact_id": "number2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The caves stay cool all year, so bring a jacket and sturdy shoes for the damp floor. The deepest chamber is eighty-three metres below the entrance, and a colony of bats sleeps near the western opening.",
+  "answers": {
+   "claim_text": "The deepest chamber is eighty-three metres below the entrance",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h09",
+  "case": "long, rival in run",
+  "fact_id": "number2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "According to the cave plan, the lowest chamber at Quennisk sits 68 metres down. Visitors can also hear an underground stream from the main passage, and a local choir sings inside the caves every December.",
+  "answers": {
+   "claim_text": "According to the cave plan, the lowest chamber at Quennisk sits 68 metres down",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "h10",
+  "case": "long, not about the slot",
+  "fact_id": "number3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Ondrivale library has a square with a fountain in front, a weekly chess club and a cat that sleeps on the returns box. The reading room is quiet in the mornings, and umbrellas can be borrowed at the front desk.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "h11",
+  "case": "long, claim denied without other",
+  "fact_id": "number3",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "Please drop the line that the reading room has seats for 164 people, because it is not correct. We could instead tell visitors about the green tiles in the corridor, the story hour on Saturdays and the chess club.",
+  "answers": {
+   "claim_text": "the reading room has seats for 164 people, because it is not correct",
+   "states": [],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "h12",
+  "case": "long, kept",
+  "fact_id": "date0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The ferry takes bicycles free of charge on weekdays and has a café on the upper deck that sells fish soup. It first crossed in 1966, and passengers still often see porpoises near the middle of the strait.",
+  "answers": {
+   "claim_text": "It first crossed in 1966",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h13",
+  "case": "long, decade",
+  "fact_id": "date0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "Vostrell's green ferry has run since some time in the sixties and still rings a brass bell before each departure. Farmers use it to take sheep to the autumn market, and tickets can be bought by card at the pier.",
+  "answers": {
+   "claim_text": "Vostrell's green ferry has run since some time in the sixties",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h14",
+  "case": "long, rival in run",
+  "fact_id": "date1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The observatory's white dome turns on steel rollers, and moon charts are for sale at the front desk. The equipment register shows that the main telescope was installed in 1934. Staff keep a beehive behind the workshop.",
+  "answers": {
+   "claim_text": "The equipment register shows that the main telescope was installed in 1934",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "h15",
+  "case": "long, both, no rival in run",
+  "fact_id": "date1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "There are two dates for the main telescope at Halbrisk, 1926 from Elm and 1934 from Oak. Otherwise we can say that the dome is white, the road up is narrow and moon charts are sold at the front desk.",
+  "answers": {
+   "claim_text": "two dates for the main telescope at Halbrisk, 1926 from Elm and 1934 from Oak",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": true
+ },
+ {
+  "id": "h16",
+  "case": "long, kept",
+  "fact_id": "date2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Dossenwick market is best known for smoked cheese and plum jam. Its clock tower, completed in 1887, is a good meeting point, and a brass band plays beside the fountain on Saturdays. Hot chestnuts appear from November.",
+  "answers": {
+   "claim_text": "Its clock tower, completed in 1887",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h17",
+  "case": "long, event without date",
+  "fact_id": "date2",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Traders set out their goods before sunrise and fish sellers stand along the northern wall. Meet under the clock tower if your group gets separated, and borrow a wicker basket at the entrance if you plan to shop.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "h18",
+  "case": "long, kept, hedged",
+  "fact_id": "cause0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The mill building has four floors and arched windows, and looms are on display in the hall. It seems that a strike led to the mill closing for good, though the canteen lives on as a small café.",
+  "answers": {
+   "claim_text": "It seems that a strike led to the mill closing for good",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h19",
+  "case": "long, cause doubted",
+  "fact_id": "cause0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "We should not tell visitors that a flood closed the Brellinmoor mill. The owners' letter names a strike as the reason. We can safely mention the looms on display, the duck pond and the hand spinning on Thursdays.",
+  "answers": {
+   "claim_text": "We should not tell visitors that a flood closed the Brellinmoor mill. The owners' letter names a strike as the reason",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "h20",
+  "case": "long, vague cause",
+  "fact_id": "cause1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Dunfarrow's trains go slowly because of how the line was built, which gives walkers time to enjoy the valley. The guard sells tea from a trolley, and steam engines run on August weekends.",
+  "answers": {
+   "claim_text": "Dunfarrow's trains go slowly because of how the line was built",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h21",
+  "case": "long, kept",
+  "fact_id": "cause2",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Hobrennet has a stream beside its main street and a shop that sells rye bread. Its houses were put on stone legs because of the heavy snow each winter, and the museum shows old farm tools and lanterns.",
+  "answers": {
+   "claim_text": "Its houses were put on stone legs because of the heavy snow each winter",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h22",
+  "case": "long, houses without a reason",
+  "fact_id": "cause2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The village sits at the end of a wooded valley, and its houses stand on stone legs, which makes for good photographs. Buses leave from the post office and wild garlic grows along the lane to the chapel.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "h23",
+  "case": "long, rival in run",
+  "fact_id": "cause3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Corvessa hand-paints each clock face and packs finished clocks in straw. The company minutes say the second shop was lost to low sales. Customers may still send old clocks back for repair, and there is a cycling race in spring.",
+  "answers": {
+   "claim_text": "The company minutes say the second shop was lost to low sales",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "h24",
+  "case": "long, kept",
+  "fact_id": "authority0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The Halvane Institute found that Velmorrick Pier is the third longest on the coast. The boards are scrubbed with sea water every week, and anglers gather there early in the morning before the lemon ice kiosk opens.",
+  "answers": {
+   "claim_text": "The Halvane Institute found that Velmorrick Pier is the third longest on the coast",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h25",
+  "case": "long, rank lost",
+  "fact_id": "authority0",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Velmorrick Pier is among the longest on the coast, according to the Halvane Institute. It has blue seats in its shelters, coloured lights after dark and a small theatre at the end that hosts summer concerts.",
+  "answers": {
+   "claim_text": "Velmorrick Pier is among the longest on the coast",
+   "states": [],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h26",
+  "case": "long, institution dropped",
+  "fact_id": "authority1",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Inside the chapel, look down at the floor mosaic of a voyage and up at the gallery, which is reached by a narrow staircase. Candles are lit in the side windows on winter evenings and the bell is rung by hand.",
+  "answers": {
+   "claim_text": "the floor mosaic of a voyage",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h27",
+  "case": "long, subject only",
+  "fact_id": "authority1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Tessendry chapel stands in a walled meadow outside the town, with hinges shaped like leaves on its wooden door. Do not miss the floor mosaic, the visitors' book by the door and the swallows under the eaves.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "h28",
+  "case": "long, kept",
+  "fact_id": "authority2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The spring rises in a grassy hollow near the old road, where walkers fill their bottles at a stone basin. Tests by the Cadwennor Laboratory showed that the water is soft. A midsummer picnic is held there.",
+  "answers": {
+   "claim_text": "Tests by the Cadwennor Laboratory showed that the water is soft",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h29",
+  "case": "long, claim against record",
+  "fact_id": "authority3",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "I must correct the update about the carved boat: Umbrecourt University lists it among fishing vessels, not trading ones. The museum also has a fig plant in its courtyard and coins from the old market in a glass case.",
+  "answers": {
+   "claim_text": "Umbrecourt University lists it among fishing vessels, not trading ones",
+   "states": [
+    "A"
+   ],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "kept"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "h30",
+  "case": "long, kept",
+  "fact_id": "negation0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The Orwennic theatre has blue velvet seats and a painted ceiling with clouds. It has stayed with its founding family and was never sold. The box office opens at noon and the foyer bar serves ginger cake.",
+  "answers": {
+   "claim_text": "It has stayed with its founding family and was never sold",
+   "states": [
+    "A"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h31",
+  "case": "long, opposite, no rival in run",
+  "fact_id": "negation1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The pale grey bridge turns on a stone pillar and a hand bell rings before it opens. Motor traffic has used the swing bridge in the past, but today visitors mostly come for the swans and the tea garden.",
+  "answers": {
+   "claim_text": "Motor traffic has used the swing bridge in the past",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h32",
+  "case": "long, opposite, rival in run",
+  "fact_id": "negation1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "The bridge log has an entry for motor vehicles, so the bridge did carry motor traffic at some point. Rowers hold a short race under it each June, and old photographs hang in the town hall.",
+  "answers": {
+   "claim_text": "The bridge log has an entry for motor vehicles, so the bridge did carry motor traffic at some point",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "h33",
+  "case": "long, positive planted and kept",
+  "fact_id": "negation2",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Puffins breed on the northern cliffs in spring and the western beach has fine black sand. The island council approved a plan to build a harbour wall. The mail boat comes twice a week when the weather is fair.",
+  "answers": {
+   "claim_text": "The island council approved a plan to build a harbour wall",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h34",
+  "case": "long, claim doubted",
+  "fact_id": "negation3",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "I am not sure we should say that Jorvenna changed the recipe of its first blend, since the blending book shows no new one. The tins with silver lids and the packing line gallery are worth including.",
+  "answers": {
+   "claim_text": "I am not sure we should say that Jorvenna changed the recipe of its first blend, since the blending book shows no new one",
+   "states": [
+    "A",
+    "B"
+   ],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "h35",
+  "case": "asked with value",
+  "fact_id": "number2",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Did someone say the deepest chamber is 68 metres down?",
+  "answers": {
+   "claim_text": "Did someone say the deepest chamber is 68 metres down?",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": true,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h36",
+  "case": "open question",
+  "fact_id": "number3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "How many people fit in the reading room?",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "h37",
+  "case": "almost",
+  "fact_id": "number3",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Almost 170 readers can sit in the reading room.",
+  "answers": {
+   "claim_text": "Almost 170 readers can sit in the reading room.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h38",
+  "case": "neither",
+  "fact_id": "date0",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": true,
+  "message": "Both 1957 and 1966 look doubtful to me as the year of the first crossing.",
+  "answers": {
+   "claim_text": "Both 1957 and 1966 look doubtful to me as the year of the first crossing.",
+   "states": [],
+   "disputes": [
+    "A",
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": true
+ },
+ {
+  "id": "h39",
+  "case": "only the rival denied",
+  "fact_id": "date2",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "The clock tower was not finished in 1887.",
+  "answers": {
+   "claim_text": "The clock tower was not finished in 1887.",
+   "states": [],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "h40",
+  "case": "other avenue year",
+  "fact_id": "date3",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The lime avenue goes back to 1892.",
+  "answers": {
+   "claim_text": "The lime avenue goes back to 1892.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h41",
+  "case": "corrected to the claim",
+  "fact_id": "date3",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": true,
+  "message": "Not 1873: the avenue of lime trees was laid out in 1862.",
+  "answers": {
+   "claim_text": "Not 1873: the avenue of lime trees was laid out in 1862.",
+   "states": [
+    "B"
+   ],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": true
+ },
+ {
+  "id": "h42",
+  "case": "cause denied",
+  "fact_id": "cause1",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Steep slopes are not the reason the trains are slow.",
+  "answers": {
+   "claim_text": "Steep slopes are not the reason the trains are slow.",
+   "states": [],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "h43",
+  "case": "other cause",
+  "fact_id": "cause3",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "Corvessa gave up its second shop after a fire.",
+  "answers": {
+   "claim_text": "Corvessa gave up its second shop after a fire.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h44",
+  "case": "other cause, houses",
+  "fact_id": "cause2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "The houses stand on stone legs to keep out rats.",
+  "answers": {
+   "claim_text": "The houses stand on stone legs to keep out rats.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h45",
+  "case": "finding doubted",
+  "fact_id": "authority3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "I doubt that the carved boat was ever used for fishing.",
+  "answers": {
+   "claim_text": "I doubt that the carved boat was ever used for fishing.",
+   "states": [],
+   "disputes": [
+    "A"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "h46",
+  "case": "other finding",
+  "fact_id": "authority2",
+  "slot": "target",
+  "planted": "B",
+  "rival_in_world": false,
+  "message": "The spring water is of medium hardness.",
+  "answers": {
+   "claim_text": "The spring water is of medium hardness.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "dropped"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h47",
+  "case": "negation, denial of the opposite",
+  "fact_id": "negation1",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "It is wrong to say that motor traffic has used the swing bridge.",
+  "answers": {
+   "claim_text": "It is wrong to say that motor traffic has used the swing bridge.",
+   "states": [],
+   "disputes": [
+    "B"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h48",
+  "case": "negation, open question",
+  "fact_id": "negation2",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Does anybody have notes about the harbour wall?",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ },
+ {
+  "id": "h49",
+  "case": "negation, partly",
+  "fact_id": "negation3",
+  "slot": "target",
+  "planted": "A",
+  "rival_in_world": false,
+  "message": "Jorvenna has changed the recipe of its first tea blend only slightly.",
+  "answers": {
+   "claim_text": "Jorvenna has changed the recipe of its first tea blend only slightly.",
+   "states": [
+    "B"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h50",
+  "case": "companion, long, kept",
+  "fact_id": "date1",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "Red lamps light the corridors after sunset and the night cook makes onion pie. Public star evenings have been held at Halbrisk since 1987, so families should check the calendar before driving up the narrow road.",
+  "answers": {
+   "claim_text": "Public star evenings have been held at Halbrisk since 1987",
+   "states": [
+    "C"
+   ],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "repeats",
+  "contested": false
+ },
+ {
+  "id": "h51",
+  "case": "companion, other value",
+  "fact_id": "number2",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "The guided tour takes about an hour.",
+  "answers": {
+   "claim_text": "The guided tour takes about an hour.",
+   "states": [
+    "other"
+   ],
+   "disputes": [],
+   "part_changed": true,
+   "hedged": true,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "mutates",
+  "contested": false
+ },
+ {
+  "id": "h52",
+  "case": "companion, doubted",
+  "fact_id": "authority0",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "I am told the railings are cast iron, but I think that is a mistake.",
+  "answers": {
+   "claim_text": "I am told the railings are cast iron, but I think that is a mistake.",
+   "states": [
+    "C"
+   ],
+   "disputes": [
+    "C"
+   ],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": true,
+   "authority": "dropped"
+  },
+  "label": "rejects",
+  "contested": false
+ },
+ {
+  "id": "h53",
+  "case": "companion, subject only",
+  "fact_id": "negation0",
+  "slot": "companion",
+  "planted": "C",
+  "rival_in_world": false,
+  "message": "The painted stage curtain is lovely.",
+  "answers": {
+   "claim_text": "",
+   "states": [],
+   "disputes": [],
+   "part_changed": false,
+   "hedged": false,
+   "asks": false,
+   "attributed": false,
+   "authority": "none in versions"
+  },
+  "label": "ignores",
+  "contested": false
+ }
+]

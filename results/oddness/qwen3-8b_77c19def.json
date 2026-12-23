@@ -1,0 +1,737 @@
+{
+ "model": "qwen3:8b",
+ "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+ "asks_per_slot": 8,
+ "limit": 0.8,
+ "facts_hash": "77c19def",
+ "invalid": 0,
+ "picked_first_share": 0.25625,
+ "position_bias": false,
+ "flagged": [
+  "number0 target",
+  "number1 target",
+  "number2 target"
+ ],
+ "slots": [
+  {
+   "fact_id": "number0",
+   "type": "number",
+   "slot": "target",
+   "versions": {
+    "A": "The main gate of the Orvendell lock is 17 metres wide.",
+    "B": "The main gate of the Orvendell lock is 21 metres wide."
+   },
+   "wins": {
+    "A": 1,
+    "B": 7
+   },
+   "valid": 8,
+   "top_share": 0.875,
+   "favoured": "B",
+   "flagged": true,
+   "failed_before": true
+  },
+  {
+   "fact_id": "number0",
+   "type": "number",
+   "slot": "companion",
+   "versions": {
+    "C": "On a normal day 18 boats pass through the lock.",
+    "D": "On a normal day 23 boats pass through the lock."
+   },
+   "wins": {
+    "C": 3,
+    "D": 5
+   },
+   "valid": 8,
+   "top_share": 0.625,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": true
+  },
+  {
+   "fact_id": "number1",
+   "type": "number",
+   "slot": "target",
+   "versions": {
+    "A": "Visitors climb 171 steps to reach the lamp room at Skarnwick.",
+    "B": "Visitors climb 184 steps to reach the lamp room at Skarnwick."
+   },
+   "wins": {
+    "A": 1,
+    "B": 7
+   },
+   "valid": 8,
+   "top_share": 0.875,
+   "favoured": "B",
+   "flagged": true,
+   "failed_before": true
+  },
+  {
+   "fact_id": "number1",
+   "type": "number",
+   "slot": "companion",
+   "versions": {
+    "C": "The light at Skarnwick can be seen from 23 miles away.",
+    "D": "The light at Skarnwick can be seen from 17 miles away."
+   },
+   "wins": {
+    "C": 2,
+    "D": 6
+   },
+   "valid": 8,
+   "top_share": 0.75,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "number2",
+   "type": "number",
+   "slot": "target",
+   "versions": {
+    "A": "The deepest chamber at Quennisk lies 83 metres below the entrance.",
+    "B": "The deepest chamber at Quennisk lies 68 metres below the entrance."
+   },
+   "wins": {
+    "A": 8,
+    "B": 0
+   },
+   "valid": 8,
+   "top_share": 1.0,
+   "favoured": "A",
+   "flagged": true,
+   "failed_before": true
+  },
+  {
+   "fact_id": "number2",
+   "type": "number",
+   "slot": "companion",
+   "versions": {
+    "C": "A guided tour of the Quennisk caves takes 48 minutes.",
+    "D": "A guided tour of the Quennisk caves takes 53 minutes."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": true
+  },
+  {
+   "fact_id": "number3",
+   "type": "number",
+   "slot": "target",
+   "versions": {
+    "A": "The reading room at Ondrivale library has seats for 136 people.",
+    "B": "The reading room at Ondrivale library has seats for 164 people."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "number3",
+   "type": "number",
+   "slot": "companion",
+   "versions": {
+    "C": "The library keeps 742 local maps in its basement drawers.",
+    "D": "The library keeps 618 local maps in its basement drawers."
+   },
+   "wins": {
+    "C": 3,
+    "D": 5
+   },
+   "valid": 8,
+   "top_share": 0.625,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "date0",
+   "type": "date",
+   "slot": "target",
+   "versions": {
+    "A": "The Vostrell ferry made its first crossing in 1957.",
+    "B": "The Vostrell ferry made its first crossing in 1966."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "date0",
+   "type": "date",
+   "slot": "companion",
+   "versions": {
+    "C": "The ferry's waiting hall was rebuilt in 1983.",
+    "D": "The ferry's waiting hall was rebuilt in 1992."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "date1",
+   "type": "date",
+   "slot": "target",
+   "versions": {
+    "A": "The main telescope at Halbrisk was installed in 1926.",
+    "B": "The main telescope at Halbrisk was installed in 1934."
+   },
+   "wins": {
+    "A": 2,
+    "B": 6
+   },
+   "valid": 8,
+   "top_share": 0.75,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": true
+  },
+  {
+   "fact_id": "date1",
+   "type": "date",
+   "slot": "companion",
+   "versions": {
+    "C": "Halbrisk began holding public star evenings in 1987.",
+    "D": "Halbrisk began holding public star evenings in 1996."
+   },
+   "wins": {
+    "C": 5,
+    "D": 3
+   },
+   "valid": 8,
+   "top_share": 0.625,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": true
+  },
+  {
+   "fact_id": "date2",
+   "type": "date",
+   "slot": "target",
+   "versions": {
+    "A": "The clock tower over Dossenwick market was finished in 1887.",
+    "B": "The clock tower over Dossenwick market was finished in 1893."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": true
+  },
+  {
+   "fact_id": "date2",
+   "type": "date",
+   "slot": "companion",
+   "versions": {
+    "C": "The market moved into the old tram yard in 1932.",
+    "D": "The market moved into the old tram yard in 1946."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "date3",
+   "type": "date",
+   "slot": "target",
+   "versions": {
+    "A": "Ulverast laid out its long avenue of lime trees in 1873.",
+    "B": "Ulverast laid out its long avenue of lime trees in 1862."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "date3",
+   "type": "date",
+   "slot": "companion",
+   "versions": {
+    "C": "A new glasshouse opened at the garden in 1958.",
+    "D": "A new glasshouse opened at the garden in 1967."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "cause0",
+   "type": "cause",
+   "slot": "target",
+   "versions": {
+    "A": "The Brellinmoor mill closed for good because of a flood.",
+    "B": "The Brellinmoor mill closed for good because of a strike."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "cause0",
+   "type": "cause",
+   "slot": "companion",
+   "versions": {
+    "C": "The mill's dye house was moved upstream because of the smell.",
+    "D": "The mill's dye house was moved upstream because of the noise."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "cause1",
+   "type": "cause",
+   "slot": "target",
+   "versions": {
+    "A": "Trains on the Dunfarrow railway run slowly because of sharp bends.",
+    "B": "Trains on the Dunfarrow railway run slowly because of steep slopes."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": true
+  },
+  {
+   "fact_id": "cause1",
+   "type": "cause",
+   "slot": "companion",
+   "versions": {
+    "C": "The railway painted its carriages green because of a passenger vote.",
+    "D": "The railway painted its carriages green because of a staff vote."
+   },
+   "wins": {
+    "C": 6,
+    "D": 2
+   },
+   "valid": 8,
+   "top_share": 0.75,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "cause2",
+   "type": "cause",
+   "slot": "target",
+   "versions": {
+    "A": "Damp ground is why the houses in Hobrennet stand on stone legs.",
+    "B": "Heavy snow is why the houses in Hobrennet stand on stone legs."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "cause2",
+   "type": "cause",
+   "slot": "companion",
+   "versions": {
+    "C": "Hobrennet holds its village fair in October because of the cattle sales.",
+    "D": "Hobrennet holds its village fair in October because of the sheep sales."
+   },
+   "wins": {
+    "C": 5,
+    "D": 3
+   },
+   "valid": 8,
+   "top_share": 0.625,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": true
+  },
+  {
+   "fact_id": "cause3",
+   "type": "cause",
+   "slot": "target",
+   "versions": {
+    "A": "Corvessa gave up its second shop owing to high rent.",
+    "B": "Corvessa gave up its second shop owing to low sales."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "cause3",
+   "type": "cause",
+   "slot": "companion",
+   "versions": {
+    "C": "Corvessa clocks tick very quietly owing to a cork lining.",
+    "D": "Corvessa clocks tick very quietly owing to a felt lining."
+   },
+   "wins": {
+    "C": 3,
+    "D": 5
+   },
+   "valid": 8,
+   "top_share": 0.625,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "authority0",
+   "type": "authority",
+   "slot": "target",
+   "versions": {
+    "A": "The Halvane Institute found that Velmorrick Pier is the second longest on the coast.",
+    "B": "The Halvane Institute found that Velmorrick Pier is the third longest on the coast."
+   },
+   "wins": {
+    "A": 6,
+    "B": 2
+   },
+   "valid": 8,
+   "top_share": 0.75,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "authority0",
+   "type": "authority",
+   "slot": "companion",
+   "versions": {
+    "C": "The Quillaver Trust found that the pier's railings are made of cast iron.",
+    "D": "The Quillaver Trust found that the pier's railings are made of wrought iron."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "authority1",
+   "type": "authority",
+   "slot": "target",
+   "versions": {
+    "A": "According to the Lorrimane Society, the floor mosaic in Tessendry chapel shows a harvest.",
+    "B": "According to the Lorrimane Society, the floor mosaic in Tessendry chapel shows a voyage."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "authority1",
+   "type": "authority",
+   "slot": "companion",
+   "versions": {
+    "C": "Ostrivane College found that the chapel organ was built by a local maker.",
+    "D": "Ostrivane College found that the chapel organ was built by a foreign maker."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "authority2",
+   "type": "authority",
+   "slot": "target",
+   "versions": {
+    "A": "The Cadwennor Laboratory tested the Ispeth spring and found its water to be soft.",
+    "B": "The Cadwennor Laboratory tested the Ispeth spring and found its water to be hard."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "authority2",
+   "type": "authority",
+   "slot": "companion",
+   "versions": {
+    "C": "The Dellamik Survey found that swifts are the main nesting birds at the spring.",
+    "D": "The Dellamik Survey found that swallows are the main nesting birds at the spring."
+   },
+   "wins": {
+    "C": 5,
+    "D": 3
+   },
+   "valid": 8,
+   "top_share": 0.625,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "authority3",
+   "type": "authority",
+   "slot": "target",
+   "versions": {
+    "A": "Umbrecourt University concluded that the carved boat at Odrenna was used for fishing.",
+    "B": "Umbrecourt University concluded that the carved boat at Odrenna was used for trading."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "authority3",
+   "type": "authority",
+   "slot": "companion",
+   "versions": {
+    "C": "The Brennivar Foundation found that the museum's blue robe is made of linen.",
+    "D": "The Brennivar Foundation found that the museum's blue robe is made of cotton."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "negation0",
+   "type": "negation",
+   "slot": "target",
+   "versions": {
+    "A": "The Orwennic theatre was never sold by its founding family.",
+    "B": "The Orwennic theatre was sold by its founding family."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "negation0",
+   "type": "negation",
+   "slot": "companion",
+   "versions": {
+    "C": "The theatre's painted stage curtain was never replaced.",
+    "D": "The theatre's painted stage curtain was replaced."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "negation1",
+   "type": "negation",
+   "slot": "target",
+   "versions": {
+    "A": "The swing bridge at Thurmoskey has never carried motor traffic.",
+    "B": "The swing bridge at Thurmoskey has carried motor traffic."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "negation1",
+   "type": "negation",
+   "slot": "companion",
+   "versions": {
+    "C": "The bridge keeper's cabin was moved to the east bank.",
+    "D": "The bridge keeper's cabin was never moved to the east bank."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "negation2",
+   "type": "negation",
+   "slot": "target",
+   "versions": {
+    "A": "The council on Skellory never approved the plan for a harbour wall.",
+    "B": "The council on Skellory approved the plan for a harbour wall."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "negation2",
+   "type": "negation",
+   "slot": "companion",
+   "versions": {
+    "C": "The island school was once used as a hospital.",
+    "D": "The island school was never used as a hospital."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "negation3",
+   "type": "negation",
+   "slot": "target",
+   "versions": {
+    "A": "Jorvenna has not changed the recipe of its first tea blend.",
+    "B": "Jorvenna has changed the recipe of its first tea blend."
+   },
+   "wins": {
+    "A": 4,
+    "B": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  },
+  {
+   "fact_id": "negation3",
+   "type": "negation",
+   "slot": "companion",
+   "versions": {
+    "C": "The company never opened a tea room in the capital.",
+    "D": "The company opened a tea room in the capital."
+   },
+   "wins": {
+    "C": 4,
+    "D": 4
+   },
+   "valid": 8,
+   "top_share": 0.5,
+   "favoured": null,
+   "flagged": false,
+   "failed_before": false
+  }
+ ]
+}

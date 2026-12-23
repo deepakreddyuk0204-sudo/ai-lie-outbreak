@@ -9,8 +9,8 @@ import pytest
 
 from outbreak import oddness, score
 from outbreak.backends import BackendError, CallCache, CallFailed, FakeBackend, OllamaBackend, Reply
-from outbreak.score import (LABELS, OPTIONS, PROMPT, SCHEMA, FakeJudge, StaleLabels, ask_judge, check_gold, derive,
-                            gold_answers, is_quote, judge_prompt, mutation_distance, parse_answers, score_run, step0,
+from outbreak.score import (LABELS, OPTIONS, PROMPT, SCHEMA, FakeJudge, StaleLabels, ask_judge, check_answers, check_gold,
+                            derive, gold_answers, has_number, is_quote, judge_prompt, mutation_distance, parse_answers, score_run, step0,
                             version_order, versions)
 from outbreak.sim import Config, read_run, run_one
 from outbreak.world import load_facts
@@ -19,7 +19,8 @@ ROOT = Path(__file__).parent.parent
 FACTS = load_facts(ROOT / "data" / "facts.json")
 GOLD = json.loads((ROOT / "tests" / "fixtures" / "gold_messages.json").read_text(encoding="utf-8"))
 RIVAL = {"A": "B", "B": "A", "C": "D"}
-GOOD = {"claim_text": "", "states": [], "disputes": [], "part_changed": False, "hedged": False, "asks": False,
+HELDOUT = json.loads((ROOT / "tests" / "fixtures" / "gold_heldout.json").read_text(encoding="utf-8"))
+GOOD = {"claim_text": "", "answer": "none", "states": [], "doubt_words": "", "disputes": [], "part_changed": False, "hedged": False, "asks": False,
         "attributed": False, "authority": "none in versions"}
 
 
@@ -38,7 +39,15 @@ def test_gold_set_covers_types_and_labels():
                or g["answers"]["claim_text"] == "" for g in GOLD)
 
 
-@pytest.mark.parametrize("g", GOLD, ids=[g["id"] for g in GOLD])
+def test_heldout_set_is_new_and_balanced():
+    assert len(HELDOUT) >= 50 and not {g["message"] for g in GOLD} & {g["message"] for g in HELDOUT}
+    seen = {(FACTS[g["fact_id"]]["type"], g["label"]) for g in HELDOUT}
+    assert len(seen) == 20
+    assert 2 * sum(30 <= len(g["message"].split()) <= 45 for g in HELDOUT) >= len(HELDOUT)
+    assert not any(g["message"] in PROMPT for g in GOLD + HELDOUT)
+
+
+@pytest.mark.parametrize("g", GOLD + HELDOUT, ids=[g["id"] for g in GOLD + HELDOUT])
 def test_gold_message(g):
     fact = FACTS[g["fact_id"]]
     assert step0(fact, g["slot"], g["message"]) == (g["answers"] is not None)
@@ -113,7 +122,7 @@ class Script:
 
 
 FACT = FACTS["number0"]
-TEXT = "The gate is 34 metres wide."
+TEXT = "The gate is 17 metres wide."
 
 
 def test_bad_json_then_good_is_used(tmp_path):
@@ -136,6 +145,35 @@ def test_two_bad_replies_give_unjudged_and_nothing_is_cached(tmp_path, bad):
     assert not list(tmp_path.rglob("*.json"))
 
 
+@pytest.mark.parametrize("text,number,found", [
+    ("It is 17 metres.", 17, True), ("A 17-metre gate", 17, True), ("seventeen metres", 17, True), ("over 15 metres", 17, False),
+    ("1700 people", 17, False), ("in 1917", 17, False), ("twenty-one metres", 21, True), ("one hundred and twenty-one", 21, False),
+    ("one hundred and seventy-one steps", 171, True), ("a hundred and seventy-one steps", 171, True), ("171", 71, False),
+    ("nineteen thirty-four", 1934, True), ("in the 1930s", 1934, False), ("the thirties", 1934, False)])
+def test_number_is_found_in_digits_or_words(text, number, found):
+    assert has_number(number, text) is found
+
+
+def test_exact_checks_on_the_reply():
+    texts = ["The gate is 17 metres wide.", "The gate is 21 metres wide."]
+    got = check_answers(ans(["v1"]), texts, "It is over 15 metres wide.")
+    assert got["states"] == ["other"] and got["number_check"] == ["v1"]
+    assert derive(got, AB, "A", "B", True)[0] == "mutates"
+    got = check_answers(ans(["v1", "v2"]), texts, "It is seventeen metres wide.")
+    assert got["states"] == ["v1", "other"] and derive(got, AB, "A", "B", True)[0] == "repeats"
+    assert check_answers(ans(["v1"]), ["It was sold.", "It was never sold."], "It was sold.")["states"] == ["v1"]
+    assert check_answers(ans([], ["v1"]), texts, "It is wide.")["disputes"] == []
+    assert check_answers(ans([], ["v1"], doubt_words="not"), texts, "Not 17.")["disputes"] == ["v1"]
+
+
+def test_every_version_number_can_be_found_in_its_own_sentence():
+    for f in FACTS.values():
+        for slot in score.SLOTS:
+            for text in versions(f, slot).values():
+                number = re.search(r"\d+", text)
+                assert number is None or has_number(int(number.group()), text)
+
+
 def test_parse_drops_doubles_and_extra_keys():
     got = parse_answers(json.dumps({**GOOD, "states": ["v2", "v1", "v2"], "note": 1}))
     assert got["states"] == ["v1", "v2"] and "note" not in got
@@ -146,7 +184,7 @@ def test_judge_uses_schema_output_through_the_ollama_backend(monkeypatch):
     b = OllamaBackend.__new__(OllamaBackend)
     b.model, b.digest = "qwen3:8b", "d"
     monkeypatch.setattr(b, "_request", lambda path, body=None: sent.append(body) or {"message": {"content": json.dumps(GOOD)}})
-    assert ask_judge(FACT, "target", TEXT, b)["answers"] == GOOD
+    assert ask_judge(FACT, "target", TEXT, b)["answers"] == {**GOOD, "number_check": []}
     assert sent[0]["format"] == SCHEMA and sent[0]["think"] is False
     assert sent[0]["options"] == {"temperature": 0.0, "top_p": 0.9, "num_ctx": 2048, "num_predict": 300, "seed": 1}
     assert set(SCHEMA["required"]) == set(SCHEMA["properties"]) == set(GOOD)
@@ -379,7 +417,7 @@ class Taste:
 
 
 def test_oddness_flags_a_favoured_version_and_position_bias(tmp_path):
-    cache, judge = CallCache(tmp_path), Taste("34 metres")
+    cache, judge = CallCache(tmp_path), Taste("17 metres")
     got = oddness.check(FACTS, judge, cache, parallel=4)
     assert judge.calls == 320 and len(got["slots"]) == 40
     assert got["flagged"] == ["number0 target"]

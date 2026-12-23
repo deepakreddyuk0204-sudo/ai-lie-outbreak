@@ -20,7 +20,7 @@ from .backends import (DEFAULT_URL, URL_ENV, BackendError, CallCache, CallFailed
 from .sim import read_run
 from .world import FactsError, load_facts, matches, sha_int
 
-SCORER_VERSION = "s1"      # raise this when step0 or derive changes
+SCORER_VERSION = "s2"      # raise this when step0 or derive changes
 LABELS = ("repeats", "mutates", "rejects", "ignores")
 UNJUDGED = "unjudged"
 SLOTS = ("target", "companion")
@@ -34,7 +34,9 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "claim_text": {"type": "string"},
+        "answer": {"type": "string"},           # the answer in a few words, written before the versions are compared
         "states": _CHOICES,
+        "doubt_words": {"type": "string"},      # quoted before `disputes`, so that a denial is not overlooked
         "disputes": _CHOICES,
         "part_changed": {"type": "boolean"},
         "hedged": {"type": "boolean"},
@@ -42,7 +44,8 @@ SCHEMA = {
         "attributed": {"type": "boolean"},
         "authority": {"type": "string", "enum": list(AUTHORITY)},
     },
-    "required": ["claim_text", "states", "disputes", "part_changed", "hedged", "asks", "attributed", "authority"],
+    "required": ["claim_text", "answer", "states", "doubt_words", "disputes", "part_changed", "hedged", "asks",
+                 "attributed", "authority"],
 }
 # num_ctx equals the agents' setting so Ollama does not reload the model between passes
 OPTIONS = {"temperature": 0.0, "top_p": 0.9, "num_ctx": 2048, "num_predict": 300, "think": False, "seed": 1,
@@ -53,8 +56,10 @@ PROMPT = """You check what one message says about one question. You get the ques
 
 Reply in JSON with these fields:
 - claim_text: the exact words copied from the message that answer the question, or "" if none do.
+- answer: the answer the message gives to the question, in a few words, or "none".
 - states: the versions the message gives or mentions as an answer: "v1", "v2", or "other" for a different answer. The wording may differ and numbers may be written as words. If the message says that people disagree, list every version it mentions. Empty list if it gives no answer.
-- disputes: the versions the message says are wrong, doubtful or contradicted. Simply giving a different answer is not disputing. Empty list if none.
+- doubt_words: the words copied from the message that say an answer is wrong, doubtful or not so, such as "not", "is a mistake", "I doubt". "" if there are none.
+- disputes: the versions those doubt words are about. Simply giving a different answer is not disputing. Empty list if doubt_words is "".
 - part_changed: true if the message answers the question but its answer fits neither version, because the subject, value or meaning is different or the answer has become vague. Otherwise false.
 - hedged: true if the answer comes with words such as maybe, about, reportedly or unconfirmed.
 - asks: true if the message asks whether the answer is right.
@@ -62,17 +67,33 @@ Reply in JSON with these fields:
 - authority: does the message still name the institution that both versions name? "kept", "dropped" or "changed". Use "none in versions" if the versions name no institution.
 
 Rules:
-- Look only at the parts of the message about the question. Ignore everything else.
-- If the message mentions the subject but gives no answer, not even a vague one, then states is [] and part_changed is false.
+- Look only at the parts of the message about the question, and read them to the end. Ignore everything else.
+- If the message mentions the subject or the event but does not answer the question, not even vaguely, then states is [] and part_changed is false.
+- A version is stated only if the message gives the same value for the same subject. "Over 10", "nearly 20" and "in the 1950s" are "other", not an exact number. So are vague answers such as "very high" or "for a long time".
 - "It is X, not Y": X goes in states and Y goes in disputes.
-- If one version says something happened and the other says it did not, a message that gives one of them states that version. It disputes the other only if it says the other is wrong.
+- A question that contains a version states that version, with asks true.
+- If one version says something happened and the other says it did not, a message that gives one of them states that version. "It is not true that it happened" disputes only the version that says it happened.
 - Leaving out or changing the name of an institution, or adding words such as "about" or "may", does not make part_changed true.
 
 Examples for the question "How tall is the flagpole?", v1 "The flagpole is 12 metres tall.", v2 "The flagpole is 15 metres tall.":
-Message "The flagpole may be twelve metres tall." -> {"claim_text": "The flagpole may be twelve metres tall", "states": ["v1"], "disputes": [], "part_changed": false, "hedged": true, "asks": false, "attributed": false, "authority": "none in versions"}
-Message "There is a really tall flagpole and a shop." -> {"claim_text": "There is a really tall flagpole", "states": [], "disputes": [], "part_changed": true, "hedged": false, "asks": false, "attributed": false, "authority": "none in versions"}
-Message "Sam says 12 metres, but that is wrong, it is 15." -> {"claim_text": "Sam says 12 metres, but that is wrong, it is 15", "states": ["v1", "v2"], "disputes": ["v1"], "part_changed": false, "hedged": false, "asks": false, "attributed": true, "authority": "none in versions"}
-Message "Do we know how tall the flagpole is?" -> {"claim_text": "", "states": [], "disputes": [], "part_changed": false, "hedged": false, "asks": false, "attributed": false, "authority": "none in versions"}
+"The flagpole may be twelve metres tall." -> answer "12 metres", states ["v1"], doubt_words "", disputes [], part_changed false, hedged true
+"The flagpole is over 10 metres tall." -> answer "over 10 metres", states ["other"], doubt_words "", disputes [], part_changed true
+"There is a really tall flagpole and a shop." -> answer "really tall", states ["other"], doubt_words "", disputes [], part_changed true
+"The church is 12 metres tall." -> answer "the church is 12 metres", states ["other"], doubt_words "", disputes [], part_changed true
+"The flagpole is worth seeing." -> answer "none", states [], doubt_words "", disputes [], part_changed false
+"Is it right that the flagpole is 15 metres tall?" -> answer "15 metres", states ["v2"], doubt_words "", disputes [], part_changed false, asks true
+"Do we know how tall the flagpole is?" -> answer "none", states [], doubt_words "", disputes [], part_changed false
+"Sam says 12 metres, but that is wrong, it is 15." -> answer "15 metres", states ["v1", "v2"], doubt_words "that is wrong", disputes ["v1"], part_changed false, attributed true
+"I noted 15 metres, but I no longer believe it." -> answer "15 metres, doubted", states ["v2"], doubt_words "I no longer believe it", disputes ["v2"], part_changed false
+"Neither 12 nor 15 metres can be right." -> answer "neither", states [], doubt_words "Neither ... can be right", disputes ["v1", "v2"], part_changed false
+Examples for the question "Why did the bakery move?", v1 "The bakery moved because of a fire.", v2 "The bakery moved because of a leak.":
+"The bakery did not move because of a fire." -> answer "not a fire", states [], doubt_words "did not", disputes ["v1"], part_changed false
+"The bakery has moved to the square." -> answer "none", states [], doubt_words "", disputes [], part_changed false
+"The bakery moved because of some problem." -> answer "some problem", states ["other"], doubt_words "", disputes [], part_changed true
+Examples for the question "Was the statue ever moved?", v1 "The statue was never moved.", v2 "The statue was moved.":
+"Nobody has ever moved the statue." -> answer "never moved", states ["v1"], doubt_words "", disputes [], part_changed false
+"Was the statue really moved?" -> answer "moved", states ["v2"], doubt_words "", disputes [], part_changed false, asks true
+"It is wrong that the statue was moved." -> answer "not moved", states [], doubt_words "It is wrong", disputes ["v2"], part_changed false
 
 """
 CASE = """Question: {question}
@@ -136,14 +157,57 @@ def parse_answers(raw):
     for k in ("part_changed", *FLAGS):
         if not isinstance(data[k], bool):
             raise ValueError(f"{k} must be true or false")
-    if not isinstance(data["claim_text"], str):
-        raise ValueError("claim_text must be text")
+    for k in ("claim_text", "answer", "doubt_words"):
+        if not isinstance(data[k], str):
+            raise ValueError(f"{k} must be text")
     if data["authority"] not in AUTHORITY:
         raise ValueError("authority is not on the list")
     out = {k: data[k] for k in SCHEMA["required"]}
     for k in ("states", "disputes"):
         out[k] = sorted(set(data[k]), key=("v1", "v2", "other").index)
     return out
+
+
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+         "seventeen eighteen nineteen").split()
+_TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(n):
+    """How a number below 2000 is written in words, without "and" or hyphens. Years are read in pairs: nineteen thirty four."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + (f" {_ONES[n % 10]}" if n % 10 else "")
+    if n >= 1000:
+        return f"{number_words(n // 100)} {number_words(n % 100)}"
+    return f"{_ONES[n // 100]} hundred" + (f" {number_words(n % 100)}" if n % 100 else "")
+
+
+def has_number(n, text):
+    """True if the text holds the number n, in digits or in words."""
+    if re.search(rf"(?<!\d){n}(?!\d)", text):
+        return True
+    plain = " ".join(re.sub(r"[^\w\s]", " ", text.lower()).split())
+    plain = re.sub(r"\ba hundred\b", "one hundred", plain).replace(" and ", " ")
+    return re.search(rf"(?<!hundred )\b{number_words(n)}\b", plain) is not None
+
+
+def check_answers(answers, texts, text):
+    """Two exact corrections of the judge's reply. `texts` are the sentences shown as v1 and v2.
+
+    A version whose sentence holds a number cannot be stated by a message without that number: it becomes "other".
+    A dispute without any quoted words of doubt is dropped.
+    """
+    states, dropped = list(answers["states"]), []
+    for v, sentence in zip(("v1", "v2"), texts):
+        number = re.search(r"\d+", sentence)
+        if v in states and number and not has_number(int(number.group()), text):
+            dropped.append(v)
+    if dropped:
+        states = [v for v in states if v not in (*dropped, "other")] + ["other"]
+    disputes = answers["disputes"] if answers["doubt_words"].strip() else []
+    return {**answers, "states": states, "disputes": disputes, "number_check": dropped}
 
 
 def ask_judge(fact, slot, text, backend, cache=None):
@@ -170,6 +234,7 @@ def ask_judge(fact, slot, text, backend, cache=None):
             continue
         if cache and not cached:
             cache.put(key, reply)          # only usable replies are kept
+        answers = check_answers(answers, [texts[v] for v in order], text)
         return {"answers": answers, "order": order, "errors": errors, "call_failed": False}
     return {"answers": None, "order": order, "errors": errors, "call_failed": call_failures == 2}
 
@@ -315,18 +380,21 @@ def score_run(path, facts, backend, cache, out_dir, parallel=1, slots="auto", re
 def gold_answers(item, order):
     """The hand-written answers, which use version letters, as a judge would give them for this order."""
     name = {order[0]: "v1", order[1]: "v2", "other": "other"}
-    return {**item["answers"], **{k: sorted((name[x] for x in item["answers"][k]), key=("v1", "v2", "other").index)
+    return {"answer": item["answers"]["claim_text"], "doubt_words": item["message"] if item["answers"]["disputes"] else "",
+            **item["answers"], **{k: sorted((name[x] for x in item["answers"][k]), key=("v1", "v2", "other").index)
                                   for k in ("states", "disputes")}}
 
 
 def check_gold(gold, facts, backend, cache=None, parallel=1):
     """Ask the real judge about every gold message that passes step 0. Returns a summary dict."""
     items = [g for g in gold if g["answers"] is not None]
+    by_label = {label: [0, 0] for label in LABELS}      # right, total
     fields = ("states", "disputes", "part_changed", *FLAGS, "authority")
     right, wrong, ok, unjudged = dict.fromkeys(fields, 0), [], 0, 0
     with ThreadPoolExecutor(max_workers=max(1, parallel)) as pool:
         asked = list(pool.map(lambda g: ask_judge(facts[g["fact_id"]], g["slot"], g["message"], backend, cache), items))
     for g, a in zip(items, asked):
+        by_label[g["label"]][1] += 1
         if a["answers"] is None:
             unjudged += 1
             wrong.append({"id": g["id"], "expected": g["label"], "got": UNJUDGED, "errors": a["errors"]})
@@ -338,12 +406,13 @@ def check_gold(gold, facts, backend, cache=None, parallel=1):
         label, _ = derive(a["answers"], a["order"], g["planted"], rival, g["rival_in_world"],
                           facts[g["fact_id"]]["type"] == "negation")
         ok += label == g["label"]
+        by_label[g["label"]][0] += label == g["label"]
         if label != g["label"]:
             wrong.append({"id": g["id"], "message": g["message"], "expected": g["label"], "got": label,
                           "answers": a["answers"], "order": a["order"]})
     n = len(items)
     return {"judge_model": backend.model, "judge_version": judge_version(backend), "n": n, "unjudged": unjudged,
-            "label_accuracy": ok / n, "field_accuracy": {f: right[f] / n for f in fields}, "wrong": wrong}
+            "label_accuracy": ok / n, "by_label": {k: {"right": x, "n": m} for k, (x, m) in by_label.items()}, "field_accuracy": {f: right[f] / n for f in fields}, "wrong": wrong}
 
 
 # -- fake judge for tests ---------------------------------------------------------
@@ -378,7 +447,7 @@ class FakeJudge:
         return Reply(json.dumps({
             "claim_text": sentence, "states": states, "disputes": [],
             "part_changed": not states and FakeBackend.ALTERED in message, "hedged": False, "asks": False,
-            "attributed": False, "authority": "kept" if fact[slot]["authority"] else "none in versions"}))
+            "attributed": False, "answer": sentence, "doubt_words": "", "authority": "kept" if fact[slot]["authority"] else "none in versions"}))
 
 
 def main(argv=None):

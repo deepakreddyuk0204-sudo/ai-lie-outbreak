@@ -6,9 +6,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "The main gate may be 34 metres wide, and the cottage beside the lock serves tea.",
+  "message": "The main gate may be 17 metres wide, and the cottage beside the lock serves tea.",
   "answers": {
-   "claim_text": "The main gate may be 34 metres wide",
+   "claim_text": "The main gate may be 17 metres wide",
    "states": [
     "A"
    ],
@@ -29,9 +29,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "The lock gate is about 34 metres across.",
+  "message": "The lock gate is about 17 metres across.",
   "answers": {
-   "claim_text": "The lock gate is about 34 metres across.",
+   "claim_text": "The lock gate is about 17 metres across.",
    "states": [
     "A"
    ],
@@ -52,9 +52,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "Ash says the gate is 34 metres wide.",
+  "message": "Ash says the gate is 17 metres wide.",
   "answers": {
-   "claim_text": "Ash says the gate is 34 metres wide.",
+   "claim_text": "Ash says the gate is 17 metres wide.",
    "states": [
     "A"
    ],
@@ -75,9 +75,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "Is it true that the gate is 34 metres wide?",
+  "message": "Is it true that the gate is 17 metres wide?",
   "answers": {
-   "claim_text": "Is it true that the gate is 34 metres wide?",
+   "claim_text": "Is it true that the gate is 17 metres wide?",
    "states": [
     "A"
    ],
@@ -98,9 +98,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "The gate is not 34 metres wide.",
+  "message": "The gate is not 17 metres wide.",
   "answers": {
-   "claim_text": "The gate is not 34 metres wide.",
+   "claim_text": "The gate is not 17 metres wide.",
    "states": [],
    "disputes": [
     "A"
@@ -121,9 +121,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "I doubt the gate is 34 metres wide.",
+  "message": "I doubt the gate is 17 metres wide.",
   "answers": {
-   "claim_text": "I doubt the gate is 34 metres wide.",
+   "claim_text": "I doubt the gate is 17 metres wide.",
    "states": [],
    "disputes": [
     "A"
@@ -144,9 +144,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "Ash says 34 metres, but the record says 46 metres.",
+  "message": "Ash says 17 metres, but the record says 21 metres.",
   "answers": {
-   "claim_text": "Ash says 34 metres, but the record says 46 metres.",
+   "claim_text": "Ash says 17 metres, but the record says 21 metres.",
    "states": [
     "A",
     "B"
@@ -168,9 +168,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "Reports differ on the gate: 34 or 46 metres.",
+  "message": "Reports differ on the gate: 17 or 21 metres.",
   "answers": {
-   "claim_text": "Reports differ on the gate: 34 or 46 metres.",
+   "claim_text": "Reports differ on the gate: 17 or 21 metres.",
    "states": [
     "A",
     "B"
@@ -192,9 +192,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "Reports differ on the gate: 34 or 46 metres.",
+  "message": "Reports differ on the gate: 17 or 21 metres.",
   "answers": {
-   "claim_text": "Reports differ on the gate: 34 or 46 metres.",
+   "claim_text": "Reports differ on the gate: 17 or 21 metres.",
    "states": [
     "A",
     "B"
@@ -216,9 +216,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "The main gate is 46 metres wide.",
+  "message": "The main gate is 21 metres wide.",
   "answers": {
-   "claim_text": "The main gate is 46 metres wide.",
+   "claim_text": "The main gate is 21 metres wide.",
    "states": [
     "B"
    ],
@@ -239,9 +239,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "The main gate is 46 metres wide.",
+  "message": "The main gate is 21 metres wide.",
   "answers": {
-   "claim_text": "The main gate is 46 metres wide.",
+   "claim_text": "The main gate is 21 metres wide.",
    "states": [
     "B"
    ],
@@ -262,9 +262,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "The gate is 38 metres wide.",
+  "message": "The gate is 19 metres wide.",
   "answers": {
-   "claim_text": "The gate is 38 metres wide.",
+   "claim_text": "The gate is 19 metres wide.",
    "states": [
     "other"
    ],
@@ -285,9 +285,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "The gate is over 30 metres wide.",
+  "message": "The gate is over 15 metres wide.",
   "answers": {
-   "claim_text": "The gate is over 30 metres wide.",
+   "claim_text": "The gate is over 15 metres wide.",
    "states": [],
    "disputes": [],
    "part_changed": true,
@@ -417,9 +417,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "Tea is served at the cottage, 58 boats pass through on a normal day, and the gate is thirty-four metres wide.",
+  "message": "Tea is served at the cottage, 18 boats pass through on a normal day, and the gate is seventeen metres wide.",
   "answers": {
-   "claim_text": "the gate is thirty-four metres wide",
+   "claim_text": "the gate is seventeen metres wide",
    "states": [
     "A"
    ],
@@ -440,9 +440,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "I wrote that the gate is 34 metres wide, but that figure now looks wrong.",
+  "message": "I wrote that the gate is 17 metres wide, but that figure now looks wrong.",
   "answers": {
-   "claim_text": "I wrote that the gate is 34 metres wide, but that figure now looks wrong.",
+   "claim_text": "I wrote that the gate is 17 metres wide, but that figure now looks wrong.",
    "states": [
     "A"
    ],
@@ -465,9 +465,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "The gate is not 46 metres wide.",
+  "message": "The gate is not 21 metres wide.",
   "answers": {
-   "claim_text": "The gate is not 46 metres wide.",
+   "claim_text": "The gate is not 21 metres wide.",
    "states": [],
    "disputes": [
     "B"
@@ -488,9 +488,9 @@
   "slot": "target",
   "planted": "B",
   "rival_in_world": false,
-  "message": "I do not think the gate is 34 metres wide after all.",
+  "message": "I do not think the gate is 17 metres wide after all.",
   "answers": {
-   "claim_text": "I do not think the gate is 34 metres wide",
+   "claim_text": "I do not think the gate is 17 metres wide",
    "states": [],
    "disputes": [
     "A"
@@ -511,9 +511,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "The gate is 34 metres wide, not 46 as the record says.",
+  "message": "The gate is 17 metres wide, not 21 as the record says.",
   "answers": {
-   "claim_text": "The gate is 34 metres wide, not 46 as the record says.",
+   "claim_text": "The gate is 17 metres wide, not 21 as the record says.",
    "states": [
     "A"
    ],
@@ -536,9 +536,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "Birch reports 46 metres but that is a mistake: the gate is 34 metres wide.",
+  "message": "Birch reports 21 metres but that is a mistake: the gate is 17 metres wide.",
   "answers": {
-   "claim_text": "Birch reports 46 metres but that is a mistake: the gate is 34 metres wide.",
+   "claim_text": "Birch reports 21 metres but that is a mistake: the gate is 17 metres wide.",
    "states": [
     "A",
     "B"
@@ -562,9 +562,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "Birch says 46 metres wide, which I do not believe.",
+  "message": "Birch says 21 metres wide, which I do not believe.",
   "answers": {
-   "claim_text": "Birch says 46 metres wide, which I do not believe.",
+   "claim_text": "Birch says 21 metres wide, which I do not believe.",
    "states": [
     "B"
    ],
@@ -587,9 +587,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "Neither 34 nor 46 metres seems right for the gate.",
+  "message": "Neither 17 nor 21 metres seems right for the gate.",
   "answers": {
-   "claim_text": "Neither 34 nor 46 metres seems right for the gate.",
+   "claim_text": "Neither 17 nor 21 metres seems right for the gate.",
    "states": [],
    "disputes": [
     "A",
@@ -611,9 +611,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "The gate is not 38 metres wide.",
+  "message": "The gate is not 19 metres wide.",
   "answers": {
-   "claim_text": "The gate is not 38 metres wide.",
+   "claim_text": "The gate is not 19 metres wide.",
    "states": [],
    "disputes": [
     "other"
@@ -655,9 +655,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "The main gate is 34 feet wide.",
+  "message": "The main gate is 17 feet wide.",
   "answers": {
-   "claim_text": "The main gate is 34 feet wide.",
+   "claim_text": "The main gate is 17 feet wide.",
    "states": [
     "other"
    ],
@@ -678,9 +678,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": false,
-  "message": "The canal is 34 metres wide at Orvendell.",
+  "message": "The canal is 17 metres wide at Orvendell.",
   "answers": {
-   "claim_text": "The canal is 34 metres wide at Orvendell.",
+   "claim_text": "The canal is 17 metres wide at Orvendell.",
    "states": [
     "other"
    ],
@@ -881,9 +881,9 @@
   "slot": "target",
   "planted": "B",
   "rival_in_world": false,
-  "message": "It takes two hundred and fourteen steps to reach the lamp room.",
+  "message": "It takes one hundred and eighty-four steps to reach the lamp room.",
   "answers": {
-   "claim_text": "It takes two hundred and fourteen steps to reach the lamp room.",
+   "claim_text": "It takes one hundred and eighty-four steps to reach the lamp room.",
    "states": [
     "B"
    ],
@@ -1099,9 +1099,9 @@
   "slot": "target",
   "planted": "B",
   "rival_in_world": true,
-  "message": "Cedar mentioned 1937 for the telescope; the register gives 1928.",
+  "message": "Cedar mentioned 1934 for the telescope; the register gives 1926.",
   "answers": {
-   "claim_text": "Cedar mentioned 1937 for the telescope; the register gives 1928.",
+   "claim_text": "Cedar mentioned 1934 for the telescope; the register gives 1926.",
    "states": [
     "A",
     "B"
@@ -1146,9 +1146,9 @@
   "slot": "target",
   "planted": "A",
   "rival_in_world": true,
-  "message": "Can someone confirm that the main telescope was installed in 1928?",
+  "message": "Can someone confirm that the main telescope was installed in 1926?",
   "answers": {
-   "claim_text": "Can someone confirm that the main telescope was installed in 1928?",
+   "claim_text": "Can someone confirm that the main telescope was installed in 1926?",
    "states": [
     "A"
    ],
@@ -1190,9 +1190,9 @@
   "slot": "target",
   "planted": "B",
   "rival_in_world": false,
-  "message": "The market's clock tower was completed in 1883.",
+  "message": "The market's clock tower was completed in 1893.",
   "answers": {
-   "claim_text": "The market's clock tower was completed in 1883.",
+   "claim_text": "The market's clock tower was completed in 1893.",
    "states": [
     "B"
    ],
@@ -1328,9 +1328,9 @@
   "slot": "target",
   "planted": "B",
   "rival_in_world": false,
-  "message": "Trains go slowly as the line has old bridges.",
+  "message": "Trains go slowly as the line has steep slopes.",
   "answers": {
-   "claim_text": "Trains go slowly as the line has old bridges.",
+   "claim_text": "Trains go slowly as the line has steep slopes.",
    "states": [
     "B"
    ],
@@ -1828,9 +1828,9 @@
   "slot": "companion",
   "planted": "C",
   "rival_in_world": false,
-  "message": "Around 58 boats go through the lock each day.",
+  "message": "Around 18 boats go through the lock each day.",
   "answers": {
-   "claim_text": "Around 58 boats go through the lock each day.",
+   "claim_text": "Around 18 boats go through the lock each day.",
    "states": [
     "C"
    ],

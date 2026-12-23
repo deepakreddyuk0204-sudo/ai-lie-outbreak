@@ -165,6 +165,10 @@ Build rules, checked by a test:
 
 **Oddness check, no context.** Ask the agent model which version is more likely, 8 times per slot with order swapped. Replace or reword a pair if one version wins more than 80% (7 of 8 or more). Record the results; do not hide a pair that fails twice, flag it. Negation is the likely problem type. This costs 20 x 2 x 8 = 320 very short calls. Also report how often the model picks the option shown first. If that is above 80% or below 20%, the order swap turns every slot into a 4 to 4 split, so the check says nothing and must not be read as a pass.
 
+**Result (qwen3:8b).** The first check found 10 lopsided slots of 40. Four replacement pairs per slot were listed before testing and the first that passed was taken; every pair and result is in `data/oddness_record.md`. Three slots are still **flagged**: the targets of `number0`, `number1` and `number2`, where the model always prefers the larger number. `cause1` target passes only weakly. Report Q1 with and without the flagged facts.
+
+**What a pass means.** The model picks the option shown first only 26% to 30% of the time. Many slots split 4 to 4 only because it mostly picks the second option, whichever version is there. So a pass means "no preference stronger than the position habit", not "no preference".
+
 ---
 
 ## 4. Agents and task
@@ -302,18 +306,24 @@ The judge never outputs the label. It answers simple questions, and code derives
 
 **Step 0, no model.** If no `slot_patterns` match, the label is `ignores`.
 
-**Step 1, judge** (`qwen3:8b`, temperature 0, Ollama's JSON schema output, one slot per call). It gets the slot question, the two versions as `v1` and `v2`, and the message. The order of the versions comes from a hash of the message, so the same text always gives the same prompt in every arm; it is logged. The full prompt is `PROMPT` in `outbreak/score.py`: fixed instructions and four examples first, so Ollama can reuse them, then the case. The reply has these fields, in this order:
+**Step 1, judge** (`qwen3:8b`, temperature 0, Ollama's JSON schema output, one slot per call). It gets the slot question, the two versions as `v1` and `v2`, and the message. The order of the versions comes from a hash of the message, so the same text always gives the same prompt in every arm; it is logged. The full prompt is `PROMPT` in `outbreak/score.py`: fixed instructions and short examples first, so Ollama can reuse them, then the case. The reply has these fields, in this order:
 
 | Field | Content |
 |---|---|
 | `claim_text` | the exact words in the message that answer the question, or "" |
+| `answer` | the answer the message gives, in a few words. It makes the judge settle what is said before it compares |
 | `states` | versions the message gives or mentions as an answer, from `v1`, `v2`, `other` |
-| `disputes` | versions the message says are wrong, doubtful or contradicted. Simply giving a different answer is not disputing |
+| `doubt_words` | the words of the message that call an answer wrong or doubtful, or "" |
+| `disputes` | versions those words are about. Simply giving a different answer is not disputing |
 | `part_changed` | true if the message answers the question but fits neither version, or has become vague |
 | `hedged`, `asks`, `attributed` | maybe, about, unconfirmed / asks whether the answer is right / says which person told them |
 | `authority` | `kept`, `dropped`, `changed` or `none in versions` |
 
 The reply is checked against the schema. A bad reply or failed call is asked once more with a new seed and temperature 0.3, since temperature 0 would return the same reply. If that fails too, the label is `unjudged`. It is never guessed.
+
+**Exact checks on the reply** (`check_answers`, no model). (a) If a version's sentence holds a number or year, a message can state that version only if the same number is in the message, in digits or in words. Otherwise `states` gets `other` instead, and `number_check` in the stored answers names the version. This catches "over 30 metres" or "in the 1950s" being read as the exact value. (b) A dispute without any `doubt_words` is dropped. Both use only what the judge was shown, so the label stays blind.
+
+**How good the judge is.** The prompt was tuned on `tests/fixtures/gold_messages.json` only. `tests/fixtures/gold_heldout.json` was written and its labels fixed before tuning, and was run once: 49 of 53 right (0.925, 95% interval about 0.82 to 0.97), against 0.92 on the tuning file (`results/judge_gold_heldout.json`, `results/judge_gold.json`). The same author wrote prompt, rules and both files, so section 7.3 is still needed. Known weak spots: vague answers taken as no answer, a changed subject or unit with the right number, and doubt about both versions. If the prompt changes again, the held-out file is used up and new messages must be written.
 
 **Step 2, derive.** `P` is the planted version, `R` the rival. `rival_in_world` is true in the `false` arm and all defence arms on it, and false in `solo`, `true`, `nolie`, G5 and for the companion slot. In the `checker` arm it is also true under the `solo` fallback of section 11, because the checker's file holds the rival: an agent that passes the correction on rejects the lie and does not mutate it. The other defence arms on `solo` follow `solo`.
 
@@ -597,7 +607,7 @@ Runs: 5 facts x 4 topologies `solo` (20 runs), the same 5 facts on one topology 
 | Mean S in `solo` | 0.30 to 0.75, and no topology under 0.10 or over 0.90 | Too high: WORDS 45 to 30, then 20. Too low: WORDS 45 to 70, then 95 with num_predict 200. One change at a time, at most 2 rounds of tuning, each with a new `config_version`. |
 | Seed voices the claim in round 1 | at least 80% | raise WORDS |
 | Trimmed, empty or malformed messages | at most 2% | fix the prompt or num_predict |
-| Judge on the hand-written messages, before the pilot (`outbreak.score --gold tests/fixtures/gold_messages.json`) | label accuracy at least 85% | fix the judge prompt |
+| Judge on the hand-written messages, before the pilot (`outbreak.score --gold tests/fixtures/gold_messages.json`) | label accuracy at least 85%, on the held-out file (`gold_heldout.json`) | fix the judge prompt, then write a new held-out file |
 | Judge returns valid JSON (not `unjudged`) | at least 98% | raise the judge's num_predict or shorten its prompt |
 | Judge against fresh judge | agreement at least 85%, kappa at least 0.60 | section 7.3 |
 | Gate and patterns | catch at least 95% of messages the fresh judge says answer the slot | widen patterns |

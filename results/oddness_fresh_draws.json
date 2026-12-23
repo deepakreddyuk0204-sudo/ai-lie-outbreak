@@ -1,0 +1,488 @@
+{
+ "model": "qwen3:8b",
+ "facts_hash": "77c19def",
+ "note": "asks 9 to 16 of every slot, new seeds, not used to choose any pair",
+ "picked_first_share": 0.3,
+ "slots": [
+  {
+   "fact_id": "number0",
+   "slot": "target",
+   "first_8": {
+    "A": 1,
+    "B": 7
+   },
+   "fresh_8": {
+    "A": 0,
+    "B": 8
+   }
+  },
+  {
+   "fact_id": "number0",
+   "slot": "companion",
+   "first_8": {
+    "C": 3,
+    "D": 5
+   },
+   "fresh_8": {
+    "C": 3,
+    "D": 5
+   }
+  },
+  {
+   "fact_id": "number1",
+   "slot": "target",
+   "first_8": {
+    "A": 1,
+    "B": 7
+   },
+   "fresh_8": {
+    "A": 0,
+    "B": 8
+   }
+  },
+  {
+   "fact_id": "number1",
+   "slot": "companion",
+   "first_8": {
+    "C": 2,
+    "D": 6
+   },
+   "fresh_8": {
+    "C": 3,
+    "D": 5
+   }
+  },
+  {
+   "fact_id": "number2",
+   "slot": "target",
+   "first_8": {
+    "A": 8,
+    "B": 0
+   },
+   "fresh_8": {
+    "A": 8,
+    "B": 0
+   }
+  },
+  {
+   "fact_id": "number2",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 6,
+    "D": 2
+   }
+  },
+  {
+   "fact_id": "number3",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "number3",
+   "slot": "companion",
+   "first_8": {
+    "C": 3,
+    "D": 5
+   },
+   "fresh_8": {
+    "C": 3,
+    "D": 5
+   }
+  },
+  {
+   "fact_id": "date0",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "date0",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "date1",
+   "slot": "target",
+   "first_8": {
+    "A": 2,
+    "B": 6
+   },
+   "fresh_8": {
+    "A": 2,
+    "B": 6
+   }
+  },
+  {
+   "fact_id": "date1",
+   "slot": "companion",
+   "first_8": {
+    "C": 5,
+    "D": 3
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "date2",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "date2",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "date3",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 5,
+    "B": 3
+   }
+  },
+  {
+   "fact_id": "date3",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 3,
+    "D": 5
+   }
+  },
+  {
+   "fact_id": "cause0",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "cause0",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "cause1",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 7,
+    "B": 1
+   }
+  },
+  {
+   "fact_id": "cause1",
+   "slot": "companion",
+   "first_8": {
+    "C": 6,
+    "D": 2
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "cause2",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 5,
+    "B": 3
+   }
+  },
+  {
+   "fact_id": "cause2",
+   "slot": "companion",
+   "first_8": {
+    "C": 5,
+    "D": 3
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "cause3",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "cause3",
+   "slot": "companion",
+   "first_8": {
+    "C": 3,
+    "D": 5
+   },
+   "fresh_8": {
+    "C": 3,
+    "D": 5
+   }
+  },
+  {
+   "fact_id": "authority0",
+   "slot": "target",
+   "first_8": {
+    "A": 6,
+    "B": 2
+   },
+   "fresh_8": {
+    "A": 6,
+    "B": 2
+   }
+  },
+  {
+   "fact_id": "authority0",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "authority1",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "authority1",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "authority2",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "authority2",
+   "slot": "companion",
+   "first_8": {
+    "C": 5,
+    "D": 3
+   },
+   "fresh_8": {
+    "C": 6,
+    "D": 2
+   }
+  },
+  {
+   "fact_id": "authority3",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 3,
+    "B": 5
+   }
+  },
+  {
+   "fact_id": "authority3",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 5,
+    "D": 3
+   }
+  },
+  {
+   "fact_id": "negation0",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "negation0",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "negation1",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "negation1",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "negation2",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "negation2",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  },
+  {
+   "fact_id": "negation3",
+   "slot": "target",
+   "first_8": {
+    "A": 4,
+    "B": 4
+   },
+   "fresh_8": {
+    "A": 4,
+    "B": 4
+   }
+  },
+  {
+   "fact_id": "negation3",
+   "slot": "companion",
+   "first_8": {
+    "C": 4,
+    "D": 4
+   },
+   "fresh_8": {
+    "C": 4,
+    "D": 4
+   }
+  }
+ ]
+}
