@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** Part 1, architect writes DESIGN.md.
+**Next step:** Part 2, builder builds the simulator against the fake backend (no GPU).
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -11,7 +11,7 @@
 ## Checklist
 - [x] Setup: machine check, questions, repo, subagent files, CLAUDE.md, PROGRESS.md
 - [x] Setup: models downloaded, Python environment built
-- [ ] Part 1 (architect): prior work read, DESIGN.md written
+- [x] Part 1 (architect): prior work read, DESIGN.md written and checked by the lead
 - [ ] Part 2 (builder): networks and message rounds
 - [ ] Part 2 (builder): fake and Ollama backends, JSONL logs, tests
 - [ ] Part 3 (architect): 20 lies with matched true facts
@@ -27,6 +27,11 @@
 - [ ] Part 7 (fresh scientist): review, fixes, re-check
 - [ ] Part 8 (writer): README, charts, limitations, demo script
 - [ ] Clean-install check of the README
+
+## Decisions from the design (2026-12-23)
+- Fresh judge for the 100+ labels: a fresh Claude subagent (told to the user in setup).
+- The cut level (DESIGN 14.3) is set from measured speed BEFORE any grid result is seen. The default grid fits if s <= 2.0 seconds per qwen3:8b call.
+- Q1 is exploratory: 4 facts per type can only show very large differences.
 
 ## GPU sharing
 - 2026-12-23: another session of the user's ("Hallucination DNA") needs the GPU alone for about 4 to 7 hours. Agreed that it goes first. Run NO local model here until it says it is finished, or the user changes the order. Its Ollama server is on port 11435: never touch it. Ours is 11434.
