@@ -362,4 +362,4 @@ The page in a browser (I read its code and the data it draws), the commands that
 
 ## 8. Closing note (by the lead, not the reviewer)
 
-R1 to R19 were applied to README.md by the writer, and P1 to PROGRESS.md by the lead. I checked every changed number again against `results/summary.json` and `results/detector.json`: all match. The reviewer has not read the README again after these changes. Two things stay open because they are not faults that can be fixed here: no person has labelled the 20 messages yet, and the single test warning seen twice has no known cause (it did not come back in 6 full runs).
+R1 to R19 were applied to README.md by the writer, and P1 to PROGRESS.md by the lead. I checked every changed number again against `results/summary.json` and `results/detector.json`: all match. The reviewer has not read the README again after these changes. Two things stay open because they are not faults that can be fixed here: no person has labelled the 20 messages (on 2026-12-25 the user chose to close the project without them), and the single test warning seen twice has no known cause (it did not come back in 6 full runs).

@@ -1,6 +1,6 @@
 # Progress
 
-**Next step:** everything is built, run, reviewed and written up. The only thing left needs a person: fill the 20 blank rows of `results/label_check/round3/user_sheet.csv` (rules in `codebook.md` beside it), then run `uv run python -m outbreak.label_check report --dir results/label_check/round3`, then `analyse`, and put the accuracy in the README section "Can the labels be trusted?". Order to redo the numbers: `detector_eval --zero-shot ollama`, `analyse`, `charts --out results`. No server of ours is needed or left running for that, except Ollama for the zero-shot question.
+**Next step:** none. The project was closed on 2026-12-25. Everything is built, run, reviewed and written up. The one planned item not done is the hand check of 20 labels, which the user chose to skip, so no accuracy against a person is reported. To do it later: fill the 20 rows of `results/label_check/round3/user_sheet.csv` (rules in `codebook.md` beside it), run `uv run python -m outbreak.label_check report --dir results/label_check/round3`, then `analyse`, and put the accuracy in the README section "Can the labels be trusted?". Order to redo the numbers: `detector_eval --zero-shot ollama`, `analyse`, `charts --out results`. No server of ours is left running.
 
 ## Decisions from the user (2026-12-22)
 - Downloads approved: qwen3:8b, ministral-3:3b, and the listed Python packages inside the project.
@@ -18,7 +18,7 @@
 - [x] Part 3 (architect): scorer (repeats, mutates, rejects, ignores)
 - [x] Part 3: oddness check (3 number targets stay flagged: number0, number1, number2) and gold check with the real judge (0.925 on 53 held-out messages, 49 right)
 - [x] Part 3: 100+ labels re-checked by a separate fresh judge, agreement reported
-- [ ] Part 3 (user): 20 labels checked by hand, accuracy reported
+- [ ] Part 3 (user): 20 labels checked by hand, accuracy reported. **Skipped, not done:** the user closed the project without them on 2026-12-25
 - [x] Part 4 (builder): blocks, metrics, statistics and pilot report, tested on fake runs
 - [x] Part 4 (builder): pilot run, 35 runs, all finished
 - [x] Part 4 (builder): full grid with no-lie controls, resumable
@@ -59,7 +59,7 @@
 
 ## Results (2026-12-23, after the review)
 From `results/summary.json` and `results/detector.json`; the label checks, the audit and the reruns from `results/label_check/`, `results/audit/` and `results/rerun_check.json`. "Exploratory" means not planned in DESIGN; those are under `after_review`.
-- **Can the labels be trusted?** Checked by another AI (a fresh Claude), not by a person: all four user sheets are still blank. Four rounds. The four-label test failed in all four (0.73, 0.71, 0.82, 0.83; mark 0.85). After round 3 the criterion was changed to "carried or not", seen first and then tested on new runs: round 4 gave 0.88 (0.80 to 0.93), kappa 0.76, a pass whose interval reaches below the mark. Weak spots in round 4: authority facts 14 of 20, quarantine arm 8 of 13. A plain word rule with no AI, on the 16 facts that are not negations, gives the same picture (exploratory): checker cut 0.52, quarantine 0.03, source rule -0.04, Q2 -0.04.
+- **Can the labels be trusted?** Checked by another AI (a fresh Claude), not by a person: all four user sheets are blank, and the user chose on 2026-12-25 to close without them. Four rounds. The four-label test failed in all four (0.73, 0.71, 0.82, 0.83; mark 0.85). After round 3 the criterion was changed to "carried or not", seen first and then tested on new runs: round 4 gave 0.88 (0.80 to 0.93), kappa 0.76, a pass whose interval reaches below the mark. Weak spots in round 4: authority facts 14 of 20, quarantine arm 8 of 13. A plain word rule with no AI, on the 16 facts that are not negations, gives the same picture (exploratory): checker cut 0.52, quarantine 0.03, source rule -0.04, Q2 -0.04.
 - **Audit** (four fresh judges, 1,060 sentences): our judge's `mutates` kept 132 of 314, `ignores` 386 of 534, decoys 206 of 212. Two fresh judges agree 0.95 on carried or not, 0.86 on four labels, and on 29 of 54 `mutates`.
 - **Q1 spread by type:** no difference shown (p 0.19, Holm 0.76). 4 facts per type can only show huge ones.
 - **Q1 mutation by type: unanswered.** The planned test on the audited labels passed (p 0.008, Holm 0.047). We do not count it as an answer: without the four negation facts p is 0.29, without codebook rule (b) it is 0.70 (negation falls from 0.33 to 0.05), and fresh judges read that rule differently. On our own judge's labels: p 0.034, Holm 0.19.

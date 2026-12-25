@@ -189,7 +189,7 @@ Source: `results/summary.json`, audit labels. So the **level of spread does not 
 In runs where no lie was planted, 0 of 600 messages were labelled as the lie. Source: `results/summary.json`.
 
 ## Can the labels be trusted?
-Every number about spread depends on an AI judge reading each message. **No person has checked the labels yet.** The sheets with 20 labels for the user are still blank. All checks below were done by other AI (fresh copies of Claude).
+Every number about spread depends on an AI judge reading each message. **No person has checked the labels.** A hand check of 20 messages was planned, but it was not done, so there is no accuracy figure against a person. All checks below were done by other AI (fresh copies of Claude).
 
 We checked 100 messages per round, four times. The pass marks were agreement 0.85 and kappa 0.6. (**Kappa** is agreement with lucky matches taken out.)
 
@@ -217,7 +217,7 @@ Sources: `results/label_check/round1/report.json` to `round4/report.json`.
 3. **Made-up facts.** The models had no prior knowledge. Real-world claims may behave differently.
 4. **The first agent does not mean to deceive.** It just holds a wrong note. Nothing here applies to a deliberate liar.
 5. **Open contradiction was hardly tested** (question 2).
-6. **AI judged AI.** The judge is the same model as the main agents, and no person has checked its labels.
+6. **AI judged AI.** The judge is the same model as the main agents, and no person has checked its labels. The planned hand check of 20 messages was skipped.
 7. **Some checks are exploratory**, added after the plan or after a review.
 8. **Same seed does not give the same text.** Two runs made again matched in only 9 to 17 of 30 messages. Exact numbers need the saved logs. Source: `results/rerun_check.json`.
 9. **The task sets the level.** The word limit, short memory and prompt wording affect how far anything spreads. Compare between conditions; do not read the level as a general rate.
@@ -312,7 +312,7 @@ Start the dashboard first (see Setup). The map shows the five agents. Use **Play
 | 0:50 | Open the [quarantine run, round 5](http://localhost:8765/?run=qwen3-8b_c0_date1_star_r0_quarantine&round=5). | "Here a monitor silenced one agent, Oak. It picked the wrong one. The lie still reached everyone." |
 | 1:15 | Open the [fact-checker run, round 1](http://localhost:8765/?run=qwen3-8b_c0_date1_star_r0_checker&round=1), then press **Next**. | "Same lie, same network. After round 1, a fact-checker that holds the right answer writes to everyone: this is wrong. In round 2, all five reject the lie. Later it also wrongly 'corrects' a harmless fact about a beehive, so it is not free of mistakes." |
 | 1:40 | Stay on the map. | "Can we trace the source from the last messages alone? Our detector could not. It was right 0.231 of the time, against 0.210 for a simple guess." |
-| 1:50 | Stop. | "One big limit: 20 made-up facts and one main model, with labels no person has checked yet." |
+| 1:50 | Stop. | "One big limit: 20 made-up facts and one main model, with labels no person has checked." |
 
 Numbers from `results/detector.json`. These three runs are chosen examples, not averages.
 
