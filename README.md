@@ -231,6 +231,11 @@ The full list is in [DESIGN.md](DESIGN.md) section 16. The review is in [REVIEW.
 You need macOS (Linux should work, but we did not test it), [uv](https://docs.astral.sh/uv/) and Python 3.12 or 3.13 (uv fetches it).
 
 ```sh
+# download
+git clone https://github.com/deepakreddyuk0204-sudo/ai-lie-outbreak.git
+cd ai-lie-outbreak
+```
+```sh
 # install
 uv sync
 ```
